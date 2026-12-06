@@ -1,19 +1,17 @@
 # The Executive — Guest Arrival Guide
 
-Static, mobile-friendly, print-to-PDF guest arrival guide for **The Executive** (London W3).
+Static, mobile-friendly, print-to-PDF guest arrival dossier for **The Executive** (London W3).
 
-## Private Guest Links (No Secrets in Git)
+## Private Guest Links (No Lockbox Code in Git)
 
-The lockbox code and Wi-Fi password are intentionally excluded from this repository.  
-When sharing the guide with confirmed guests, append them as a **URL hash fragment** (never sent to servers or logged in HTTP access logs):
+The physical lockbox code is intentionally excluded from this repository.  
+When sharing the guide with confirmed guests, append it as a **URL hash fragment** (never sent to servers or logged in HTTP access logs):
 
 ```text
-https://cynicalthought.github.io/airbnb/#code=LOCKBOX_CODE&wifi=WIFI_PASSWORD
+https://cynicalthought.github.io/airbnb/#code=LOCKBOX_CODE
 ```
 
-*(URL-encode special characters like `@` as `%40` if needed.)*
-
-Opening the link populates the lockbox code, Wi-Fi password, one-click Copy buttons, and the printable PDF export automatically. Without parameters, those fields display **"Sent via Airbnb message"**.
+Opening the link populates the lockbox code, one-click Copy buttons, and the printable PDF export automatically. Without `#code=...`, the lockbox field displays **"Sent via Airbnb message"**. *(An optional `&wifi=NEW_PASSWORD` override is also supported if you ever rotate the Wi-Fi password.)*
 
 ## Saving as PDF
 
