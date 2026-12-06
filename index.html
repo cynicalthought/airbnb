@@ -4,36 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>The Executive — Guest Arrival Guide (72 Saxon Drive, London W3)</title>
+  <title>The Executive — Guest Arrival Dossier · London W3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #f6f3ed;
       --surface: #ffffff;
-      --surface-soft: #faf8f4;
-      --navy: #182742;
-      --navy-light: #24395e;
-      --gold: #b5894c;
-      --gold-soft: #f5efe3;
-      --ink: #1e2430;
-      --muted: #5a6475;
+      --surface-tint: #f9f6f0;
+      --navy: #101d31;
+      --navy-mid: #1a2d49;
+      --brass: #a17a48;
+      --brass-light: #c8a675;
+      --brass-soft: #f5eee2;
+      --ink: #161b24;
+      --ink-soft: #3a4252;
+      --muted: #667082;
       --border: #e5dfd3;
-      --amber-bg: #fef7e6;
-      --amber-border: #ecc97b;
-      --amber-ink: #8a4b08;
-      --red-bg: #fef2f2;
-      --red-border: #f5c2c2;
-      --red-ink: #991b1b;
-      --green-bg: #eef8f1;
-      --green-ink: #166534;
-      --radius: 14px;
-      --radius-sm: 10px;
-      --shadow: 0 2px 12px rgba(24, 39, 66, 0.06);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --border-strong: #d4cab8;
+      --amber-bg: #fdf7ea;
+      --amber-border: #e7cb92;
+      --amber-ink: #824a0a;
+      --red-bg: #fcf2f2;
+      --red-border: #ecc1c1;
+      --red-ink: #8a1f1f;
+      --green-bg: #eef7f1;
+      --green-border: #b8dfc4;
+      --green-ink: #195e36;
+      --tfl-central: #dc241f;
+      --tfl-piccadilly: #003688;
+      --tfl-bus: #cc3333;
+      --radius-lg: 18px;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(16, 29, 49, 0.04);
+      --shadow-md: 0 12px 32px rgba(16, 29, 49, 0.08);
+      --shadow-lg: 0 22px 54px rgba(16, 29, 49, 0.16);
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -47,232 +60,340 @@
       font-family: var(--font-sans);
       color: var(--ink);
       background: var(--bg);
-      line-height: 1.55;
-      font-size: 15px;
+      line-height: 1.62;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     a {
       color: var(--navy);
+      text-decoration-color: var(--brass-light);
       text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
+      text-underline-offset: 3px;
+      transition: color 0.18s ease, text-decoration-color 0.18s ease;
     }
 
     a:hover {
-      color: var(--gold);
+      color: var(--brass);
+      text-decoration-color: var(--brass);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     .is-hidden {
       display: none !important;
     }
 
-    /* Sticky Top Toolbar (Screen Only) */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    .icon-lg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Sticky Frosted Concierge Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      z-index: 60;
+      background: rgba(246, 243, 237, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 202, 184, 0.7);
     }
 
     .topbar-inner {
-      max-width: 1020px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 11px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 16px;
     }
 
-    .brand-mini {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       text-decoration: none;
       color: var(--navy);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.01em;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
+    .monogram {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--brass);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      background: var(--surface);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+    }
+
+    .brand-loc {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
       gap: 4px;
-      flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
+      padding: 6px 11px;
+      border-radius: 6px;
+      transition: color 0.16s ease, background 0.16s ease;
     }
 
-    .nav-links a:hover {
-      background: var(--gold-soft);
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--navy);
+      background: rgba(161, 122, 72, 0.12);
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      border-radius: 8px;
       border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 9px 15px;
-      font-family: inherit;
-      font-size: 13.5px;
+      padding: 9px 16px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
       font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
     }
 
     .btn:active {
       transform: translateY(1px);
     }
 
-    .btn-primary {
+    .btn-navy {
       background: var(--navy);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(24, 39, 66, 0.18);
+      box-shadow: 0 4px 12px rgba(16, 29, 49, 0.18);
     }
 
-    .btn-primary:hover {
-      background: var(--navy-light);
+    .btn-navy:hover {
+      background: var(--navy-mid);
       color: #ffffff;
     }
 
-    .btn-gold {
-      background: var(--gold);
+    .btn-brass {
+      background: var(--brass);
       color: #ffffff;
-      box-shadow: 0 2px 8px rgba(181, 137, 76, 0.28);
+      box-shadow: 0 6px 18px rgba(161, 122, 72, 0.32);
     }
 
-    .btn-gold:hover {
-      background: #9f753c;
+    .btn-brass:hover {
+      background: #8c6738;
       color: #ffffff;
     }
 
-    .btn-outline-light {
+    .btn-glass {
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
-    .btn-outline-light:hover {
+    .btn-glass:hover {
       background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
       color: #ffffff;
     }
 
-    .btn-subtle {
-      background: var(--surface-soft);
+    .btn-copy {
+      background: var(--surface);
       color: var(--navy);
-      border-color: var(--border);
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      gap: 5px;
+      letter-spacing: 0.02em;
     }
 
-    .btn-subtle:hover {
-      background: var(--gold-soft);
-      border-color: #d6c8ad;
+    .btn-copy:hover {
+      background: var(--brass-soft);
+      border-color: var(--brass);
       color: var(--navy);
     }
 
-    .btn-subtle.copied {
+    .btn-copy.copied {
       background: var(--green-bg);
-      border-color: #a7d9b8;
+      border-color: var(--green-border);
       color: var(--green-ink);
     }
 
-    /* Main Container */
-    .page {
-      max-width: 1020px;
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brass);
+      background: var(--brass-soft);
+      color: var(--navy);
+    }
+
+    /* Main Shell */
+    .shell {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 26px 24px 80px;
     }
 
-    /* Hero Banner */
+    /* Full-Bleed Editorial Cover Hero */
     .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #23385c 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 32px 32px 28px;
-      box-shadow: 0 10px 30px rgba(24, 39, 66, 0.15);
       position: relative;
+      border-radius: 20px;
       overflow: hidden;
+      min-height: 430px;
+      background: var(--navy);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: flex-end;
     }
 
-    .hero::after {
-      content: "";
+    .hero-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 92% 15%, rgba(181, 137, 76, 0.24), transparent 46%);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 42%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(102deg, rgba(11, 20, 35, 0.94) 0%, rgba(11, 20, 35, 0.80) 44%, rgba(11, 20, 35, 0.28) 76%, rgba(11, 20, 35, 0.14) 100%),
+        linear-gradient(180deg, rgba(11, 20, 35, 0.18) 0%, rgba(11, 20, 35, 0.68) 100%);
+    }
+
+    .hero-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(200, 166, 117, 0.28);
+      border-radius: 12px;
       pointer-events: none;
     }
 
-    .hero-top {
+    .hero-content {
       position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
+      z-index: 2;
+      width: 100%;
+      padding: 46px 44px 66px;
+      color: #ffffff;
+      max-width: 660px;
     }
 
-    .eyebrow {
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #e6c99b;
-      margin-bottom: 8px;
+      color: var(--brass-light);
+      margin-bottom: 14px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--brass-light);
+      display: inline-block;
     }
 
     .hero h1 {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: clamp(28px, 4vw, 38px);
-      font-weight: 700;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 60px);
+      font-weight: 600;
+      line-height: 1.02;
       letter-spacing: -0.01em;
+      color: #ffffff;
     }
 
-    .hero-subtitle {
-      margin: 8px 0 0;
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 15px;
+    .hero-address {
+      margin: 14px 0 0;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: 0.01em;
     }
 
     .hero-meta {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.8);
+      gap: 6px 18px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.76);
     }
 
     .hero-meta span {
@@ -282,563 +403,854 @@
     }
 
     .hero-actions {
-      position: relative;
-      z-index: 1;
+      margin-top: 26px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .pdf-hint {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.72);
-      margin-left: auto;
-    }
-
-    /* Quick Essentials Grid */
-    .essentials {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .essential-card {
+    /* Overlapping Concierge Key Strip */
+    .dossier-strip {
+      position: relative;
+      z-index: 4;
+      margin: -40px 24px 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 16px 15px;
-      box-shadow: var(--shadow);
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .dossier-cell {
+      padding: 20px 20px 18px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      border-right: 1px solid var(--border);
     }
 
-    .essential-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    .dossier-cell:last-child {
+      border-right: none;
     }
 
-    .essential-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.25;
-      word-break: break-word;
-    }
-
-    .essential-value.mono {
-      font-family: var(--font-mono);
-      letter-spacing: 0.04em;
-    }
-
-    .essential-value.code-lg {
-      font-size: 24px;
-      letter-spacing: 0.12em;
-    }
-
-    .essential-value.placeholder {
-      font-family: var(--font-sans);
-      font-size: 15px;
-      letter-spacing: 0;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .essential-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .credential-row {
+    .dossier-k {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 2px;
-    }
-
-    .credential-text {
-      min-width: 0;
-    }
-
-    .credential-k {
-      display: block;
-      font-size: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
+      color: var(--brass);
+    }
+
+    .dossier-k-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dossier-val {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .dossier-val.mono {
+      font-family: var(--font-mono);
+      font-size: 20px;
       letter-spacing: 0.06em;
+    }
+
+    .dossier-val.code-lg {
+      font-size: 24px;
+      letter-spacing: 0.14em;
+    }
+
+    .dossier-val.placeholder {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      font-style: italic;
       color: var(--muted);
+      letter-spacing: 0;
+      padding: 4px 0;
+    }
+
+    .dossier-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .dossier-sub strong {
+      color: var(--ink-soft);
       font-weight: 600;
     }
 
-    .credential-v {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--navy);
-      word-break: break-all;
-    }
-
-    .credential-v.placeholder {
-      font-family: var(--font-sans);
-      color: var(--muted);
-      font-weight: 500;
-      font-style: italic;
-    }
-
-    /* Sections */
-    .section {
-      margin-top: 34px;
-      scroll-margin-top: 74px;
-    }
-
-    .section-header {
+    .cred-stack {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
     }
 
-    .section-title-wrap {
+    .cred-line {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 7px;
     }
 
-    .section-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 12px;
+    .cred-meta {
+      min-width: 0;
+    }
+
+    .cred-label {
+      display: block;
+      font-size: 9.5px;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .cred-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-all;
+      line-height: 1.3;
+    }
+
+    .cred-value.placeholder {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Editorial Chapter Sections */
+    .chapter {
+      margin-top: 56px;
+      scroll-margin-top: 78px;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-strong);
+      position: relative;
+    }
+
+    .chapter-head::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 64px;
+      height: 2px;
+      background: var(--brass);
+    }
+
+    .chapter-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+
+    .chapter h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(27px, 3.6vw, 34px);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .chapter-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Refined Brief Note */
+    .brief-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brass);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .brief-banner strong {
+      color: var(--navy);
+    }
+
+    .brief-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--brass-soft);
+      color: var(--brass);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    .section h2 {
-      margin: 0;
-      font-family: var(--font-serif);
-      font-size: 22px;
-      color: var(--navy);
-      font-weight: 700;
-    }
-
-    .section-tag {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Callouts */
-    .callout {
-      border-radius: var(--radius-sm);
-      padding: 13px 16px;
-      margin-bottom: 16px;
-      font-size: 14px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .callout-info {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--navy);
-    }
-
-    .callout-icon {
-      font-size: 17px;
-      line-height: 1.3;
-      flex-shrink: 0;
-    }
-
-    /* Step Cards Grid */
-    .steps-grid {
+    /* Editorial Photo Cards */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 20px;
     }
 
-    .step-card {
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 14px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .step-media {
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .photo-frame {
       position: relative;
-      background: #ece8df;
+      background: #e9e4da;
       aspect-ratio: 16 / 10;
       overflow: hidden;
       cursor: zoom-in;
     }
 
-    .step-media img {
+    .photo-frame.ratio-4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
+      filter: contrast(1.03) saturate(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .step-media:hover img {
-      transform: scale(1.02);
+    .photo-frame:hover img {
+      transform: scale(1.035);
     }
 
-    .step-badge {
+    .photo-frame::after {
+      content: "";
       position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(24, 39, 66, 0.9);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 999px;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 29, 49, 0.12) 0%, transparent 35%, rgba(16, 29, 49, 0.24) 100%);
+      pointer-events: none;
     }
 
-    .zoom-pill {
+    .step-num-tag {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
       color: var(--navy);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
+      border: 1px solid rgba(212, 202, 184, 0.8);
       border-radius: 6px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+      padding: 3px 9px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 8px rgba(16, 29, 49, 0.12);
     }
 
-    .step-body {
-      padding: 15px 16px 16px;
+    .zoom-hint {
+      position: absolute;
+      bottom: 11px;
+      right: 11px;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(16, 29, 49, 0.72);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.86;
+      transition: opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .photo-frame:hover .zoom-hint {
+      opacity: 1;
+      background: var(--navy);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       flex: 1;
     }
 
-    .step-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .step-text {
-      margin: 0;
-      font-size: 14px;
-      color: #2f3746;
-    }
-
-    .step-note {
-      font-size: 12.5px;
-      color: var(--amber-ink);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-top: auto;
-    }
-
-    .step-note.danger {
-      color: var(--red-ink);
-      background: var(--red-bg);
-      border-color: var(--red-border);
-    }
-
-    /* Waste Bin Chips */
-    .bins-layout {
-      display: grid;
-      grid-template-columns: minmax(220px, 320px) 1fr;
-    }
-
-    .bin-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .bin-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .bin-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    .bin-black {
-      background: #f3f4f6;
-      color: #111827;
-      border-color: #d1d5db;
-    }
-    .bin-black .bin-dot { background: #111827; }
-
-    .bin-blue {
-      background: #eff6ff;
-      color: #1e40af;
-      border-color: #bfdbfe;
-    }
-    .bin-blue .bin-dot { background: #1d4ed8; }
-
-    .bin-green {
-      background: #f0fdf4;
-      color: #166534;
-      border-color: #bbf7d0;
-    }
-    .bin-green .bin-dot { background: #15803d; }
-
-    /* Transport & Tour Cards */
-    .split-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel h3 {
-      margin: 0;
-      font-size: 16.5px;
-      color: var(--navy);
-    }
-
-    .transit-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
       gap: 10px;
     }
 
-    .transit-item {
+    .card-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    .card-text {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    .card-text strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .advisory {
+      margin-top: auto;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.48;
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      gap: 9px;
     }
 
-    .transit-name {
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 14px;
+    .advisory-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
     }
 
-    .transit-line {
-      font-size: 12.5px;
-      color: var(--muted);
+    .advisory-red {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-ink);
     }
 
-    .dist-badge {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      background: var(--gold-soft);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .app-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .app-chip {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .tour-card {
+    /* Feature Split Card (Wi-Fi Lead Card) */
+    .wifi-feature {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 280px 1fr;
-      margin-top: 16px;
+      grid-template-columns: 360px 1fr;
+      margin-bottom: 20px;
     }
 
-    .tour-card .step-media {
+    .wifi-feature .photo-frame {
       aspect-ratio: auto;
       min-height: 220px;
       height: 100%;
     }
 
-    .tour-content {
-      padding: 18px 20px;
+    .wifi-panel {
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: center;
+      gap: 14px;
     }
 
-    .tour-content h3 {
-      margin: 0;
-      font-size: 17px;
-      color: var(--navy);
+    .wifi-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .tour-highlights {
-      margin: 0;
-      padding-left: 18px;
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brass-soft);
+      color: var(--brass);
+    }
+
+    .wifi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px 16px;
-      font-size: 13.5px;
-      color: #2f3746;
+      gap: 12px;
     }
 
-    .print-url {
-      display: none;
-      font-size: 11px;
-      color: var(--muted);
-      word-break: break-all;
-      font-family: var(--font-mono);
-    }
-
-    /* House Rules Grid */
-    .rules-pills {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .rule-pill {
+    /* Bespoke Waste & Recycling Guide */
+    .waste-card {
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .waste-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .waste-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .bin-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+    }
+
+    .bin-svg {
+      width: 38px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .bin-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .bin-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* West Acton Transit Schematic & Private Hire */
+    .transit-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: var(--shadow);
     }
 
-    .rule-icon {
-      width: 34px;
-      height: 34px;
+    .schematic-wrap {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .station-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .station-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 9px;
-      background: var(--gold-soft);
+      background: var(--surface);
+    }
+
+    .station-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tfl-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .station-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .station-line {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .dist-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--brass-soft);
+      padding: 4px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .app-tile {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .app-tile span:last-child {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Concierge Black Cab Tour Editorial Card */
+    .tour-feature {
+      margin-top: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 380px 1fr;
+    }
+
+    .tour-feature .photo-frame {
+      aspect-ratio: auto;
+      min-height: 270px;
+      height: 100%;
+    }
+
+    .tour-body {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+    }
+
+    .tour-eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .tour-body h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+
+    .tour-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .tour-points {
+      list-style: none;
+      margin: 2px 0 4px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 16px;
+      font-size: 12.8px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .tour-points li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tour-points svg {
+      color: var(--brass-light);
+    }
+
+    /* Residence Etiquette & Rules */
+    .etiquette-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .etiquette-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .etiquette-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--brass-soft);
       color: var(--navy);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
       flex-shrink: 0;
     }
 
-    .rule-title {
+    .etiquette-title {
       font-weight: 700;
       font-size: 13.5px;
       color: var(--navy);
       line-height: 1.25;
     }
 
-    .rule-sub {
+    .etiquette-sub {
       font-size: 12px;
       color: var(--muted);
-      line-height: 1.3;
+      margin-top: 2px;
     }
 
-    .policy-details {
+    .policy-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+    }
+
+    .ledger-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-top: 16px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    .policy-details h3 {
-      margin: 0 0 10px;
-      font-size: 15px;
+    .ledger-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-row:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ledger-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .ledger-label {
+      font-weight: 700;
+      font-size: 13.5px;
       color: var(--navy);
     }
 
-    .policy-list {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13.5px;
-      color: #2f3746;
+    .ledger-fee {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--red-ink);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Checkout Checklist */
-    .checklist-card {
+    .ledger-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+
+    .host-note {
+      margin-top: auto;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      font-size: 12.8px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .host-note strong {
+      font-style: normal;
+      color: var(--navy);
+    }
+
+    /* Interactive Departure Checklist */
+    .departure-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .departure-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brass);
+      transition: width 0.25s ease;
     }
 
     .checklist {
@@ -847,168 +1259,210 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 10px 12px;
+      gap: 13px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--surface-soft);
+      background: var(--surface-tint);
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .check-item:hover {
-      border-color: #cfc4b0;
+      border-color: var(--brass-light);
     }
 
-    .check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--navy);
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      cursor: pointer;
+      margin-top: 1px;
+      color: transparent;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .check-item.checked {
       background: var(--green-bg);
-      border-color: #b7e1c4;
+      border-color: var(--green-border);
     }
 
-    .check-item.checked .check-label {
+    .check-item.checked .check-box {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .check-item.checked .check-text {
       text-decoration: line-through;
       color: var(--muted);
     }
 
-    .check-label {
-      font-size: 14px;
-      color: var(--ink);
+    .check-text {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.5;
     }
 
-    .check-label strong {
+    .check-text strong {
       color: var(--navy);
+      font-weight: 600;
     }
 
     /* Footer */
     .footer {
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-strong);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
+      gap: 12px;
+      font-size: 12px;
       color: var(--muted);
     }
 
-    /* Lightbox Modal (Screen Only) */
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .print-url {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+      word-break: break-all;
+      margin-top: 4px;
+    }
+
+    /* Lightbox Modal */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.88);
+      z-index: 120;
+      background: rgba(11, 18, 30, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
     }
 
     .lightbox.open {
       display: flex;
     }
 
-    .lightbox-box {
-      max-width: 900px;
+    .lightbox-panel {
+      max-width: 940px;
       width: 100%;
-      background: #111827;
-      border-radius: 14px;
+      background: #101827;
+      border: 1px solid rgba(200, 166, 117, 0.25);
+      border-radius: 16px;
       overflow: hidden;
       color: #ffffff;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
     }
 
-    .lightbox-top {
+    .lightbox-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       gap: 12px;
     }
 
     .lightbox-title {
-      font-weight: 700;
-      font-size: 14.5px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
     }
 
-    .lightbox-img-wrap {
-      background: #000000;
+    .lightbox-stage {
+      background: #070b12;
       display: flex;
       align-items: center;
       justify-content: center;
       max-height: 70vh;
     }
 
-    .lightbox-img-wrap img {
+    .lightbox-stage img {
       max-width: 100%;
       max-height: 70vh;
       object-fit: contain;
-      display: block;
     }
 
-    .lightbox-caption {
-      padding: 12px 16px;
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.86);
+    .lightbox-foot {
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
     }
 
-    .lightbox-nav {
+    .lightbox-controls {
       display: flex;
       gap: 8px;
     }
 
-    .lightbox-btn {
-      background: rgba(255, 255, 255, 0.14);
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 6px 12px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .lightbox-btn:hover {
-      background: rgba(255, 255, 255, 0.25);
+    .lb-btn:hover {
+      background: rgba(200, 166, 117, 0.26);
+      border-color: var(--brass-light);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 120;
+      bottom: 24px;
+      right: 24px;
+      z-index: 140;
       background: var(--navy);
       color: #ffffff;
-      padding: 10px 16px;
+      border: 1px solid rgba(200, 166, 117, 0.4);
+      padding: 11px 16px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -1018,44 +1472,90 @@
       transform: translateY(0);
     }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .essentials {
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .dossier-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: -30px 14px 0;
+      }
+      .dossier-cell {
+        border-bottom: 1px solid var(--border);
+      }
+      .dossier-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .dossier-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+      .grid-3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .tour-card {
+      .wifi-feature,
+      .tour-feature,
+      .transit-layout,
+      .policy-split {
         grid-template-columns: 1fr;
       }
-      .tour-card .step-media {
+      .wifi-feature .photo-frame,
+      .tour-feature .photo-frame {
         aspect-ratio: 16 / 10;
         min-height: 0;
       }
-      .rules-pills {
+      .etiquette-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 10px 16px;
+      }
       .nav-links {
         display: none;
       }
-      .hero {
-        padding: 24px 20px 22px;
+      .shell {
+        padding: 16px 16px 60px;
       }
-      .essentials,
-      .steps-grid,
-      .split-grid,
-      .rules-pills,
-      .tour-highlights,
-      .bins-layout {
+      .hero {
+        min-height: 360px;
+        border-radius: 16px;
+      }
+      .hero-frame {
+        inset: 10px;
+      }
+      .hero-content {
+        padding: 32px 24px 52px;
+      }
+      .dossier-strip {
+        grid-template-columns: 1fr;
+        margin: -26px 8px 0;
+      }
+      .dossier-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .dossier-cell:last-child {
+        border-bottom: none;
+      }
+      .grid-2,
+      .grid-3,
+      .wifi-grid,
+      .waste-grid,
+      .etiquette-grid,
+      .tour-points {
         grid-template-columns: 1fr;
       }
-      .pdf-hint {
-        margin-left: 0;
+      .chapter {
+        margin-top: 40px;
+      }
+      .chapter-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
       }
     }
 
-    /* Print / Save-as-PDF Stylesheet */
+    /* Print / Save-as-PDF Boutique Dossier Stylesheet */
     @page {
       size: A4 portrait;
       margin: 10mm 11mm;
@@ -1069,197 +1569,300 @@
 
       body {
         background: #ffffff !important;
-        font-size: 11px;
-        line-height: 1.42;
+        font-size: 10.5px;
+        line-height: 1.44;
       }
 
       .no-print,
       .topbar,
       .hero-actions,
-      .zoom-pill,
-      .btn-subtle,
+      .zoom-hint,
+      .btn-copy,
       .lightbox,
-      .toast {
+      .toast,
+      .progress-wrap {
         display: none !important;
       }
 
-      .page {
+      .shell {
         max-width: none;
         padding: 0;
       }
 
       .hero {
-        padding: 18px 20px;
+        min-height: 185px;
         border-radius: 12px;
         box-shadow: none;
         break-inside: avoid;
       }
 
-      .hero h1 {
-        font-size: 24px;
+      .hero-frame {
+        inset: 8px;
       }
 
-      .hero-subtitle {
-        font-size: 12px;
-        margin-top: 4px;
+      .hero-content {
+        padding: 20px 24px 28px;
+      }
+
+      .hero-eyebrow {
+        font-size: 8.5px;
+        margin-bottom: 6px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero-address {
+        font-size: 11.5px;
+        margin-top: 6px;
       }
 
       .hero-meta {
-        margin-top: 8px;
-        font-size: 10.5px;
+        font-size: 9.5px;
+        margin-top: 6px;
       }
 
-      .essentials {
+      .dossier-strip {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 8px;
-        margin-top: 10px;
+        margin: -16px 12px 0;
+        border-radius: 10px;
+        box-shadow: none;
         break-inside: avoid;
       }
 
-      .essential-card {
-        padding: 10px;
-        box-shadow: none;
-        border-radius: 9px;
+      .dossier-cell {
+        padding: 10px 11px;
+        border-right: 1px solid var(--border) !important;
+        border-bottom: none !important;
       }
 
-      .essential-value {
-        font-size: 13px;
+      .dossier-cell:last-child {
+        border-right: none !important;
       }
 
-      .essential-value.code-lg {
-        font-size: 17px;
+      .dossier-k {
+        font-size: 8.5px;
       }
 
-      .essential-value.placeholder {
-        font-size: 11px;
+      .dossier-val {
+        font-size: 15px;
       }
 
-      .essential-sub {
-        font-size: 10px;
+      .dossier-val.mono {
+        font-size: 14px;
       }
 
-      .credential-row {
+      .dossier-val.code-lg {
+        font-size: 16px;
+      }
+
+      .dossier-val.placeholder {
+        font-size: 10.5px;
+      }
+
+      .dossier-sub {
+        font-size: 9.5px;
+      }
+
+      .cred-line {
         padding: 4px 6px;
       }
 
-      .credential-v {
-        font-size: 10px;
+      .cred-label {
+        font-size: 8px;
       }
 
-      .section {
-        margin-top: 16px;
+      .cred-value {
+        font-size: 9.5px;
       }
 
-      .section-header {
-        margin-bottom: 9px;
-        padding-bottom: 5px;
+      .chapter {
+        margin-top: 18px;
+      }
+
+      .chapter-head {
+        margin-bottom: 11px;
+        padding-bottom: 6px;
         break-after: avoid;
         page-break-after: avoid;
       }
 
-      .section h2 {
-        font-size: 15.5px;
+      .chapter-eyebrow {
+        font-size: 8.5px;
       }
 
-      .section-num {
-        width: 20px;
-        height: 20px;
+      .chapter h2 {
+        font-size: 19px;
+      }
+
+      .brief-banner {
+        padding: 9px 12px;
+        margin-bottom: 11px;
         font-size: 10px;
-      }
-
-      .callout {
-        padding: 8px 11px;
-        margin-bottom: 10px;
-        font-size: 10.5px;
+        box-shadow: none;
         break-inside: avoid;
       }
 
-      .steps-grid {
+      .brief-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .grid-2 {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px;
       }
 
-      .step-card {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 10px;
+      }
+
+      .card,
+      .wifi-feature,
+      .waste-card,
+      .panel,
+      .tour-feature,
+      .ledger-card,
+      .departure-card {
         box-shadow: none;
-        border-radius: 10px;
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
-      .step-media {
+      .photo-frame {
         aspect-ratio: 16 / 9.5;
         cursor: default;
       }
 
-      .step-body {
-        padding: 9px 11px 10px;
+      .step-num-tag {
+        top: 7px;
+        left: 7px;
+        font-size: 11px;
+        padding: 2px 7px;
+      }
+
+      .card-body {
+        padding: 10px 12px 11px;
         gap: 5px;
       }
 
-      .step-title {
-        font-size: 12.5px;
+      .card-title {
+        font-size: 14px;
       }
 
-      .step-text {
-        font-size: 10.8px;
-      }
-
-      .step-note {
+      .card-text {
         font-size: 10px;
-        padding: 5px 8px;
+        line-height: 1.44;
       }
 
-      .split-grid {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 10px;
-        break-inside: avoid;
-      }
-
-      .panel {
-        padding: 11px 12px;
-        box-shadow: none;
-        gap: 8px;
-        break-inside: avoid;
-      }
-
-      .panel h3 {
-        font-size: 12.5px;
-      }
-
-      .transit-item {
+      .advisory {
         padding: 6px 8px;
+        font-size: 9.5px;
       }
 
-      .transit-name {
+      .wifi-feature {
+        grid-template-columns: 220px 1fr !important;
+        margin-bottom: 10px;
+      }
+
+      .wifi-feature .photo-frame {
+        min-height: 120px;
+      }
+
+      .wifi-panel {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .waste-card {
+        margin-top: 10px;
+        padding: 12px 14px;
+      }
+
+      .waste-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px;
+      }
+
+      .bin-card {
+        padding: 8px 10px;
+        gap: 9px;
+      }
+
+      .bin-svg {
+        width: 26px;
+        height: 30px;
+      }
+
+      .bin-title {
         font-size: 11px;
       }
 
-      .transit-line {
+      .bin-desc {
+        font-size: 9.5px;
+      }
+
+      .transit-layout {
+        grid-template-columns: 1.25fr 1fr !important;
+        gap: 10px;
+      }
+
+      .panel {
+        padding: 12px 14px;
+        gap: 9px;
+      }
+
+      .panel-title {
+        font-size: 15px;
+      }
+
+      .station-row {
+        padding: 6px 8px;
+      }
+
+      .station-name {
+        font-size: 10.5px;
+      }
+
+      .station-line {
+        font-size: 9.5px;
+      }
+
+      .dist-tag {
+        font-size: 9.5px;
+      }
+
+      .app-tile {
+        padding: 6px 8px;
         font-size: 10px;
       }
 
-      .tour-card {
-        grid-template-columns: 200px 1fr !important;
+      .tour-feature {
+        grid-template-columns: 220px 1fr !important;
         margin-top: 10px;
-        box-shadow: none;
-        break-inside: avoid;
       }
 
-      .tour-card .step-media {
-        min-height: 135px;
+      .tour-feature .photo-frame {
+        min-height: 150px;
       }
 
-      .tour-content {
-        padding: 10px 12px;
-        gap: 6px;
+      .tour-body {
+        padding: 13px 16px;
+        gap: 7px;
       }
 
-      .tour-content h3 {
-        font-size: 13px;
+      .tour-body h3 {
+        font-size: 17px;
       }
 
-      .tour-highlights {
-        font-size: 10.5px;
+      .tour-desc {
+        font-size: 10px;
+      }
+
+      .tour-points {
+        font-size: 9.8px;
         grid-template-columns: 1fr 1fr !important;
       }
 
@@ -1267,720 +1870,933 @@
         display: block;
       }
 
-      .rules-pills {
+      .etiquette-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 7px;
+        gap: 8px;
         margin-bottom: 10px;
         break-inside: avoid;
       }
 
-      .rule-pill {
-        padding: 7px 9px;
+      .etiquette-tile {
+        padding: 8px 10px;
+        gap: 9px;
         box-shadow: none;
       }
 
-      .rule-icon {
-        width: 24px;
-        height: 24px;
-        font-size: 12px;
+      .etiquette-icon {
+        width: 26px;
+        height: 26px;
       }
 
-      .rule-title {
+      .etiquette-title {
         font-size: 10.5px;
       }
 
-      .rule-sub {
-        font-size: 9.5px;
+      .etiquette-sub {
+        font-size: 9px;
       }
 
-      .policy-details {
-        padding: 10px 12px;
-        margin-top: 10px;
-        box-shadow: none;
-        break-inside: avoid;
+      .policy-split {
+        grid-template-columns: 1fr 1.15fr !important;
+        gap: 10px;
       }
 
-      .policy-details h3 {
-        font-size: 12px;
-        margin-bottom: 6px;
+      .ledger-card {
+        padding: 12px 14px;
+        gap: 8px;
       }
 
-      .policy-list {
-        font-size: 10.2px;
-        gap: 4px;
+      .ledger-label {
+        font-size: 10.5px;
       }
 
-      .checklist-card {
-        padding: 11px 13px;
-        box-shadow: none;
-        break-inside: avoid;
+      .ledger-desc {
+        font-size: 9.8px;
       }
 
-      .checklist {
-        gap: 6px;
+      .host-note {
+        padding: 8px 10px;
+        font-size: 9.8px;
+      }
+
+      .departure-card {
+        padding: 12px 14px;
       }
 
       .check-item {
-        padding: 6px 9px;
-        border-radius: 7px;
+        padding: 7px 10px;
+        gap: 9px;
       }
 
-      .check-label {
-        font-size: 10.8px;
+      .check-box {
+        width: 14px;
+        height: 14px;
+      }
+
+      .check-text {
+        font-size: 10.2px;
       }
 
       .footer {
-        margin-top: 14px;
-        padding-top: 8px;
-        font-size: 9.5px;
+        margin-top: 18px;
+        padding-top: 10px;
+        font-size: 9px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Top Bar (Screen Only) -->
+  <!-- Sticky Frosted Concierge Header -->
   <header class="topbar no-print">
     <div class="topbar-inner">
-      <a class="brand-mini" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>The Executive · London W3</span>
+      <a class="brand" href="#top">
+        <span class="monogram" aria-hidden="true">TE</span>
+        <span class="brand-text">
+          <span class="brand-name">The Executive</span>
+          <span class="brand-loc">West Acton · London W3</span>
+        </span>
       </a>
-      <nav class="nav-links" aria-label="Guide sections">
-        <a href="#checkin">Check-in</a>
-        <a href="#inside">Wi-Fi &amp; Flat</a>
-        <a href="#transport">Transport</a>
-        <a href="#rules">House Rules</a>
-        <a href="#checkout">Checkout</a>
+      <nav class="nav-links" aria-label="Dossier chapters">
+        <a href="#arrival">Arrival</a>
+        <a href="#residence">Residence</a>
+        <a href="#transit">Transit</a>
+        <a href="#etiquette">Etiquette</a>
+        <a href="#departure">Departure</a>
       </nav>
-      <button type="button" class="btn btn-primary" id="savePdfTopBtn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
+      <button type="button" class="btn btn-navy" id="savePdfTopBtn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
         Save as PDF
       </button>
     </div>
   </header>
 
-  <main class="page" id="top">
-    <!-- Hero Header -->
-    <section class="hero">
-      <div class="hero-top">
-        <div>
-          <div class="eyebrow">Guest Arrival Guide · West Acton, London</div>
-          <h1>The Executive</h1>
-          <p class="hero-subtitle">72 Saxon Drive, Greater London, England W3 0NS, United Kingdom</p>
-          <div class="hero-meta">
-            <span>🏠 Entire 1-Bedroom Apartment · Private Entrance · Garden View</span>
-            <span>👋 Hosted by Harry &amp; Co-host Vasileios</span>
-          </div>
-        </div>
-      </div>
+  <main class="shell" id="top">
+    <!-- Editorial Framed Cover Hero -->
+    <section class="hero" aria-label="Residence overview">
+      <img class="hero-bg" src="assets/hero-residence.jpg" alt="West London white stucco residence at dusk with warm interior glow" loading="eager" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-frame" aria-hidden="true"></div>
 
-      <div class="hero-actions no-print">
-        <button type="button" class="btn btn-gold" id="savePdfHeroBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Save / Print PDF
-        </button>
-        <a class="btn btn-outline-light" href="https://www.google.com/maps/search/?api=1&query=72+Saxon+Drive,+London+W3+0NS,+United+Kingdom" target="_blank" rel="noopener noreferrer">
-          📍 Open in Google Maps
-        </a>
-        <button type="button" class="btn btn-outline-light" data-copy="72 Saxon Drive, London W3 0NS, United Kingdom" data-copy-label="Address">
-          📋 Copy Address
-        </button>
-        <span class="pdf-hint">Tip: In the print dialog, select <strong>Save as PDF</strong> for an offline copy with crisp photos &amp; links.</span>
+      <div class="hero-content">
+        <div class="hero-eyebrow">Guest Arrival Dossier · London W3</div>
+        <h1>The Executive</h1>
+        <p class="hero-address">72 Saxon Drive, Greater London, England W3 0NS</p>
+        <div class="hero-meta">
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /></svg>
+            Private 1-Bedroom Residence · Private Entrance · Garden View
+          </span>
+          <span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5" /></svg>
+            Hosted by Harry &amp; Co-host Vasileios
+          </span>
+        </div>
+
+        <div class="hero-actions no-print">
+          <button type="button" class="btn btn-brass" id="savePdfHeroBtn">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Save / Print PDF
+          </button>
+          <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&query=72+Saxon+Drive,+London+W3+0NS,+United+Kingdom" target="_blank" rel="noopener noreferrer">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
+              <circle cx="12" cy="9.5" r="2.3" />
+            </svg>
+            Google Maps
+          </a>
+          <button type="button" class="btn btn-glass" data-copy="72 Saxon Drive, London W3 0NS, United Kingdom" data-copy-label="Address">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            Copy Address
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- At-a-Glance Essentials -->
-    <section class="essentials" aria-label="Quick Reference">
-      <div class="essential-card">
-        <div class="essential-label">Check-in &amp; Out</div>
-        <div class="essential-value">4:00 PM – 11:00 PM</div>
-        <div class="essential-sub">
-          <strong>Checkout:</strong> by 10:00 AM<br />
-          Self check-in via lockbox (normal check-in from 16:00).
+    <!-- Overlapping Concierge Key Strip -->
+    <section class="dossier-strip" aria-label="Key residence essentials">
+      <div class="dossier-cell">
+        <div class="dossier-k">
+          <span class="dossier-k-label">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
+            Schedule
+          </span>
+        </div>
+        <div class="dossier-val">16:00 – 23:00</div>
+        <div class="dossier-sub">
+          <strong>Check-in:</strong> 4:00 PM – 11:00 PM<br />
+          <strong>Checkout:</strong> by 10:00 AM
         </div>
       </div>
 
-      <div class="essential-card">
-        <div class="essential-label">
-          <span>Lockbox Code</span>
-          <button type="button" class="btn btn-subtle is-hidden" id="copyCodeEssential" data-copy="" data-copy-label="Lockbox code">Copy</button>
+      <div class="dossier-cell">
+        <div class="dossier-k">
+          <span class="dossier-k-label">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7" /></svg>
+            Lockbox
+          </span>
+          <button type="button" class="btn btn-copy is-hidden" id="copyCodeEssential" data-copy="" data-copy-label="Lockbox code">Copy</button>
         </div>
-        <div class="essential-value placeholder" id="essentialLockboxValue">Sent via Airbnb message</div>
-        <div class="essential-sub">
+        <div class="dossier-val placeholder" id="essentialLockboxValue">Sent via Airbnb message</div>
+        <div class="dossier-sub">
           <strong>Top-left grey lockbox</strong>.<br />
           Enter via the <strong>middle blue door</strong>.
         </div>
       </div>
 
-      <div class="essential-card">
-        <div class="essential-label">Wi-Fi Access</div>
-        <div class="credential-row">
-          <div class="credential-text">
-            <span class="credential-k">Network</span>
-            <span class="credential-v">CommunityFibre10Gb_7B56E</span>
-          </div>
-          <button type="button" class="btn btn-subtle" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
+      <div class="dossier-cell">
+        <div class="dossier-k">
+          <span class="dossier-k-label">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><circle cx="12" cy="19.5" r="0.8" fill="currentColor" /></svg>
+            10Gb Fibre Wi-Fi
+          </span>
         </div>
-        <div class="credential-row">
-          <div class="credential-text">
-            <span class="credential-k">Password</span>
-            <span class="credential-v placeholder" id="essentialWifiPass">Sent via Airbnb message</span>
+        <div class="cred-stack">
+          <div class="cred-line">
+            <div class="cred-meta">
+              <span class="cred-label">Network</span>
+              <span class="cred-value">CommunityFibre10Gb_7B56E</span>
+            </div>
+            <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
           </div>
-          <button type="button" class="btn btn-subtle is-hidden" id="copyWifiEssential" data-copy="" data-copy-label="Wi-Fi password">Copy</button>
+          <div class="cred-line">
+            <div class="cred-meta">
+              <span class="cred-label">Password</span>
+              <span class="cred-value placeholder" id="essentialWifiPass">Sent via Airbnb</span>
+            </div>
+            <button type="button" class="btn btn-copy is-hidden" id="copyWifiEssential" data-copy="" data-copy-label="Wi-Fi password">Copy</button>
+          </div>
         </div>
       </div>
 
-      <div class="essential-card">
-        <div class="essential-label">Parking &amp; Postcode</div>
-        <div class="essential-value mono">W3 0NS</div>
-        <div class="essential-sub">
+      <div class="dossier-cell">
+        <div class="dossier-k">
+          <span class="dossier-k-label">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M9 17V7h4.2a3.2 3.2 0 0 1 0 6.4H9" /></svg>
+            Parking
+          </span>
+        </div>
+        <div class="dossier-val mono">W3 0NS</div>
+        <div class="dossier-sub">
           <strong>1 allocated driveway spot.</strong><br />
-          No street parking Mon–Fri 10–11am &amp; 2–3pm (permit only).
+          Permit-only street Mon–Fri 10–11 &amp; 14–15.
         </div>
       </div>
     </section>
 
-    <!-- Section 1: Self Check-In & Parking -->
-    <section class="section" id="checkin">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-num">1</span>
-          <h2>Self Check-In &amp; Parking</h2>
-        </div>
-        <span class="section-tag" id="checkinSectionTag">Steps 1–4 · Lockbox Self Check-in</span>
-      </div>
-
-      <div class="callout callout-info">
-        <span class="callout-icon" aria-hidden="true">🔑</span>
+    <!-- Chapter 01: Arrival & Self Check-In -->
+    <section class="chapter" id="arrival">
+      <div class="chapter-head">
         <div>
-          <strong>Check-in Timing &amp; Method:</strong> Check-in is normally at <strong>16:00 (4:00 PM)</strong> so we have time to prepare the flat after a previous checkout. Use the <strong>top-left grey lockbox</strong> (<span id="calloutLockboxText">code shared via Airbnb before check-in</span>) to collect the keys and enter through the <strong>middle blue door</strong>.
+          <div class="chapter-eyebrow">Chapter 01</div>
+          <h2>Arrival &amp; Self Check-In</h2>
+        </div>
+        <span class="chapter-meta" id="checkinSectionTag">Steps 01–04 · Lockbox Access</span>
+      </div>
+
+      <div class="brief-banner">
+        <span class="brief-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7" /></svg>
+        </span>
+        <div>
+          <strong>Seamless Self Check-In:</strong> Standard check-in begins at <strong>16:00 (4:00 PM)</strong> so our team can prepare the residence following the previous departure. Collect your keys from the <strong>top-left grey lockbox</strong> (<span id="calloutLockboxText">code shared via Airbnb before check-in</span>) and proceed through the <strong>middle blue door</strong>.
         </div>
       </div>
 
-      <div class="steps-grid">
-        <!-- Step 1 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="0">
+      <div class="grid-2">
+        <!-- Step 01 -->
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="0">
             <img
               src="https://a0.muscache.com/im/pictures/c40880f2-2254-462e-bfeb-9c405bc3c21d.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/c40880f2-2254-462e-bfeb-9c405bc3c21d.jpg"
-              alt="Exterior white-painted facade of 72 Saxon Drive showing the front entrance"
+              alt="Exterior white-painted building facade at 72 Saxon Drive"
               loading="eager"
             />
-            <span class="step-badge">Step 1</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">01</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Building Entrance</h3>
-            <p class="step-text">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong> — look for the white-painted building exterior shown above.</p>
+          <div class="card-body">
+            <div class="card-head">
+              <h3 class="card-title">Building Entrance</h3>
+            </div>
+            <p class="card-text">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong>. Look for the white-painted residential facade and main front entrance shown above.</p>
           </div>
         </article>
 
-        <!-- Step 2 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="1">
+        <!-- Step 02 -->
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="1">
             <img
               src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/d6add3d2-4e50-4eaf-8604-ea2e5f132576.jpeg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/d6add3d2-4e50-4eaf-8604-ea2e5f132576.jpeg"
               alt="Three wall-mounted key lockboxes; use the top-left grey lockbox"
               loading="eager"
             />
-            <span class="step-badge">Step 2</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">02</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">
-              <span>Grey Lockbox (Top Left)</span>
-              <button type="button" class="btn btn-subtle is-hidden" id="copyCodeStep2" data-copy="" data-copy-label="Lockbox code">Copy Code</button>
-            </h3>
-            <p class="step-text">Use the <strong>grey lockbox (top left)</strong> to access the keys. <span id="step2CodeText">Code: <strong>sent via Airbnb before check-in</strong>.</span> Use the middle blue door to enter your flat.</p>
-            <div class="step-note">
-              <strong>At Checkout:</strong> Kindly lock up and return the keys to this lockbox. An additional <strong>£30</strong> fee applies for unreturned keys.
+          <div class="card-body">
+            <div class="card-head">
+              <h3 class="card-title">Grey Lockbox (Top Left)</h3>
+              <button type="button" class="btn btn-copy is-hidden" id="copyCodeStep2" data-copy="" data-copy-label="Lockbox code">Copy Code</button>
+            </div>
+            <p class="card-text">Use the <strong>grey lockbox (top left)</strong> to retrieve your keys. <span id="step2CodeText">Code: <strong>sent via Airbnb before check-in</strong>.</span> Use the middle blue door to enter your flat.</p>
+            <div class="advisory advisory-amber">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="12" /><circle cx="12" cy="16" r="0.6" fill="currentColor" /></svg>
+              <span><strong>Upon Departure:</strong> Kindly lock up and return the keys to this lockbox. An additional <strong>£30</strong> charge applies for unreturned keys.</span>
             </div>
           </div>
         </article>
 
-        <!-- Step 3 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="2">
+        <!-- Step 03 -->
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="2">
             <img
               src="https://a0.muscache.com/im/pictures/751fd617-5833-49de-b373-db50aa1d393e.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/751fd617-5833-49de-b373-db50aa1d393e.jpg"
-              alt="Paved front driveway parking space outside the white terraced house"
+              alt="Private front driveway parking space at 72 Saxon Drive"
               loading="eager"
             />
-            <span class="step-badge">Step 3</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">03</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Driveway Parking</h3>
-            <p class="step-text">We provide <strong>one allocated parking spot</strong> for you on our driveway. We don't recommend parking on the street.</p>
-            <div class="step-note danger">
-              <strong>Permit Warning:</strong> Street parking <strong>Mon–Fri (10:00–11:00 &amp; 14:00–15:00)</strong> is permit holders only. You will receive a ticket if parked on the street during these hours.
+          <div class="card-body">
+            <div class="card-head">
+              <h3 class="card-title">Private Driveway Parking</h3>
+            </div>
+            <p class="card-text"><strong>One allocated parking spot</strong> is reserved for you on our front driveway. We strongly advise against street parking.</p>
+            <div class="advisory advisory-red">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><line x1="12" y1="9" x2="12" y2="13" /><circle cx="12" cy="17" r="0.6" fill="currentColor" /></svg>
+              <span><strong>Controlled Parking Zone:</strong> Street parking <strong>Mon–Fri (10:00–11:00 &amp; 14:00–15:00)</strong> is permit holders only — parking on the street during these hours will result in a penalty ticket.</span>
             </div>
           </div>
         </article>
 
-        <!-- Step 4 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="3">
+        <!-- Step 04 -->
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="3">
             <img
               src="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg"
-              alt="Interior hallway showing the middle dark blue apartment entrance door"
+              alt="Interior hallway leading to the middle dark blue apartment entrance door"
               loading="eager"
             />
-            <span class="step-badge">Step 4</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">04</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Apartment Entrance</h3>
-            <p class="step-text">Once inside the building hallway, the <strong>middle blue door</strong> is your private flat entrance.</p>
+          <div class="card-body">
+            <div class="card-head">
+              <h3 class="card-title">Private Flat Entrance</h3>
+            </div>
+            <p class="card-text">Step inside the main building hallway — the <strong>middle blue door</strong> is your private entrance to The Executive.</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Section 2: Wi-Fi & Inside the Flat -->
-    <section class="section" id="inside">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-num">2</span>
-          <h2>Wi-Fi &amp; Inside the Flat</h2>
+    <!-- Chapter 02: Inside the Residence -->
+    <section class="chapter" id="residence">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-eyebrow">Chapter 02</div>
+          <h2>Inside the Residence</h2>
         </div>
-        <span class="section-tag">Steps 5–11 · Appliances, Controls &amp; Bins</span>
+        <span class="chapter-meta">Steps 05–11 · Wi-Fi, Controls &amp; Amenities</span>
       </div>
 
-      <div class="steps-grid">
-        <!-- Step 5 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="4">
-            <img
-              src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg"
-              alt="White cylindrical Wi-Fi router on a wooden side table"
-              loading="eager"
-            />
-            <span class="step-badge">Step 5</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+      <!-- Step 05: Lead Wi-Fi Card -->
+      <article class="wifi-feature">
+        <div class="photo-frame" data-lightbox-index="4">
+          <img
+            src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg?im_w=1200"
+            data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg"
+            alt="White cylindrical CommunityFibre Wi-Fi router on a wooden side table"
+            loading="eager"
+          />
+          <span class="step-num-tag">05</span>
+          <span class="zoom-hint no-print" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+          </span>
+        </div>
+        <div class="wifi-panel">
+          <div class="wifi-panel-top">
+            <h3 class="card-title">High-Speed Fibre Wi-Fi</h3>
+            <span class="badge-pill">CommunityFibre</span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">High-Speed Wi-Fi</h3>
-            <div class="credential-row">
-              <div class="credential-text">
-                <span class="credential-k">Network</span>
-                <span class="credential-v">CommunityFibre10Gb_7B56E</span>
+          <p class="card-text">The cylindrical white router sits on the wooden side table in the living area. Connect using the credentials below:</p>
+          <div class="wifi-grid">
+            <div class="cred-line">
+              <div class="cred-meta">
+                <span class="cred-label">Network Name (SSID)</span>
+                <span class="cred-value">CommunityFibre10Gb_7B56E</span>
               </div>
-              <button type="button" class="btn btn-subtle" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
+              <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
             </div>
-            <div class="credential-row">
-              <div class="credential-text">
-                <span class="credential-k">Password</span>
-                <span class="credential-v placeholder" id="step5WifiPass">Sent via Airbnb message</span>
+            <div class="cred-line">
+              <div class="cred-meta">
+                <span class="cred-label">Password</span>
+                <span class="cred-value placeholder" id="step5WifiPass">Sent via Airbnb message</span>
               </div>
-              <button type="button" class="btn btn-subtle is-hidden" id="copyWifiStep5" data-copy="" data-copy-label="Wi-Fi password">Copy</button>
+              <button type="button" class="btn btn-copy is-hidden" id="copyWifiStep5" data-copy="" data-copy-label="Wi-Fi password">Copy</button>
             </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Step 6 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="5">
+      <!-- Steps 06–08: 3-Column Feature Showcase -->
+      <div class="grid-3">
+        <!-- Step 06 -->
+        <article class="card">
+          <div class="photo-frame ratio-4-3" data-lightbox-index="5">
             <img
               src="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg"
-              alt="White wall-mounted electric switch controlling the bathroom window"
+              alt="Wall-mounted white electric switch controlling the bathroom window"
               loading="eager"
             />
-            <span class="step-badge">Step 6</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">06</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Bathroom Electric Window</h3>
-            <p class="step-text">Use this wall switch to control the bathroom window. Press <strong>“Up”</strong> once for it to open, and press <strong>“Down”</strong> once for it to shut.</p>
+          <div class="card-body">
+            <h3 class="card-title">Bathroom Window</h3>
+            <p class="card-text">Use the wall switch to operate the electric bathroom window. Press <strong>“Up”</strong> once to open, and press <strong>“Down”</strong> once to close.</p>
           </div>
         </article>
 
-        <!-- Step 7 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="6">
+        <!-- Step 07 -->
+        <article class="card">
+          <div class="photo-frame ratio-4-3" data-lightbox-index="6">
             <img
               src="https://a0.muscache.com/im/pictures/204cc0c2-5429-46d2-a8db-42d8ee38a767.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/204cc0c2-5429-46d2-a8db-42d8ee38a767.jpg"
-              alt="Rectangular LED-backlit bathroom mirror above the vanity"
+              alt="LED-backlit bathroom mirror above vanity"
               loading="eager"
             />
-            <span class="step-badge">Step 7</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">07</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Bathroom Mirror Light</h3>
-            <p class="step-text">Swipe your hand underneath the bathroom mirror to activate the touchless LED light sensor.</p>
+          <div class="card-body">
+            <h3 class="card-title">Illuminated Mirror</h3>
+            <p class="card-text">Simply swipe your hand underneath the bathroom mirror to activate the touchless LED light sensor.</p>
           </div>
         </article>
 
-        <!-- Step 8 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="7">
+        <!-- Step 08 -->
+        <article class="card">
+          <div class="photo-frame ratio-4-3" data-lightbox-index="7">
             <img
               src="https://a0.muscache.com/im/pictures/4678ea4b-7434-4c4b-8518-f1aa81432b4c.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/4678ea4b-7434-4c4b-8518-f1aa81432b4c.jpg"
-              alt="Capsule coffee machine pouring espresso into a clear glass"
+              alt="Capsule espresso machine pouring coffee into a clear glass cup"
               loading="eager"
             />
-            <span class="step-badge">Step 8</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">08</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Capsule Coffee Machine</h3>
-            <p class="step-text">Make sure there is water in the tank, then lift the lid and pop in a capsule. Press any button once to turn on the machine, and press it again after <strong>15 seconds</strong> (15') to pour your coffee. We provide one starter pack of capsules!</p>
+          <div class="card-body">
+            <h3 class="card-title">Espresso Machine</h3>
+            <p class="card-text">Ensure water is in the tank, lift the lid and insert a capsule. Press any button once to power on, then press again after <strong>15 seconds</strong> to pour. A starter pack of capsules is provided.</p>
           </div>
         </article>
+      </div>
 
-        <!-- Step 9 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="8">
+      <!-- Steps 09–10: Kitchen Appliances -->
+      <div class="grid-2" style="margin-top: 20px;">
+        <!-- Step 09 -->
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="8">
             <img
               src="https://a0.muscache.com/im/pictures/64be9075-d8ee-49e2-a6e4-e095f0fb50e4.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/64be9075-d8ee-49e2-a6e4-e095f0fb50e4.jpg"
-              alt="White front-loading washer/dryer located in the kitchen"
+              alt="Front-loading washer/dryer located in the kitchen"
               loading="eager"
             />
-            <span class="step-badge">Step 9</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">09</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Washer / Dryer</h3>
-            <p class="step-text">The washer/dryer can be found in the kitchen.</p>
+          <div class="card-body">
+            <h3 class="card-title">Washer / Dryer</h3>
+            <p class="card-text">A combined washer/dryer is neatly integrated inside the kitchen for your convenience during longer stays.</p>
           </div>
         </article>
 
         <!-- Step 10 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="9">
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="9">
             <img
               src="https://a0.muscache.com/im/pictures/32de6f91-c39b-40ae-b4ef-a0c81c4faba3.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/32de6f91-c39b-40ae-b4ef-a0c81c4faba3.jpg"
               alt="Stainless-steel dishwasher located in the kitchen"
               loading="eager"
             />
-            <span class="step-badge">Step 10</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+            <span class="step-num-tag">10</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">Dishwasher</h3>
-            <p class="step-text">The dishwasher is also located in the kitchen.</p>
-          </div>
-        </article>
-
-        <!-- Step 11 -->
-        <article class="step-card" style="grid-column: 1 / -1;">
-          <div class="bins-layout">
-            <div class="step-media" data-lightbox-index="10" style="aspect-ratio: auto; min-height: 170px; height: 100%;">
-              <img
-                src="https://a0.muscache.com/im/pictures/bde0b030-0fd7-4d21-8b98-decb47c1b06b.jpg?im_w=1200"
-                data-base="https://a0.muscache.com/im/pictures/bde0b030-0fd7-4d21-8b98-decb47c1b06b.jpg"
-                alt="Three waste disposal bins: black rubbish bin, blue recycling bin, and green food waste caddy"
-                loading="eager"
-              />
-              <span class="step-badge">Step 11</span>
-              <span class="zoom-pill no-print">Tap to enlarge</span>
-            </div>
-            <div class="step-body" style="justify-content: center;">
-              <h3 class="step-title">Waste &amp; Recycling Bins</h3>
-              <p class="step-text">Please use the bins provided for all your waste disposal needs:</p>
-              <div class="bin-pills">
-                <span class="bin-pill bin-black"><span class="bin-dot"></span>Black Bin — General Rubbish</span>
-                <span class="bin-pill bin-blue"><span class="bin-dot"></span>Blue Bin — Recycling</span>
-                <span class="bin-pill bin-green"><span class="bin-dot"></span>Green Caddy — Food Waste</span>
-              </div>
-            </div>
+          <div class="card-body">
+            <h3 class="card-title">Dishwasher</h3>
+            <p class="card-text">A full stainless-steel dishwasher is also situated in the kitchen.</p>
           </div>
         </article>
       </div>
-    </section>
 
-    <!-- Section 3: Getting Around & Exploring London -->
-    <section class="section" id="transport">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-num">3</span>
-          <h2>Getting Around &amp; Exploring London</h2>
-        </div>
-        <span class="section-tag">Steps 12–13 · Tube, Bus, Taxis &amp; Tours</span>
-      </div>
-
-      <div class="split-grid">
-        <div class="panel">
-          <h3>🚇 Tube &amp; Bus Connections</h3>
-          <ul class="transit-list">
-            <li class="transit-item">
-              <div>
-                <div class="transit-name">West Acton Station</div>
-                <div class="transit-line">Central Line (Underground)</div>
-              </div>
-              <span class="dist-badge">0.3 mi</span>
-            </li>
-            <li class="transit-item">
-              <div>
-                <div class="transit-name">North Ealing Station</div>
-                <div class="transit-line">Piccadilly Line (Underground)</div>
-              </div>
-              <span class="dist-badge">0.7 mi</span>
-            </li>
-            <li class="transit-item">
-              <div>
-                <div class="transit-name">Walton Way Bus Stop</div>
-                <div class="transit-line">Route 440</div>
-              </div>
-              <span class="dist-badge">0.2 mi</span>
-            </li>
-          </ul>
+      <!-- Step 11: Bespoke Waste & Recycling Guide -->
+      <article class="waste-card">
+        <div class="waste-top">
           <div>
-            <a class="btn btn-subtle" href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener noreferrer">
-              Check Live TfL Tube Status ↗
-            </a>
-            <span class="print-url">Live TfL Status: https://tfl.gov.uk/tube-dlr-overground/status/</span>
+            <h3 class="card-title">Waste &amp; Recycling Sorting</h3>
+            <p class="card-text" style="margin-top: 3px;">Please separate all household waste into the three colour-coded bins provided:</p>
           </div>
+          <span class="badge-pill">Step 11 · Sustainability</span>
         </div>
+        <div class="waste-grid">
+          <div class="bin-card">
+            <svg class="bin-svg" viewBox="0 0 40 46" fill="none" aria-hidden="true">
+              <rect x="6" y="12" width="28" height="30" rx="4" fill="#1e2430" />
+              <rect x="4" y="7" width="32" height="5" rx="2.5" fill="#11161f" />
+              <path d="M15 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" stroke="#11161f" stroke-width="2" />
+              <line x1="15" y1="19" x2="15" y2="35" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+              <line x1="20" y1="19" x2="20" y2="35" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+              <line x1="25" y1="19" x2="25" y2="35" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="bin-title">Black Bin</div>
+              <div class="bin-desc">General non-recyclable rubbish</div>
+            </div>
+          </div>
 
-        <div class="panel">
-          <h3>🚕 Taxi &amp; Ride-Hailing Apps</h3>
-          <p class="step-text">These services are fully operational across the Greater London area:</p>
-          <div class="app-chips">
-            <span class="app-chip">Addison Lee</span>
-            <span class="app-chip">Bolt</span>
-            <span class="app-chip">FreeNow!</span>
-            <span class="app-chip">Gett</span>
-            <span class="app-chip">Uber</span>
-            <span class="app-chip">Wheely</span>
+          <div class="bin-card">
+            <svg class="bin-svg" viewBox="0 0 40 46" fill="none" aria-hidden="true">
+              <rect x="6" y="12" width="28" height="30" rx="4" fill="#1e4e8c" />
+              <rect x="4" y="7" width="32" height="5" rx="2.5" fill="#163b6b" />
+              <path d="M15 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" stroke="#163b6b" stroke-width="2" />
+              <path d="M16 25l4-5 4 5M24 30l-4 4-4-4" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div class="bin-title">Blue Bin</div>
+              <div class="bin-desc">Paper, cardboard, cans &amp; plastics</div>
+            </div>
           </div>
-          <div class="step-media" data-lightbox-index="12" style="border-radius: 10px; aspect-ratio: 16 / 7; margin-top: auto;">
-            <img
-              src="https://a0.muscache.com/im/pictures/20dc8726-03ee-41d9-9834-1e368e8bf5ba.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/20dc8726-03ee-41d9-9834-1e368e8bf5ba.jpg"
-              alt="Colourful transport icons depicting cars, buses, and trains"
-              loading="eager"
-            />
-            <span class="step-badge">Step 13</span>
-          </div>
-        </div>
-      </div>
 
-      <!-- Recommended Black Cab Tour (Step 12) -->
-      <article class="tour-card">
-        <div class="step-media" data-lightbox-index="11">
-          <img
-            src="https://a0.muscache.com/im/pictures/cc228c91-1c8a-4655-9093-960a8185b6c3.jpg?im_w=1200"
-            data-base="https://a0.muscache.com/im/pictures/cc228c91-1c8a-4655-9093-960a8185b6c3.jpg"
-            alt="Classic London black cab and local driver/guide next to a historic London landmark"
-            loading="eager"
-          />
-          <span class="step-badge">Step 12 · Recommendation</span>
-          <span class="zoom-pill no-print">Tap to enlarge</span>
-        </div>
-        <div class="tour-content">
-          <h3>Classic London Black Cab Highlights Tour</h3>
-          <p class="step-text">
-            An excellent choice for first-time visitors, this tour takes you around the city in a classic London black cab. Pass by notable sights and landmarks such as Buckingham Palace, Piccadilly Circus, London Bridge, the London Eye, Tower of London, and much more as your local guide shares interesting stories and history at each locale. In just half a day, you'll see many of London's most in-demand attractions.
-          </p>
-          <ul class="tour-highlights">
-            <li>Half-day London highlights tour</li>
-            <li>Private driver/guide in classic black cab</li>
-            <li>Multiple departure times available</li>
-            <li>Hotel pickup and drop-off included</li>
-          </ul>
-          <div style="margin-top: 4px;">
-            <a class="btn btn-primary no-print" href="https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3?pid=P00174913&mcid=42383&medium=link&campaign=The-Premier-Classic-London-Private-4-Hour-Tour-in-a-Black-Cab" target="_blank" rel="noopener noreferrer">
-              View Tour on Viator ↗
-            </a>
-            <span class="print-url">Book on Viator: https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3</span>
+          <div class="bin-card">
+            <svg class="bin-svg" viewBox="0 0 40 46" fill="none" aria-hidden="true">
+              <rect x="7" y="15" width="26" height="27" rx="4" fill="#236b43" />
+              <rect x="5" y="10" width="30" height="5" rx="2.5" fill="#195233" />
+              <path d="M15 10V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" stroke="#195233" stroke-width="2" />
+              <path d="M20 33c0-5 4-9 8-9-1 5-4 9-8 9Zm0 0c0-3.5-2.5-6.5-5.5-6.5.5 3.5 2.5 6.5 5.5 6.5Z" stroke="rgba(255,255,255,0.8)" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div class="bin-title">Green Caddy</div>
+              <div class="bin-desc">Organic kitchen &amp; food waste</div>
+            </div>
           </div>
         </div>
       </article>
     </section>
 
-    <!-- Section 4: House Rules & Policies -->
-    <section class="section" id="rules">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-num">4</span>
-          <h2>House Rules &amp; Care</h2>
+    <!-- Chapter 03: Neighbourhood & Transit -->
+    <section class="chapter" id="transit">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-eyebrow">Chapter 03</div>
+          <h2>Getting Around London</h2>
         </div>
-        <span class="section-tag">Steps 14–15 · Standard &amp; Additional Rules</span>
+        <span class="chapter-meta">Underground, Bus &amp; Private Hire</span>
       </div>
 
-      <div class="rules-pills">
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">👥</span>
+      <div class="transit-layout">
+        <!-- Custom Architectural West Acton Transit Schematic -->
+        <div class="panel">
+          <h3 class="panel-title">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="2" y1="12" x2="22" y2="12" /></svg>
+            West Acton Connections
+          </h3>
+
+          <div class="schematic-wrap">
+            <svg class="schematic-svg" viewBox="0 0 520 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of transit connections from 72 Saxon Drive to West Acton Central Line, North Ealing Piccadilly Line, and Walton Way Bus 440">
+              <!-- Subtle grid hairlines -->
+              <line x1="20" y1="88" x2="500" y2="88" stroke="#e5dfd3" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="260" y1="16" x2="260" y2="160" stroke="#e5dfd3" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- Connecting paths from Residence -->
+              <path d="M260 88 C210 88, 175 46, 118 46" fill="none" stroke="#dc241f" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M260 88 C312 88, 344 46, 404 46" fill="none" stroke="#003688" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M260 88 L260 138" fill="none" stroke="#a17a48" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" />
+
+              <!-- West Acton Node -->
+              <circle cx="118" cy="46" r="10" fill="#ffffff" stroke="#dc241f" stroke-width="3.2" />
+              <line x1="104" y1="46" x2="132" y2="46" stroke="#101d31" stroke-width="2.2" stroke-linecap="round" />
+              <text x="118" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#101d31">West Acton</text>
+              <text x="118" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#dc241f">Central Line · 0.3 mi</text>
+
+              <!-- North Ealing Node -->
+              <circle cx="404" cy="46" r="10" fill="#ffffff" stroke="#003688" stroke-width="3.2" />
+              <line x1="390" y1="46" x2="418" y2="46" stroke="#101d31" stroke-width="2.2" stroke-linecap="round" />
+              <text x="404" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#101d31">North Ealing</text>
+              <text x="404" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#003688">Piccadilly Line · 0.7 mi</text>
+
+              <!-- Residence Center Marker -->
+              <rect x="208" y="72" width="104" height="32" rx="16" fill="#101d31" />
+              <text x="260" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" fill="#ffffff">72 Saxon Dr</text>
+
+              <!-- Walton Way Bus Node -->
+              <rect x="206" y="138" width="108" height="26" rx="13" fill="#ffffff" stroke="#cc3333" stroke-width="1.8" />
+              <text x="260" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#101d31">Bus 440 · 0.2 mi</text>
+            </svg>
+          </div>
+
+          <ul class="station-list">
+            <li class="station-row">
+              <div class="station-left">
+                <span class="tfl-dot" style="background: var(--tfl-central);" aria-hidden="true"></span>
+                <div>
+                  <div class="station-name">West Acton Underground</div>
+                  <div class="station-line">Central Line — direct to Oxford Circus &amp; The City</div>
+                </div>
+              </div>
+              <span class="dist-tag">0.3 mi</span>
+            </li>
+            <li class="station-row">
+              <div class="station-left">
+                <span class="tfl-dot" style="background: var(--tfl-piccadilly);" aria-hidden="true"></span>
+                <div>
+                  <div class="station-name">North Ealing Underground</div>
+                  <div class="station-line">Piccadilly Line — direct to Heathrow &amp; Knightsbridge</div>
+                </div>
+              </div>
+              <span class="dist-tag">0.7 mi</span>
+            </li>
+            <li class="station-row">
+              <div class="station-left">
+                <span class="tfl-dot" style="background: var(--tfl-bus);" aria-hidden="true"></span>
+                <div>
+                  <div class="station-name">Walton Way Bus Stop</div>
+                  <div class="station-line">London Bus Route 440</div>
+                </div>
+              </div>
+              <span class="dist-tag">0.2 mi</span>
+            </li>
+          </ul>
+
           <div>
-            <div class="rule-title">Up to 2 Guests</div>
-            <div class="rule-sub">Overnight maximum</div>
+            <a class="btn btn-outline" href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener noreferrer">
+              Check Live TfL Line Status
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+            </a>
+            <span class="print-url">Live TfL Status: https://tfl.gov.uk/tube-dlr-overground/status/</span>
           </div>
         </div>
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">🌙</span>
-          <div>
-            <div class="rule-title">Quiet Hours</div>
-            <div class="rule-sub">9:00 PM – 9:00 AM</div>
+
+        <!-- Private Hire & Taxi Apps -->
+        <div class="panel">
+          <h3 class="panel-title">
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5Z" /><circle cx="7.5" cy="17.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+            Private Hire &amp; Taxi Apps
+          </h3>
+          <p class="card-text">All major London private-hire, black-cab, and chauffeur services operate reliably from <strong>72 Saxon Drive (W3 0NS)</strong>:</p>
+
+          <div class="apps-grid">
+            <div class="app-tile"><span>Uber</span><span>Ride</span></div>
+            <div class="app-tile"><span>Bolt</span><span>Ride</span></div>
+            <div class="app-tile"><span>FreeNow!</span><span>Cab / Ride</span></div>
+            <div class="app-tile"><span>Gett</span><span>Black Cab</span></div>
+            <div class="app-tile"><span>Addison Lee</span><span>Executive</span></div>
+            <div class="app-tile"><span>Wheely</span><span>Chauffeur</span></div>
           </div>
-        </div>
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">🚭</span>
-          <div>
-            <div class="rule-title">No Smoking</div>
-            <div class="rule-sub">Includes vaping &amp; e-cigarettes</div>
-          </div>
-        </div>
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">🐾</span>
-          <div>
-            <div class="rule-title">No Pets</div>
-            <div class="rule-sub">Strictly not permitted</div>
-          </div>
-        </div>
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">🎉</span>
-          <div>
-            <div class="rule-title">No Parties or Events</div>
-            <div class="rule-sub">Zero tolerance policy</div>
-          </div>
-        </div>
-        <div class="rule-pill">
-          <span class="rule-icon" aria-hidden="true">📷</span>
-          <div>
-            <div class="rule-title">No Commercial Shoots</div>
-            <div class="rule-sub">Includes commercial filming</div>
+
+          <div class="brief-banner" style="margin: auto 0 0; padding: 12px 14px; font-size: 12.8px;">
+            <div>
+              <strong>Driver Tip:</strong> Enter postcode <strong>W3 0NS</strong> (72 Saxon Drive) for door-to-door pickup right outside our front driveway.
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="steps-grid">
-        <!-- Step 14 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="13">
-            <img
-              src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/5517b747-4cb9-46a6-a1ed-7d1de0bc774c.jpeg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/5517b747-4cb9-46a6-a1ed-7d1de0bc774c.jpeg"
-              alt="Prohibition icons for no pets, no smoking, and no parties"
-              loading="eager"
-            />
-            <span class="step-badge">Step 14</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+      <!-- Concierge Recommendation: Classic London Black Cab Tour -->
+      <article class="tour-feature">
+        <div class="photo-frame" data-lightbox-index="10">
+          <img src="assets/london-black-cab.jpg" alt="Classic glossy London black cab cruising past Westminster and Big Ben at golden hour" loading="eager" />
+          <span class="step-num-tag">Concierge Pick</span>
+          <span class="zoom-hint no-print" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+          </span>
+        </div>
+        <div class="tour-body">
+          <div class="tour-eyebrow">Recommended Experience · Step 12</div>
+          <h3>Classic London Black Cab Highlights Tour</h3>
+          <p class="tour-desc">
+            An excellent choice for first-time visitors, this private half-day tour takes you around the city in a classic London black cab. Pass iconic landmarks including Buckingham Palace, Piccadilly Circus, London Bridge, the London Eye, and the Tower of London as your local guide shares stories and history at every stop.
+          </p>
+          <ul class="tour-points">
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Half-day London highlights tour</li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Private driver/guide in black cab</li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Multiple departure times available</li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Pickup &amp; drop-off included</li>
+          </ul>
+          <div style="margin-top: 6px;">
+            <a class="btn btn-brass no-print" href="https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3?pid=P00174913&mcid=42383&medium=link&campaign=The-Premier-Classic-London-Private-4-Hour-Tour-in-a-Black-Cab" target="_blank" rel="noopener noreferrer">
+              Explore Tour on Viator
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
+            </a>
+            <span class="print-url" style="color: rgba(255,255,255,0.75);">Viator Tour: https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3</span>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">No Pets, Smoking, or Parties</h3>
-            <p class="step-text">We do not allow pets, smoking, or parties — they are strictly against our house rules. If we find any evidence of the above, we will charge an additional fee of <strong>£100</strong>. Thank you for understanding.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chapter 04: Residence Etiquette & Policies -->
+    <section class="chapter" id="etiquette">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-eyebrow">Chapter 04</div>
+          <h2>Residence Etiquette &amp; Care</h2>
+        </div>
+        <span class="chapter-meta">House Rules &amp; Linens Care</span>
+      </div>
+
+      <div class="etiquette-grid">
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">Up to 2 Guests</div>
+            <div class="etiquette-sub">Maximum overnight occupancy</div>
+          </div>
+        </div>
+
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">Quiet Hours</div>
+            <div class="etiquette-sub">9:00 PM – 9:00 AM nightly</div>
+          </div>
+        </div>
+
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><line x1="5.6" y1="5.6" x2="18.4" y2="18.4" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">Strictly Non-Smoking</div>
+            <div class="etiquette-sub">Includes vaping &amp; e-cigarettes</div>
+          </div>
+        </div>
+
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><line x1="9" y1="9" x2="15" y2="15" /><line x1="15" y1="9" x2="9" y2="15" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">No Pets</div>
+            <div class="etiquette-sub">Not permitted on premises</div>
+          </div>
+        </div>
+
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 22h8" /><path d="M12 15v7" /><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z" /><line x1="4" y1="4" x2="20" y2="20" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">No Parties or Events</div>
+            <div class="etiquette-sub">Residential tranquillity preserved</div>
+          </div>
+        </div>
+
+        <div class="etiquette-tile">
+          <span class="etiquette-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" /><line x1="3" y1="3" x2="21" y2="21" /></svg>
+          </span>
+          <div>
+            <div class="etiquette-title">No Commercial Shoots</div>
+            <div class="etiquette-sub">No commercial filming or photo shoots</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="policy-split">
+        <!-- Linens & Towels Care with Editorial Photography -->
+        <article class="card">
+          <div class="photo-frame ratio-4-3" data-lightbox-index="11">
+            <img src="assets/linens-care.jpg" alt="Crisp white Egyptian cotton towels and pressed linens beside a sunlit London window" loading="eager" />
+            <span class="step-num-tag">Linens Care</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3 class="card-title">White Linens &amp; Towels</h3>
+              <span class="ledger-fee">£30 Stain Fee</span>
+            </div>
+            <p class="card-text">Please take good care of our crisp white linens and towels throughout your stay. Unreasonable staining — including makeup stains — incurs an additional fee of <strong>£30</strong>. We greatly appreciate your care and understanding.</p>
           </div>
         </article>
 
-        <!-- Step 15 -->
-        <article class="step-card">
-          <div class="step-media" data-lightbox-index="14">
-            <img
-              src="https://a0.muscache.com/im/pictures/a1892906-41f2-451e-acbb-f76c5a975933.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/a1892906-41f2-451e-acbb-f76c5a975933.jpg"
-              alt="Neatly folded white towels and linens stacked beside a bright window"
-              loading="eager"
-            />
-            <span class="step-badge">Step 15</span>
-            <span class="zoom-pill no-print">Tap to enlarge</span>
+        <!-- House Rules & Surcharges Ledger -->
+        <article class="ledger-card">
+          <h3 class="card-title">Stay Policies &amp; Surcharges</h3>
+
+          <div class="ledger-row">
+            <div class="ledger-head">
+              <span class="ledger-label">Strictly No Smoking or Vaping</span>
+              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+            </div>
+            <p class="ledger-desc">Smoking is strictly prohibited anywhere inside the property (UK indoor smoking offences can carry fines up to £20,000). Evidence incurs an additional fee plus at minimum a 2-day surcharge and potential deep cleaning fee.</p>
           </div>
-          <div class="step-body">
-            <h3 class="step-title">White Linens &amp; Towels Care</h3>
-            <p class="step-text">Please take good care of our white linens and towels. If we find any unreasonable staining — including makeup stains — we will charge an additional fee of <strong>£30</strong>. We appreciate your understanding.</p>
+
+          <div class="ledger-row">
+            <div class="ledger-head">
+              <span class="ledger-label">Zero Tolerance for Parties</span>
+              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+            </div>
+            <p class="ledger-desc">Parties are strictly forbidden. Any evidence results in an immediate 2-day surcharge, potential deep cleaning fee, police/court involvement, and platform removal.</p>
+          </div>
+
+          <div class="ledger-row">
+            <div class="ledger-head">
+              <span class="ledger-label">No Pets Permitted</span>
+              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+            </div>
+            <p class="ledger-desc">Evidence of a pet during your stay incurs the rule breach fee, a 2-day surcharge, and any necessary deep cleaning costs.</p>
+          </div>
+
+          <div class="host-note">
+            <strong>Host Note — Harry:</strong> “I like to say hello in person, and keep to myself otherwise — please message anytime via Airbnb if you need anything.”
           </div>
         </article>
-      </div>
-
-      <div class="policy-details">
-        <h3>Additional Stay Policies (Airbnb House Rules)</h3>
-        <ul class="policy-list">
-          <li><strong>Smoking:</strong> Strictly prohibited anywhere inside the property. Smoking inside in the UK can carry fines of up to £20,000. Evidence of indoor smoking incurs at minimum a <strong>2-day surcharge</strong> and may also incur a deep cleaning fee depending on severity.</li>
-          <li><strong>Parties:</strong> Not allowed. Evidence of a party immediately incurs an additional <strong>2-day surcharge</strong>, possible deep cleaning fee, police/court involvement, and/or being banned from Airbnb.</li>
-          <li><strong>Pets:</strong> Not allowed. Evidence of a pet during your stay incurs an additional <strong>2-day surcharge</strong> and may also incur a deep cleaning fee depending on the situation.</li>
-          <li><strong>Host Interaction:</strong> Harry likes to say hello in person, and keeps to himself otherwise.</li>
-        </ul>
       </div>
     </section>
 
-    <!-- Section 5: Checkout Checklist -->
-    <section class="section" id="checkout">
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <span class="section-num">5</span>
-          <h2>Checkout Checklist</h2>
+    <!-- Chapter 05: Departure Checklist -->
+    <section class="chapter" id="departure">
+      <div class="chapter-head">
+        <div>
+          <div class="chapter-eyebrow">Chapter 05</div>
+          <h2>Departure Checklist</h2>
         </div>
-        <span class="section-tag">Checkout Time: 10:00 AM</span>
+        <span class="chapter-meta">Checkout by 10:00 AM</span>
       </div>
 
-      <div class="checklist-card">
+      <div class="departure-card">
+        <div class="departure-top">
+          <p class="card-text">Before departing at <strong>10:00 AM</strong>, please run through these quick final steps:</p>
+          <div class="progress-wrap no-print">
+            <span id="progressLabel">0 / 5 completed</span>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+        </div>
+
         <ul class="checklist" id="checkoutList">
           <li class="check-item">
             <input type="checkbox" id="chk-1" />
-            <label class="check-label" for="chk-1"><strong>Check out by 10:00 AM</strong> and double-check you have all personal belongings and chargers.</label>
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <label class="check-text" for="chk-1"><strong>Check out by 10:00 AM</strong> and do a final sweep for passports, chargers, and personal belongings.</label>
           </li>
+
           <li class="check-item">
             <input type="checkbox" id="chk-2" />
-            <label class="check-label" for="chk-2">Sort waste into the provided bins: <strong>Black</strong> (rubbish), <strong>Blue</strong> (recycling), and <strong>Green</strong> (food waste).</label>
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <label class="check-text" for="chk-2">Sort any remaining waste into the <strong>Black</strong> (rubbish), <strong>Blue</strong> (recycling), and <strong>Green</strong> (food waste) bins.</label>
           </li>
+
           <li class="check-item">
             <input type="checkbox" id="chk-3" />
-            <label class="check-label" for="chk-3">Close the bathroom electric window (<strong>Down</strong> switch) and switch off lights &amp; appliances.</label>
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <label class="check-text" for="chk-3">Close the bathroom electric window (<strong>Down</strong> switch) and switch off all lights and appliances.</label>
           </li>
+
           <li class="check-item">
             <input type="checkbox" id="chk-4" />
-            <label class="check-label" for="chk-4">Lock the <strong>middle blue entrance door</strong> securely behind you.</label>
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <label class="check-text" for="chk-4">Lock the <strong>middle blue entrance door</strong> securely behind you.</label>
           </li>
+
           <li class="check-item">
             <input type="checkbox" id="chk-5" />
-            <label class="check-label" for="chk-5"><strong>Return the keys to the top-left grey lockbox</strong><span id="checkoutLockboxCode"></span> — kindly note a <strong>£30</strong> fee applies for unreturned keys.</label>
+            <span class="check-box" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+            </span>
+            <label class="check-text" for="chk-5"><strong>Return the keys to the top-left grey lockbox</strong><span id="checkoutLockboxCode"></span> — kindly note a <strong>£30</strong> charge applies for unreturned keys.</label>
           </li>
         </ul>
       </div>
     </section>
 
     <footer class="footer">
-      <span><strong>The Executive</strong> · 72 Saxon Drive, London W3 0NS · Listing #52151824</span>
-      <span>We hope you have a wonderful stay in London!</span>
+      <div class="footer-brand">
+        <span class="monogram" style="width: 26px; height: 26px; font-size: 11px;" aria-hidden="true">TE</span>
+        <span>The Executive · 72 Saxon Drive, London W3 0NS · Listing #52151824</span>
+      </div>
+      <span>Wishing you a memorable stay in London.</span>
     </footer>
   </main>
 
-  <!-- Photo Lightbox Modal (Screen Only) -->
-  <div class="lightbox no-print" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <div class="lightbox-box">
-      <div class="lightbox-top">
-        <span class="lightbox-title" id="lightboxTitle">Step Photo</span>
-        <button type="button" class="lightbox-btn" id="lightboxClose" aria-label="Close photo viewer">Close ✕</button>
+  <!-- Full-Screen Editorial Lightbox -->
+  <div class="lightbox no-print" id="lightbox" role="dialog" aria-modal="true" aria-label="Residence photo viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <span class="lightbox-title" id="lightboxTitle">Residence Photo</span>
+        <button type="button" class="lb-btn" id="lightboxClose" aria-label="Close photo viewer">Close</button>
       </div>
-      <div class="lightbox-img-wrap">
+      <div class="lightbox-stage">
         <img id="lightboxImg" src="" alt="" />
       </div>
-      <div class="lightbox-caption">
+      <div class="lightbox-foot">
         <span id="lightboxCaption"></span>
-        <div class="lightbox-nav">
-          <button type="button" class="lightbox-btn" id="lightboxPrev">← Prev</button>
-          <button type="button" class="lightbox-btn" id="lightboxNext">Next →</button>
+        <div class="lightbox-controls">
+          <button type="button" class="lb-btn" id="lightboxPrev">Previous</button>
+          <button type="button" class="lb-btn" id="lightboxNext">Next</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       // Optional private guest parameters via URL hash (#code=...&wifi=...) or query (?code=...&wifi=...)
-      // Using the hash fragment (#...) keeps codes out of server logs and public git history.
+      // Using the hash fragment keeps sensitive codes out of server logs and public git history.
       function readGuestParams() {
         const hashRaw = window.location.hash ? window.location.hash.slice(1) : '';
         const hashParams = new URLSearchParams(hashRaw.includes('=') ? hashRaw : '');
@@ -2007,7 +2823,7 @@
         copyStep2.textContent = 'Code: ' + guest.code;
         copyStep2.classList.remove('is-hidden');
 
-        document.getElementById('checkinSectionTag').textContent = 'Steps 1–4 · Lockbox Code: ' + guest.code;
+        document.getElementById('checkinSectionTag').textContent = 'Steps 01–04 · Lockbox Code ' + guest.code;
 
         const calloutCode = document.getElementById('calloutLockboxText');
         calloutCode.textContent = '';
@@ -2044,7 +2860,7 @@
         });
       }
 
-      // Image fallback chain: 1200 -> 720 -> 120 so Airbnb CDN images never break
+      // Image fallback chain for Airbnb CDN images: 1200 -> 720 -> 120
       document.querySelectorAll('img[data-base]').forEach((img) => {
         img.dataset.attempt = '0';
         img.addEventListener('error', () => {
@@ -2059,6 +2875,29 @@
           }
         });
       });
+
+      // Active navigation scroll-spy
+      const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+      const sections = navLinks
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = '#' + entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle('active', link.getAttribute('href') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
 
       // Toast helper
       const toastEl = document.getElementById('toast');
@@ -2089,33 +2928,45 @@
               document.execCommand('copy');
               document.body.removeChild(ta);
             }
-            const orig = btn.textContent;
-            if (btn.classList.contains('btn-subtle')) {
+            if (btn.classList.contains('btn-copy')) {
+              const orig = btn.textContent;
               btn.classList.add('copied');
-              btn.textContent = 'Copied ✓';
+              btn.textContent = 'Copied';
               setTimeout(() => {
                 btn.classList.remove('copied');
                 btn.textContent = orig;
               }, 1600);
             }
-            showToast(label + ' copied: ' + text);
+            showToast(label + ' copied to clipboard');
           } catch (err) {
-            showToast('Could not copy automatically — please copy manually.');
+            showToast('Unable to copy automatically — please select and copy manually.');
           }
         });
       });
 
-      // Interactive checkout checklist
-      document.querySelectorAll('#checkoutList .check-item').forEach((item) => {
+      // Interactive checkout checklist with progress counter
+      const checkItems = Array.from(document.querySelectorAll('#checkoutList .check-item'));
+      const progressLabel = document.getElementById('progressLabel');
+      const progressFill = document.getElementById('progressFill');
+
+      function updateChecklistProgress() {
+        const done = checkItems.filter((item) => item.querySelector('input').checked).length;
+        progressLabel.textContent = done + ' / ' + checkItems.length + ' completed';
+        progressFill.style.width = Math.round((done / checkItems.length) * 100) + '%';
+      }
+
+      checkItems.forEach((item) => {
         const cb = item.querySelector('input[type="checkbox"]');
         item.addEventListener('click', (e) => {
           if (e.target !== cb && e.target.tagName !== 'LABEL') {
             cb.checked = !cb.checked;
           }
           item.classList.toggle('checked', cb.checked);
+          updateChecklistProgress();
         });
         cb.addEventListener('change', () => {
           item.classList.toggle('checked', cb.checked);
+          updateChecklistProgress();
         });
       });
 
@@ -2138,31 +2989,28 @@
       document.getElementById('savePdfTopBtn').addEventListener('click', saveAsPdf);
       document.getElementById('savePdfHeroBtn').addEventListener('click', saveAsPdf);
 
-      // Lightbox gallery for all step photos
+      // Editorial Lightbox Gallery
       const galleryItems = [
-        { title: 'Step 1 · Building Entrance', caption: '72 Saxon Drive — white-painted building facade.' },
+        { title: '01 · Building Entrance', caption: '72 Saxon Drive, London W3 0NS — white-painted building facade.' },
         {
-          title: guest.code ? 'Step 2 · Lockbox & Keys (Code: ' + guest.code + ')' : 'Step 2 · Lockbox & Keys',
+          title: guest.code ? '02 · Grey Lockbox (Code: ' + guest.code + ')' : '02 · Grey Lockbox (Top Left)',
           caption: 'Top-left grey lockbox. Return keys here at checkout (£30 fee for unreturned keys).'
         },
-        { title: 'Step 3 · Driveway Parking', caption: '1 allocated spot on driveway. Avoid street parking Mon–Fri 10–11am & 2–3pm.' },
-        { title: 'Step 4 · Apartment Entrance', caption: 'The middle blue door is your flat entrance.' },
+        { title: '03 · Private Driveway Parking', caption: '1 allocated spot on driveway. Street parking Mon–Fri 10:00–11:00 & 14:00–15:00 is permit only.' },
+        { title: '04 · Private Flat Entrance', caption: 'The middle blue door inside the hallway is your residence entrance.' },
         {
-          title: 'Step 5 · Wi-Fi Router',
+          title: '05 · High-Speed Fibre Wi-Fi',
           caption: guest.wifi
             ? 'Network: CommunityFibre10Gb_7B56E · Password: ' + guest.wifi
             : 'Network: CommunityFibre10Gb_7B56E · Password sent via Airbnb message.'
         },
-        { title: 'Step 6 · Bathroom Electric Window', caption: 'Press "Up" once to open, "Down" once to shut.' },
-        { title: 'Step 7 · Bathroom Mirror Light', caption: 'Swipe your hand under the mirror to activate the light sensor.' },
-        { title: 'Step 8 · Capsule Coffee Machine', caption: 'Ensure water in tank, pop in capsule, press button to turn on, press again after 15 seconds.' },
-        { title: 'Step 9 · Washer / Dryer', caption: 'Located in the kitchen.' },
-        { title: 'Step 10 · Dishwasher', caption: 'Located in the kitchen.' },
-        { title: 'Step 11 · Waste & Recycling Bins', caption: 'Black = rubbish · Blue = recycling · Green = food waste.' },
-        { title: 'Step 12 · Classic London Black Cab Tour', caption: 'Half-day private London highlights tour with pickup & drop-off.' },
-        { title: 'Step 13 · Getting Around London', caption: 'West Acton (Central, 0.3 mi), North Ealing (Piccadilly, 0.7 mi), Bus 440 (0.2 mi) & taxi apps.' },
-        { title: 'Step 14 · No Pets, Smoking, or Parties', caption: 'Strictly prohibited — £100 fee (plus additional Airbnb house rule surcharges).' },
-        { title: 'Step 15 · White Linens & Towels Care', caption: '£30 fee for unreasonable staining, including makeup stains.' }
+        { title: '06 · Bathroom Electric Window', caption: 'Press "Up" once to open and "Down" once to shut.' },
+        { title: '07 · Illuminated Bathroom Mirror', caption: 'Swipe your hand underneath the mirror to activate the LED sensor.' },
+        { title: '08 · Capsule Espresso Machine', caption: 'Ensure water is in the tank, insert capsule, press button to turn on, press again after 15 seconds.' },
+        { title: '09 · Washer / Dryer', caption: 'Integrated in the kitchen.' },
+        { title: '10 · Dishwasher', caption: 'Located in the kitchen.' },
+        { title: 'Concierge Pick · Classic London Black Cab Tour', caption: 'Private half-day London highlights tour with pickup and drop-off.' },
+        { title: 'Linens & Towels Care', caption: 'Please care for our crisp white linens and towels (£30 fee for unreasonable staining, including makeup).' }
       ];
 
       const mediaNodes = Array.from(document.querySelectorAll('[data-lightbox-index]'));
