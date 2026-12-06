@@ -542,6 +542,132 @@
       color: var(--muted);
     }
 
+    /* Guest 48-Hour Access Unlock Bar */
+    .unlock-bar {
+      margin: 18px 24px 0;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--navy);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .unlock-bar.is-unlocked {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      border-left-color: var(--green-ink);
+    }
+
+    .unlock-copy {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 300px;
+    }
+
+    .unlock-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--brass-soft);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .unlock-bar.is-unlocked .unlock-icon {
+      background: rgba(25, 94, 54, 0.12);
+      color: var(--green-ink);
+    }
+
+    .unlock-title {
+      font-weight: 700;
+      font-size: 13.8px;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .unlock-sub {
+      font-size: 12.2px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.42;
+    }
+
+    .unlock-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 310px;
+      justify-content: flex-end;
+    }
+
+    .unlock-input {
+      flex: 1;
+      min-width: 190px;
+      max-width: 280px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .unlock-input::placeholder {
+      font-family: var(--font-sans);
+      color: var(--muted);
+    }
+
+    .unlock-input:focus {
+      border-color: var(--brass);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(161, 122, 72, 0.14);
+    }
+
+    .unlock-status {
+      width: 100%;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 8px 11px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .unlock-status.show {
+      display: block;
+    }
+
+    .unlock-status.info {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-ink);
+    }
+
+    .unlock-status.error {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-ink);
+    }
+
+    .unlock-status.success {
+      background: rgba(25, 94, 54, 0.08);
+      border: 1px solid var(--green-border);
+      color: var(--green-ink);
+    }
+
     /* Editorial Chapter Sections */
     .chapter {
       margin-top: 56px;
@@ -1552,6 +1678,9 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
         margin: -30px 14px 0;
       }
+      .unlock-bar {
+        margin: 14px 14px 0;
+      }
       .dossier-cell {
         border-bottom: 1px solid var(--border);
       }
@@ -1596,6 +1725,16 @@
       .dossier-strip {
         grid-template-columns: 1fr;
         margin: -26px 8px 0;
+      }
+      .unlock-bar {
+        margin: 12px 8px 0;
+        padding: 14px 16px;
+      }
+      .unlock-form {
+        width: 100%;
+      }
+      .unlock-input {
+        max-width: none;
       }
       .dossier-cell {
         border-right: none;
@@ -1647,6 +1786,7 @@
       .no-print,
       .topbar,
       .hero-actions,
+      .unlock-bar,
       .zoom-hint,
       .btn-copy,
       .lightbox,
@@ -2138,8 +2278,9 @@
             Lockbox
           </span>
           <button type="button" class="btn btn-copy is-hidden" id="copyCodeEssential" data-copy="" data-copy-label="Lockbox code">Copy</button>
+          <a class="btn btn-copy no-print" id="jumpUnlockBtn" href="#unlockBar">Unlock</a>
         </div>
-        <div class="dossier-val placeholder" id="essentialLockboxValue">Sent via Airbnb message</div>
+        <div class="dossier-val placeholder" id="essentialLockboxValue">Unlocks 48h pre-check-in</div>
         <div class="dossier-sub">
           <strong>Top-left grey lockbox</strong>.<br />
           Enter via the <strong>middle blue door</strong>.
@@ -2185,6 +2326,32 @@
           Permit-only street Mon–Fri 10–11 &amp; 14–15.
         </div>
       </div>
+    </section>
+
+    <!-- Secure 48-Hour Guest Access Verification Bar -->
+    <section class="unlock-bar no-print" id="unlockBar" aria-label="Unlock guest lockbox code">
+      <div class="unlock-copy">
+        <span class="unlock-icon" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg>
+        </span>
+        <div>
+          <div class="unlock-title" id="unlockTitle">Unlock Your Lockbox Code</div>
+          <div class="unlock-sub" id="unlockSub">Available from <strong>48 hours before check-in</strong> (16:00 London time). Enter your <strong>Airbnb confirmation code</strong> (e.g. HMXXXXXXXX) or the <strong>last 4 digits of your phone number</strong>.</div>
+        </div>
+      </div>
+      <form class="unlock-form" id="unlockForm" autocomplete="off">
+        <input
+          type="text"
+          class="unlock-input"
+          id="unlockInput"
+          placeholder="Confirmation code or last 4 phone digits"
+          aria-label="Airbnb confirmation code or last 4 digits of phone number"
+          maxlength="20"
+          required
+        />
+        <button type="submit" class="btn btn-navy" id="unlockSubmitBtn">Unlock Code</button>
+      </form>
+      <div class="unlock-status" id="unlockStatus" role="status" aria-live="polite"></div>
     </section>
 
     <!-- Chapter 01: Arrival & Self Check-In -->
@@ -2277,12 +2444,12 @@
         </article>
       </div>
 
-      <!-- Wide Landscape Split Card for Step 04 (matches natural 16:9 ratio!) -->
+      <!-- Wide Landscape Split Card for Step 04 (true 90-degree hallway corner!) -->
       <article class="split-feature" style="margin-top: 20px;">
         <div class="photo-frame ratio-wide" data-lightbox-index="3">
           <img
             src="assets/04-blue-door.jpg"
-            alt="Straight-on symmetrical interior hallway view showing the royal-blue apartment doors"
+            alt="Straightened interior hallway corner showing the middle royal-blue entrance door on the left and the Premium London Stay blue door at 90 degrees on the right"
             loading="eager"
           />
           <span class="step-num-tag">04</span>
@@ -2293,7 +2460,7 @@
         <div class="split-feature-body">
           <span class="badge-pill">Private Entrance</span>
           <h3 class="card-title">Middle Blue Door</h3>
-          <p class="card-text">Once inside the main building hallway, unlock the <strong>middle blue door</strong> — this leads directly up the bright private staircase into your residence.</p>
+          <p class="card-text">Once inside the main building hallway, unlock the <strong>middle royal-blue door straight ahead</strong> (shown on the left). Note that the blue door with the <strong>“Premium London Stay”</strong> plaque is on the adjacent wall at a <strong>90° angle to the right</strong> — your flat entrance is the middle door facing you.</p>
           <p class="card-text" style="font-size: 12.8px; color: var(--muted);">When heading out, always double-check that the door locks securely behind you and keep your keys handy.</p>
         </div>
       </article>
@@ -2949,6 +3116,10 @@
 
   <script>
     (function () {
+      const UNLOCK_API_URL = 'https://the-executive-unlock.mavrommatis.workers.dev/unlock';
+      const SESSION_CODE_KEY = 'the_executive_unlocked_code';
+      const SESSION_STAY_KEY = 'the_executive_unlocked_stay';
+
       // Optional private guest parameters via URL hash (#code=...&wifi=...) or query (?code=...&wifi=...)
       // Using the hash fragment keeps sensitive codes out of server logs and public git history.
       function readGuestParams() {
@@ -2961,44 +3132,69 @@
       }
 
       const guest = readGuestParams();
+      let activeLockboxCode = '';
 
-      if (guest.code) {
+      function applyLockboxCode(code, stayMeta) {
+        activeLockboxCode = code;
+
         const essentialVal = document.getElementById('essentialLockboxValue');
-        essentialVal.textContent = guest.code;
+        essentialVal.textContent = code;
         essentialVal.classList.remove('placeholder');
         essentialVal.classList.add('mono', 'code-lg');
 
         const copyEssential = document.getElementById('copyCodeEssential');
-        copyEssential.setAttribute('data-copy', guest.code);
+        copyEssential.setAttribute('data-copy', code);
         copyEssential.classList.remove('is-hidden');
 
+        const jumpUnlockBtn = document.getElementById('jumpUnlockBtn');
+        if (jumpUnlockBtn) jumpUnlockBtn.classList.add('is-hidden');
+
         const copyStep2 = document.getElementById('copyCodeStep2');
-        copyStep2.setAttribute('data-copy', guest.code);
-        copyStep2.textContent = 'Code: ' + guest.code;
+        copyStep2.setAttribute('data-copy', code);
+        copyStep2.textContent = 'Code: ' + code;
         copyStep2.classList.remove('is-hidden');
 
-        document.getElementById('checkinSectionTag').textContent = 'Steps 01–04 · Lockbox Code ' + guest.code;
+        document.getElementById('checkinSectionTag').textContent = 'Steps 01–04 · Lockbox Code ' + code;
 
         const calloutCode = document.getElementById('calloutLockboxText');
         calloutCode.textContent = '';
         calloutCode.append('Code: ');
         const strongCallout = document.createElement('strong');
-        strongCallout.textContent = guest.code;
+        strongCallout.textContent = code;
         calloutCode.append(strongCallout);
 
         const step2Code = document.getElementById('step2CodeText');
         step2Code.textContent = '';
         step2Code.append('Code: ');
         const strongStep2 = document.createElement('strong');
-        strongStep2.textContent = guest.code;
+        strongStep2.textContent = code;
         step2Code.append(strongStep2, '.');
 
         const checkoutCode = document.getElementById('checkoutLockboxCode');
         checkoutCode.textContent = '';
         checkoutCode.append(' (Code: ');
         const strongCheckout = document.createElement('strong');
-        strongCheckout.textContent = guest.code;
+        strongCheckout.textContent = code;
         checkoutCode.append(strongCheckout, ')');
+
+        if (galleryItems && galleryItems[1]) {
+          galleryItems[1].title = '02 · Grey Lockbox (Code: ' + code + ')';
+        }
+
+        const unlockBar = document.getElementById('unlockBar');
+        const unlockForm = document.getElementById('unlockForm');
+        const unlockTitle = document.getElementById('unlockTitle');
+        const unlockSub = document.getElementById('unlockSub');
+        const unlockStatus = document.getElementById('unlockStatus');
+        if (unlockBar) {
+          unlockBar.classList.add('is-unlocked');
+          if (unlockForm) unlockForm.classList.add('is-hidden');
+          if (unlockStatus) unlockStatus.classList.remove('show');
+          unlockTitle.textContent = 'Guest Access Unlocked';
+          unlockSub.textContent = stayMeta && stayMeta.checkIn && stayMeta.checkOut
+            ? 'Reservation verified (' + stayMeta.checkIn + ' to ' + stayMeta.checkOut + '). Lockbox code is now filled in across the guide and ready for PDF export.'
+            : 'Lockbox code is now filled in across the guide and ready for PDF export.';
+        }
       }
 
       if (guest.wifi) {
@@ -3154,7 +3350,7 @@
           caption: 'Use the top-left grey lockbox to collect keys. Return keys here at checkout (£30 fee for unreturned keys).'
         },
         { title: '03 · Private Driveway Parking', caption: '1 allocated spot on driveway. Street parking Mon–Fri 10:00–11:00 & 14:00–15:00 is permit only.' },
-        { title: '04 · Middle Blue Door', caption: 'Your private entrance inside the main building hallway.' },
+        { title: '04 · Middle Blue Door', caption: 'Your private entrance is the middle royal-blue door straight ahead (the "Premium London Stay" door is at 90° on the right wall).' },
         {
           title: '05 · Living Room & 10-Gigabit (10 Gbps) Fibre Wi-Fi',
           caption: 'Unlimited 10 Gbps speed · Network: CommunityFibre10Gb_7B56E · Password: ' + (guest.wifi || '7KrKbtg@hq')
@@ -3170,6 +3366,86 @@
         { title: 'Concierge Pick · Classic London Black Cab Tour', caption: 'Private half-day London highlights tour with pickup and drop-off included.' },
         { title: 'Bedroom & White Linens Care', caption: 'Please take good care of our white linens and towels (£30 fee for unreasonable staining, including makeup).' }
       ];
+
+      // Initialize lockbox code from direct #code= link or prior session unlock
+      if (guest.code) {
+        applyLockboxCode(guest.code);
+      } else {
+        try {
+          const savedCode = sessionStorage.getItem(SESSION_CODE_KEY);
+          const savedStayRaw = sessionStorage.getItem(SESSION_STAY_KEY);
+          if (savedCode) {
+            applyLockboxCode(savedCode, savedStayRaw ? JSON.parse(savedStayRaw) : null);
+          }
+        } catch {}
+      }
+
+      // 48-hour live Airbnb iCal verification via Cloudflare Worker
+      const unlockForm = document.getElementById('unlockForm');
+      const unlockInput = document.getElementById('unlockInput');
+      const unlockSubmitBtn = document.getElementById('unlockSubmitBtn');
+      const unlockStatus = document.getElementById('unlockStatus');
+
+      function showUnlockStatus(kind, msg) {
+        unlockStatus.className = 'unlock-status show ' + kind;
+        unlockStatus.textContent = msg;
+      }
+
+      if (unlockForm) {
+        unlockForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const identifier = (unlockInput.value || '').trim();
+          if (!identifier) return;
+
+          unlockSubmitBtn.disabled = true;
+          const prevLabel = unlockSubmitBtn.textContent;
+          unlockSubmitBtn.textContent = 'Verifying...';
+          unlockStatus.className = 'unlock-status';
+
+          try {
+            const res = await fetch(UNLOCK_API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ identifier }),
+            });
+            const data = await res.json().catch(() => ({}));
+
+            if (res.ok && data.unlocked && data.lockboxCode) {
+              const stayMeta = { checkIn: data.checkIn, checkOut: data.checkOut };
+              try {
+                sessionStorage.setItem(SESSION_CODE_KEY, data.lockboxCode);
+                sessionStorage.setItem(SESSION_STAY_KEY, JSON.stringify(stayMeta));
+              } catch {}
+              applyLockboxCode(data.lockboxCode, stayMeta);
+              showToast('Lockbox code unlocked');
+            } else if (data.reason === 'too_early' && data.unlocksAt) {
+              const dt = new Date(data.unlocksAt);
+              const londonFmt = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Europe/London',
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              }).format(dt);
+              showUnlockStatus(
+                'info',
+                'Your booking for ' + (data.checkIn || 'your upcoming stay') + ' is confirmed! Access details unlock 48 hours before check-in — on ' + londonFmt + ' (London time).'
+              );
+            } else {
+              showUnlockStatus(
+                'error',
+                data.message || 'Could not match that confirmation code or phone number. Please double-check your Airbnb booking or message Harry.'
+              );
+            }
+          } catch {
+            showUnlockStatus(
+              'error',
+              'Unable to reach the verification service right now. Please try again shortly or check your Airbnb messages.'
+            );
+          } finally {
+            unlockSubmitBtn.disabled = false;
+            unlockSubmitBtn.textContent = prevLabel;
+          }
+        });
+      }
 
       const mediaNodes = Array.from(document.querySelectorAll('[data-lightbox-index]'));
       const mediaByIndex = new Map();
