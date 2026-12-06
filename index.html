@@ -245,6 +245,37 @@
       color: #ffffff;
     }
 
+    .btn-locked {
+      background: rgba(16, 29, 49, 0.72);
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(200, 166, 117, 0.45);
+    }
+
+    .btn-locked:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--brass-light);
+    }
+
+    .btn-locked-hero {
+      background: rgba(16, 29, 49, 0.75);
+      color: rgba(255, 255, 255, 0.92);
+      border-color: rgba(200, 166, 117, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-locked-hero:hover {
+      background: rgba(161, 122, 72, 0.85);
+      border-color: var(--brass-light);
+      color: #ffffff;
+    }
+
+    .unlock-bar.pulse-attention {
+      box-shadow: 0 0 0 4px rgba(161, 122, 72, 0.32), var(--shadow-md);
+      border-color: var(--brass);
+    }
+
     .btn-glass {
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
@@ -926,11 +957,19 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+
+    .split-feature > * {
+      min-width: 0;
     }
 
     .split-feature .photo-frame {
+      aspect-ratio: auto;
+      width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 250px;
     }
 
     .split-feature-body {
@@ -984,12 +1023,18 @@
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 230px minmax(0, 1fr);
       flex: 1;
+    }
+
+    .control-row-card > * {
+      min-width: 0;
     }
 
     .control-row-card .photo-frame {
       aspect-ratio: auto;
+      width: 100%;
+      min-width: 0;
       min-height: 165px;
       height: 100%;
     }
@@ -1230,12 +1275,19 @@
       overflow: hidden;
       box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: 420px 1fr;
+      grid-template-columns: 420px minmax(0, 1fr);
+    }
+
+    .tour-feature > * {
+      min-width: 0;
     }
 
     .tour-feature .photo-frame {
-      aspect-ratio: 16 / 10;
+      aspect-ratio: auto;
+      width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 290px;
     }
 
     .tour-body {
@@ -1696,6 +1748,12 @@
       .transit-layout,
       .policy-split {
         grid-template-columns: 1fr;
+      }
+      .split-feature .photo-frame,
+      .tour-feature .photo-frame {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
       }
       .etiquette-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2189,13 +2247,12 @@
         <a href="#etiquette">Etiquette</a>
         <a href="#departure">Departure</a>
       </nav>
-      <button type="button" class="btn btn-navy" id="savePdfTopBtn">
+      <button type="button" class="btn btn-locked" id="savePdfTopBtn" data-pdf-trigger="true">
         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
-        Save as PDF
+        <span>Unlock to Download PDF</span>
       </button>
     </div>
   </header>
@@ -2205,8 +2262,7 @@
     <section class="hero" aria-label="Residence overview">
       <img
         class="hero-bg"
-        src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/87ca6b72-c509-4cd4-9c3b-b64d8557e9f8.jpg?im_w=1680"
-        data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/87ca6b72-c509-4cd4-9c3b-b64d8557e9f8.jpg"
+        src="assets/hero-living.jpg"
         alt="Sunlit living room of The Executive featuring light-grey tufted sofa, breakfast bar, and warm oak flooring"
         loading="eager"
       />
@@ -2229,13 +2285,12 @@
         </div>
 
         <div class="hero-actions no-print">
-          <button type="button" class="btn btn-brass" id="savePdfHeroBtn">
+          <button type="button" class="btn btn-locked-hero" id="savePdfHeroBtn" data-pdf-trigger="true">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            Save / Print PDF
+            <span>Unlock to Download PDF</span>
           </button>
           <a class="btn btn-glass" href="https://www.google.com/maps/search/?api=1&query=72+Saxon+Drive,+London+W3+0NS,+United+Kingdom" target="_blank" rel="noopener noreferrer">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -2351,6 +2406,14 @@
         />
         <button type="submit" class="btn btn-navy" id="unlockSubmitBtn">Unlock Code</button>
       </form>
+      <button type="button" class="btn btn-brass is-hidden" id="savePdfBannerBtn" data-pdf-trigger="true">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Download PDF Guide</span>
+      </button>
       <div class="unlock-status" id="unlockStatus" role="status" aria-live="polite"></div>
     </section>
 
@@ -2480,8 +2543,7 @@
       <article class="split-feature">
         <div class="photo-frame" data-lightbox-index="4">
           <img
-            src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/de60aed0-1557-40ac-a0ee-4e8dbc0be3e4.jpg?im_w=1200"
-            data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/de60aed0-1557-40ac-a0ee-4e8dbc0be3e4.jpg"
+            src="assets/05-living-wifi.jpg"
             alt="Sunlit living room of The Executive featuring cream channel-tufted sofa beneath the window, sheer grey curtains, floor lamp, and breakfast bar"
             loading="eager"
           />
@@ -2519,8 +2581,7 @@
         <article class="card">
           <div class="photo-frame ratio-portrait" data-lightbox-index="5">
             <img
-              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/6b4830f6-b292-4a27-a34a-1f759fec5653.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/6b4830f6-b292-4a27-a34a-1f759fec5653.jpg"
+              src="assets/06-bathroom-suite.jpg"
               alt="Marble-tiled bathroom with wood-slat ceiling, LED smart mirror cabinet, Lusso stone vanity, Velux skylight window, and monsoon shower"
               loading="eager"
             />
@@ -2540,8 +2601,7 @@
           <article class="control-row-card">
             <div class="photo-frame" data-lightbox-index="6">
               <img
-                src="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg?im_w=1200"
-                data-base="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg"
+                src="assets/06-velux-switch.jpg"
                 alt="Velux wireless wall switch with Up, Stop, and Down buttons for the electric bathroom window"
                 loading="eager"
               />
@@ -2559,8 +2619,7 @@
           <article class="control-row-card">
             <div class="photo-frame" data-lightbox-index="7">
               <img
-                src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/ab379657-fe9e-42d4-a61d-94c3ed1ebbc1.jpg?im_w=1200"
-                data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/ab379657-fe9e-42d4-a61d-94c3ed1ebbc1.jpg"
+                src="assets/07-mirror-vanity.jpg"
                 style="object-position: center 22%;"
                 alt="Close-up of the Lusso stone vanity, matte-black wall tap, and underside of the LED smart mirror cabinet"
                 loading="eager"
@@ -2603,8 +2662,7 @@
         <article class="card">
           <div class="photo-frame" data-lightbox-index="9">
             <img
-              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/3b758a9e-8b33-47d8-8489-a73f6e2d11ef.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/3b758a9e-8b33-47d8-8489-a73f6e2d11ef.jpg"
+              src="assets/09-kitchen.jpg"
               alt="Contemporary white Shaker kitchen with solid oak worktops, built-in oven and microwave, and integrated washer/dryer and dishwasher"
               loading="eager"
             />
@@ -2801,8 +2859,7 @@
         <article class="card">
           <div class="photo-frame" data-lightbox-index="10">
             <img
-              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/7bd69586-8d2a-4b7d-be4f-72312891fc83.jpeg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/7bd69586-8d2a-4b7d-be4f-72312891fc83.jpeg"
+              src="assets/local-park.jpg"
               alt="Sunny green expanse and leafy trees at North Acton Playing Fields"
               loading="eager"
             />
@@ -2820,8 +2877,7 @@
         <article class="card">
           <div class="photo-frame" data-lightbox-index="11">
             <img
-              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/02c7d8fc-e57d-4b81-9ce8-05a3e062827e.jpeg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/02c7d8fc-e57d-4b81-9ce8-05a3e062827e.jpeg"
+              src="assets/local-church.jpg"
               alt="Historic 1930s red-brick exterior of St Gabriel's Church with rose window"
               loading="eager"
             />
@@ -2839,8 +2895,7 @@
         <article class="card">
           <div class="photo-frame" data-lightbox-index="12">
             <img
-              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/fa820d16-f63b-432e-9ad2-28302f691ced.jpeg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/fa820d16-f63b-432e-9ad2-28302f691ced.jpeg"
+              src="assets/local-pub.jpg"
               alt="The Greystoke traditional 1930s London pub opposite North Ealing Tube station"
               loading="eager"
             />
@@ -2965,8 +3020,7 @@
         <article class="card">
           <div class="photo-frame" data-lightbox-index="14">
             <img
-              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/dd00027d-3aba-424c-aadb-f4e96d44e7f2.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/dd00027d-3aba-424c-aadb-f4e96d44e7f2.jpg"
+              src="assets/bedroom-linens.jpg"
               alt="The Executive sunlit bedroom dressed in crisp white linens with two neatly rolled white bath towels on the bed"
               loading="eager"
             />
@@ -3114,6 +3168,8 @@
   <!-- Toast -->
   <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/jspdf.umd.min.js"></script>
+  <script src="assets/pdf-builder.js"></script>
   <script>
     (function () {
       const UNLOCK_API_URL = 'https://the-executive-unlock.mavrommatis.workers.dev/unlock';
@@ -3133,9 +3189,35 @@
 
       const guest = readGuestParams();
       let activeLockboxCode = '';
+      let activeStayMeta = null;
+      const activeWifiPass = guest.wifi || '7KrKbtg@hq';
+
+      const DOWNLOAD_ICON_SVG = '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>';
+
+      function enablePdfButtons() {
+        const topBtn = document.getElementById('savePdfTopBtn');
+        const heroBtn = document.getElementById('savePdfHeroBtn');
+        const bannerBtn = document.getElementById('savePdfBannerBtn');
+
+        if (topBtn) {
+          topBtn.classList.remove('btn-locked');
+          topBtn.classList.add('btn-navy');
+          topBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>Download PDF</span>';
+        }
+        if (heroBtn) {
+          heroBtn.classList.remove('btn-locked-hero');
+          heroBtn.classList.add('btn-brass');
+          heroBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>Download PDF</span>';
+        }
+        if (bannerBtn) {
+          bannerBtn.classList.remove('is-hidden');
+        }
+      }
 
       function applyLockboxCode(code, stayMeta) {
         activeLockboxCode = code;
+        activeStayMeta = stayMeta || null;
+        enablePdfButtons();
 
         const essentialVal = document.getElementById('essentialLockboxValue');
         essentialVal.textContent = code;
@@ -3323,24 +3405,47 @@
         });
       });
 
-      // Save as PDF button: ensure all images finish decoding before invoking print dialog
-      async function saveAsPdf() {
-        const imgs = Array.from(document.querySelectorAll('img'));
-        await Promise.all(
-          imgs.map((img) => {
-            if (img.complete) return Promise.resolve();
-            return new Promise((resolve) => {
-              img.addEventListener('load', resolve, { once: true });
-              img.addEventListener('error', resolve, { once: true });
-              setTimeout(resolve, 4000);
-            });
-          })
-        );
-        window.print();
+      // Direct instant PDF download (gated strictly behind verified guest unlock — never triggers print dialog)
+      let isGeneratingPdf = false;
+      async function handlePdfDownload(triggerBtn) {
+        if (!activeLockboxCode) {
+          const bar = document.getElementById('unlockBar');
+          const input = document.getElementById('unlockInput');
+          if (bar) {
+            bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            bar.classList.add('pulse-attention');
+            setTimeout(() => bar.classList.remove('pulse-attention'), 1800);
+          }
+          if (input) setTimeout(() => input.focus(), 350);
+          showToast('Verify your booking first to download your personalized PDF guide.');
+          return;
+        }
+
+        if (isGeneratingPdf) return;
+        isGeneratingPdf = true;
+        const labelSpan = triggerBtn ? triggerBtn.querySelector('span') : null;
+        const prevText = labelSpan ? labelSpan.textContent : '';
+        if (labelSpan) labelSpan.textContent = 'Generating PDF...';
+
+        try {
+          const filename = await window.ExecutivePdfBuilder.buildAndDownloadPdf({
+            lockboxCode: activeLockboxCode,
+            wifiSsid: 'CommunityFibre10Gb_7B56E',
+            wifiPass: activeWifiPass,
+            stay: activeStayMeta,
+          });
+          showToast('Downloaded ' + filename);
+        } catch (err) {
+          showToast('Could not generate PDF — please try again.');
+        } finally {
+          isGeneratingPdf = false;
+          if (labelSpan) labelSpan.textContent = prevText;
+        }
       }
 
-      document.getElementById('savePdfTopBtn').addEventListener('click', saveAsPdf);
-      document.getElementById('savePdfHeroBtn').addEventListener('click', saveAsPdf);
+      document.querySelectorAll('[data-pdf-trigger="true"]').forEach((btn) => {
+        btn.addEventListener('click', () => handlePdfDownload(btn));
+      });
 
       // Editorial Lightbox Gallery (15 curated photos)
       const galleryItems = [

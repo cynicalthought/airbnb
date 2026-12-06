@@ -9,6 +9,6 @@ Static, mobile-friendly, print-to-PDF guest arrival dossier for **The Executive*
 - The Worker verifies the booking live against the Airbnb iCal calendar and only releases the lockbox code within **48 hours before check-in (16:00 Europe/London)** through **11:00 Europe/London on checkout day**.
 - Direct `#code=LOCKBOX_CODE` hash links also continue to work as an instant host override.
 
-## Saving as PDF
+## Instant Personalized PDF Download
 
-Once unlocked, click **Save as PDF** at the top of the page and choose **Save as PDF** in the browser print dialog for a formatted A4 welcome dossier with photos, lockbox code, Wi-Fi details, and clickable links.
+PDF downloads are locked until a guest verifies their booking (or opens a `#code=...` override link). Once unlocked, clicking **Download PDF** immediately downloads a formatted 4-page A4 arrival dossier (`The-Executive-Arrival-Guide.pdf`) containing the verified lockbox code, Wi-Fi credentials, stay dates, photos, and clickable links—without opening a print dialog.
