@@ -143,6 +143,844 @@
     doc.line(14, y + 7.8, 34, y + 7.8);
   }
 
+  // ===========================================================================
+  // JAPANESE 4-PAGE HIGH-DPI CANVAS-TO-PDF RENDERER (Native JP Fonts + Links)
+  // ===========================================================================
+  function createJaCanvas() {
+    const scale = 7.0; // ~178 DPI crisp A4 (1470 x 2079 px)
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(210 * scale);
+    canvas.height = Math.round(297 * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, 210, 297);
+    return { canvas, ctx };
+  }
+
+  function cRgb(arr) {
+    return 'rgb(' + arr[0] + ',' + arr[1] + ',' + arr[2] + ')';
+  }
+
+  function cRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function cPhoto(ctx, img, x, y, w, h, focalY = 0.5, focalX = 0.5) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    if (img && img.naturalWidth && img.naturalHeight) {
+      const srcR = img.naturalWidth / img.naturalHeight;
+      const dstR = w / h;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (srcR > dstR) {
+        sw = img.naturalHeight * dstR;
+        sx = (img.naturalWidth - sw) * focalX;
+      } else {
+        sh = img.naturalWidth / dstR;
+        sy = (img.naturalHeight - sh) * focalY;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    } else {
+      ctx.fillStyle = '#e9e4da';
+      ctx.fillRect(x, y, w, h);
+    }
+    ctx.restore();
+    ctx.strokeStyle = cRgb(BORDER);
+    ctx.lineWidth = 0.25;
+    ctx.strokeRect(x, y, w, h);
+  }
+
+  function cWrap(ctx, text, maxW) {
+    const lines = [];
+    let cur = '';
+    for (const ch of String(text || '')) {
+      if (ch === '\n') {
+        lines.push(cur);
+        cur = '';
+        continue;
+      }
+      const next = cur + ch;
+      if (ctx.measureText(next).width > maxW && cur.length > 0) {
+        lines.push(cur);
+        cur = ch === ' ' ? '' : ch;
+      } else {
+        cur = next;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function cDrawWrapped(ctx, text, x, y, maxW, lineH) {
+    const lines = cWrap(ctx, text, maxW);
+    lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineH));
+    return lines.length;
+  }
+
+  function cBadge(ctx, x, y, text) {
+    ctx.font = '700 2.6px "Noto Sans JP", "Hiragino Sans", sans-serif';
+    const tw = ctx.measureText(text).width;
+    cRoundRect(ctx, x, y, tw + 4.4, 5, 1.1);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.fillStyle = cRgb(NAVY);
+    ctx.fillText(text, x + 2.2, y + 3.5);
+  }
+
+  function cRunningHeader(ctx, rightText) {
+    ctx.font = '700 2.6px "Noto Sans JP", "Hiragino Sans", sans-serif';
+    ctx.fillStyle = cRgb(NAVY);
+    ctx.fillText('THE EXECUTIVE  ·  ロンドン W3', 14, 12.5);
+    ctx.fillStyle = cRgb(BRASS);
+    ctx.textAlign = 'right';
+    ctx.fillText(rightText, 196, 12.5);
+    ctx.textAlign = 'left';
+    ctx.strokeStyle = cRgb(BORDER);
+    ctx.lineWidth = 0.3;
+    ctx.beginPath();
+    ctx.moveTo(14, 15);
+    ctx.lineTo(196, 15);
+    ctx.stroke();
+    ctx.strokeStyle = cRgb(BRASS);
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(14, 15);
+    ctx.lineTo(36, 15);
+    ctx.stroke();
+  }
+
+  function cFooter(ctx, pageNum, totalPages, lockboxCode) {
+    ctx.strokeStyle = cRgb(BORDER);
+    ctx.lineWidth = 0.25;
+    ctx.beginPath();
+    ctx.moveTo(14, 285.5);
+    ctx.lineTo(196, 285.5);
+    ctx.stroke();
+    ctx.font = '400 2.5px "Noto Sans JP", "Hiragino Sans", sans-serif';
+    ctx.fillStyle = cRgb(MUTED);
+    ctx.fillText(
+      'The Executive · 72 Saxon Drive, London W3 0NS · キーボックス暗証番号：' + lockboxCode + ' · Wi-Fi：CommunityFibre10Gb_7B56E',
+      14,
+      290
+    );
+    ctx.font = '700 2.6px "Noto Sans JP", "Hiragino Sans", sans-serif';
+    ctx.fillStyle = cRgb(NAVY);
+    ctx.textAlign = 'right';
+    ctx.fillText(pageNum + ' / ' + totalPages + ' ページ', 196, 290);
+    ctx.textAlign = 'left';
+  }
+
+  function cChapter(ctx, y, eyebrow, title, rightMeta) {
+    ctx.font = '700 2.4px "Noto Sans JP", "Hiragino Sans", sans-serif';
+    ctx.fillStyle = cRgb(BRASS);
+    ctx.fillText(eyebrow, 14, y);
+    ctx.font = '700 5.4px "Noto Serif JP", "Hiragino Mincho ProN", serif';
+    ctx.fillStyle = cRgb(NAVY);
+    ctx.fillText(title, 14, y + 5.8);
+    if (rightMeta) {
+      ctx.font = '400 2.6px "Noto Sans JP", "Hiragino Sans", sans-serif';
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.textAlign = 'right';
+      ctx.fillText(rightMeta, 196, y + 5.5);
+      ctx.textAlign = 'left';
+    }
+    ctx.strokeStyle = cRgb(BORDER);
+    ctx.lineWidth = 0.3;
+    ctx.beginPath();
+    ctx.moveTo(14, y + 8);
+    ctx.lineTo(196, y + 8);
+    ctx.stroke();
+    ctx.strokeStyle = cRgb(BRASS);
+    ctx.lineWidth = 0.7;
+    ctx.beginPath();
+    ctx.moveTo(14, y + 8);
+    ctx.lineTo(34, y + 8);
+    ctx.stroke();
+  }
+
+  function buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay) {
+    const JP_SANS = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif';
+    const JP_SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif';
+    const MONO = '"JetBrains Mono", Menlo, monospace';
+    const TOTAL = 4;
+
+    // --- PAGE 1 ---
+    {
+      const { canvas, ctx } = createJaCanvas();
+      cRoundRect(ctx, 14, 11, 182, 50, 3);
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fill();
+      cRoundRect(ctx, 16.2, 13.2, 177.6, 45.6, 2.2);
+      ctx.strokeStyle = 'rgba(200,166,117,0.55)';
+      ctx.lineWidth = 0.3;
+      ctx.stroke();
+
+      cPhoto(ctx, loaded.hero, 120, 15, 71.5, 42, 0.5, 0.55);
+
+      ctx.font = '700 2.5px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS_LIGHT);
+      ctx.fillText('ゲスト到着ガイド  ·  ウェスト・アクトン・ロンドン W3', 20, 21.5);
+      ctx.font = '700 8.8px Georgia, ' + JP_SERIF;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('The Executive', 20, 31.5);
+      ctx.font = '400 3.1px ' + JP_SANS;
+      ctx.fillStyle = '#eceff4';
+      ctx.fillText('72 Saxon Drive, Greater London, England W3 0NS', 20, 37.8);
+      ctx.font = '400 2.6px ' + JP_SANS;
+      ctx.fillStyle = '#c6ceda';
+      ctx.fillText('プライベート1ベッドルーム・ホスト：Harry ／ 補助ホスト：Vasileios', 20, 43.2);
+      if (stay && stay.checkIn && stay.checkOut) {
+        ctx.font = '700 2.7px ' + JP_SANS;
+        ctx.fillStyle = cRgb(BRASS_LIGHT);
+        ctx.fillText('認証済みご滞在：' + stay.checkIn + ' 〜 ' + stay.checkOut, 20, 48.6);
+      }
+
+      cRoundRect(ctx, 20, 51.4, 46, 5.8, 1.3);
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fill();
+      ctx.font = '700 2.5px ' + JP_SANS;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Googleマップを開く  →', 23.2, 55.2);
+
+      // Essentials Strip
+      const sy = 65, sh = 34, cw = 182 / 4;
+      cRoundRect(ctx, 14, sy, 182, sh, 2.5);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.lineWidth = 0.3;
+      ctx.stroke();
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillRect(14, sy, 182, 1.1);
+      for (let i = 1; i < 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(14 + cw * i, sy + 3);
+        ctx.lineTo(14 + cw * i, sy + sh - 3);
+        ctx.stroke();
+      }
+
+      // Cell 1
+      let cx = 17.2;
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('チェックイン・アウト', cx, sy + 6.5);
+      ctx.font = '700 4.8px Georgia, serif';
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('16:00 – 23:00', cx, sy + 13.5);
+      ctx.font = '400 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      ctx.fillText('チェックイン：16:00〜23:00', cx, sy + 19.5);
+      ctx.fillText('チェックアウト：10:00まで', cx, sy + 24);
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.fillText('キーボックスでセルフ入室', cx, sy + 28.6);
+
+      // Cell 2
+      cx = 14 + cw + 3.2;
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('キーボックス暗証番号', cx, sy + 6.5);
+      cRoundRect(ctx, cx, sy + 8.5, 34, 8.2, 1.5);
+      ctx.fillStyle = cRgb(BRASS_SOFT);
+      ctx.fill();
+      ctx.font = '700 5.4px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText(lockboxCode, cx + 3.5, sy + 14.4);
+      ctx.font = '400 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      ctx.fillText('左上のグレーのキーボックス', cx, sy + 21.6);
+      ctx.fillText('真ん中の青いドアから入室', cx, sy + 26);
+      ctx.fillStyle = cRgb(AMBER_INK);
+      ctx.fillText('鍵の未返却は £30 請求', cx, sy + 30.4);
+
+      // Cell 3
+      cx = 14 + cw * 2 + 3.2;
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('10 GBPS 光 WI-FI', cx, sy + 6.5);
+      ctx.font = '700 2.1px ' + JP_SANS;
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.fillText('ネットワーク (SSID)', cx, sy + 11.2);
+      ctx.font = '700 2.5px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText(wifiSsid, cx, sy + 15);
+      ctx.font = '700 2.1px ' + JP_SANS;
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.fillText('パスワード', cx, sy + 19.6);
+      ctx.font = '700 3.1px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText(wifiPass, cx, sy + 24);
+      ctx.font = '400 2.2px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      ctx.fillText('容量無制限・10ギガビット/秒', cx, sy + 29.4);
+
+      // Cell 4
+      cx = 14 + cw * 3 + 3.2;
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('駐車場・郵便番号', cx, sy + 6.5);
+      ctx.font = '700 4.8px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('W3 0NS', cx, sy + 13.8);
+      ctx.font = '400 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      ctx.fillText('敷地内ドライブウェイ1台分', cx, sy + 19.5);
+      ctx.fillStyle = cRgb(RED_INK);
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillText('月〜金 路上駐車禁止時間帯', cx, sy + 24.4);
+      ctx.font = '400 2.3px ' + JP_SANS;
+      ctx.fillText('10:00–11:00 / 14:00–15:00', cx, sy + 28.8);
+
+      // Chapter 01
+      cChapter(ctx, 106, 'CHAPTER 01', '到着・セルフチェックイン', '手順 01–04 · 暗証番号 ' + lockboxCode);
+
+      const pCards = [
+        { num: '01', title: '建物の入口', img: loaded.step1, body: '72 Saxon Drive, London W3 0NSにお越しください。白い玄関ドア横の青い番地「72」が目印です。', note: null },
+        { num: '02', title: 'グレーのキーボックス（左上）', img: loaded.step2, body: '左上のグレーのMaster Lockから鍵をお取りください。暗証番号：' + lockboxCode + '。', note: { bg: AMBER_BG, fg: AMBER_INK, text: 'チェックアウト時は施錠のうえ必ず返却ください（未返却 £30）。' } },
+        { num: '03', title: '敷地内専用駐車場', img: loaded.step3, body: '建物前のドライブウェイに1台分専用スペースがあります。路上駐車はお控えください。', note: { bg: RED_BG, fg: RED_INK, text: '月〜金 10:00–11:00・14:00–15:00は居住者専用（違反切符）。' } },
+      ];
+      pCards.forEach((c, idx) => {
+        const x = 14 + idx * 62, y = 117.5, w = 58, h = 111, ph = 66;
+        cRoundRect(ctx, x, y, w, h, 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = cRgb(BORDER);
+        ctx.lineWidth = 0.28;
+        ctx.stroke();
+        cPhoto(ctx, c.img, x, y, w, ph, 0.5, 0.5);
+        cBadge(ctx, x + 2.5, y + 2.5, c.num);
+
+        ctx.font = '700 3.5px ' + JP_SERIF;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(c.title, x + 3, y + ph + 6.2);
+        ctx.font = '400 2.45px ' + JP_SANS;
+        ctx.fillStyle = cRgb(INK_SOFT);
+        cDrawWrapped(ctx, c.body, x + 3, y + ph + 11, w - 6, 3.6);
+
+        if (c.note) {
+          ctx.font = '700 2.2px ' + JP_SANS;
+          const nl = cWrap(ctx, c.note.text, w - 9);
+          const nh = nl.length * 3.3 + 3.4;
+          const ny = y + h - nh - 2.5;
+          cRoundRect(ctx, x + 2.5, ny, w - 5, nh, 1.3);
+          ctx.fillStyle = cRgb(c.note.bg);
+          ctx.fill();
+          ctx.fillStyle = cRgb(c.note.fg);
+          nl.forEach((l, li) => ctx.fillText(l, x + 4.3, ny + 3.8 + li * 3.3));
+        }
+      });
+
+      // Step 04
+      const s4y = 232.5, s4h = 48;
+      cRoundRect(ctx, 14, s4y, 182, s4h, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+      cPhoto(ctx, loaded.step4, 14, s4y, 84, s4h, 0.5, 0.5);
+      cBadge(ctx, 16.5, s4y + 2.5, '04');
+      ctx.font = '700 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('専用玄関', 103, s4y + 9);
+      ctx.font = '700 4.4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('真ん中のロイヤルブルーのドア', 103, s4y + 15.2);
+      ctx.font = '400 2.65px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(
+        ctx,
+        '建物の共用廊下へ入りましたら、正面にある真ん中のロイヤルブルーのドア（写真左側）を解錠してください。「Premium London Stay」プレート付きの青いドアは右側の壁に90°の角度で設置されています。お部屋の入口は正面の真ん中のドアです。',
+        103,
+        s4y + 21,
+        88,
+        4.1
+      );
+
+      cFooter(ctx, 1, TOTAL, lockboxCode);
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      doc.link(20, 51.4, 46, 5.8, { url: MAPS_URL });
+    }
+
+    // --- PAGE 2 ---
+    {
+      doc.addPage();
+      const { canvas, ctx } = createJaCanvas();
+      cRunningHeader(ctx, 'CHAPTER 02 · お部屋の設備・ご利用案内');
+      cChapter(ctx, 22, 'CHAPTER 02', 'お部屋の設備・ご利用案内', '手順 05–11 · Wi-Fi・バス・キッチン・ゴミ分別');
+
+      // Step 05
+      const s5y = 33, s5h = 48;
+      cRoundRect(ctx, 14, s5y, 182, s5h, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+      cPhoto(ctx, loaded.step5, 14, s5y, 72, s5h, 0.5, 0.5);
+      cBadge(ctx, 16.5, s5y + 2.5, '05');
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('10 GBPS データ無制限・超高速光回線', 91, s5y + 8);
+      ctx.font = '700 4.6px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('10ギガビット高速光 Wi-Fi', 91, s5y + 14.2);
+      ctx.font = '400 2.5px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(
+        ctx,
+        'データ通信量無制限の10ギガビット/秒（10 Gbps）光回線を完備。（ネットワーク名の「10Gb」は10GB容量制限ではなく通信速度を意味します。）',
+        91,
+        s5y + 19.4,
+        100,
+        3.8
+      );
+
+      cRoundRect(ctx, 91, s5y + 31.5, 58, 12.5, 1.5);
+      ctx.fillStyle = cRgb(BG_TINT);
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+      ctx.font = '700 2.1px ' + JP_SANS;
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.fillText('ネットワーク名 (SSID)', 93.5, s5y + 35.8);
+      ctx.font = '700 2.7px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText(wifiSsid, 93.5, s5y + 41.2);
+
+      cRoundRect(ctx, 152, s5y + 31.5, 40, 12.5, 1.5);
+      ctx.fillStyle = cRgb(BG_TINT);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '700 2.1px ' + JP_SANS;
+      ctx.fillStyle = cRgb(MUTED);
+      ctx.fillText('パスワード', 154.5, s5y + 35.8);
+      ctx.font = '700 3.3px ' + MONO;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText(wifiPass, 154.5, s5y + 41.2);
+
+      // Bathroom Suite (06 & 07)
+      const by = 86, bh = 84;
+      cRoundRect(ctx, 14, by, 56, bh, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+      cPhoto(ctx, loaded.bathSuite, 14, by, 56, 62, 0.45, 0.5);
+      cBadge(ctx, 16.5, by + 2.5, 'バスルーム');
+      ctx.font = '700 3.4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('大理石＆シダーのバスルーム', 17, by + 68);
+      ctx.font = '400 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, 'Lusso洗面台・レインシャワー・電動Velux天窓・LEDスマートミラー。', 17, by + 72.6, 50, 3.5);
+
+      const cx2 = 74, cw2 = 122, ch2 = 40;
+      cRoundRect(ctx, cx2, by, cw2, ch2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      cPhoto(ctx, loaded.velux, cx2, by, 48, ch2, 0.5, 0.5);
+      cBadge(ctx, cx2 + 2.5, by + 2.5, '06');
+      ctx.font = '700 4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('電動Velux天窓スイッチ', cx2 + 52, by + 11.5);
+      ctx.font = '400 2.6px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '壁のワイヤレススイッチでソーラー式電動天窓を開閉できます。「Up」を1回押すと開き、「Down」を1回押すと閉まります。', cx2 + 52, by + 17.5, cw2 - 56, 4.1);
+
+      const c2y = by + ch2 + 4;
+      cRoundRect(ctx, cx2, c2y, cw2, ch2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      cPhoto(ctx, loaded.mirror, cx2, c2y, 48, ch2, 0.22, 0.5);
+      cBadge(ctx, cx2 + 2.5, c2y + 2.5, '07');
+      ctx.font = '700 4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('タッチレスLEDスマートミラー', cx2 + 52, c2y + 11.5);
+      ctx.font = '400 2.6px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '洗面台（Lussoストーンボウル）上のミラーキャビネットの下に手を軽くかざすと、センサーが反応してLED照明が点灯します。', cx2 + 52, c2y + 17.5, cw2 - 56, 4.1);
+
+      // Kitchen Row (08 & 09-10)
+      const ky = 175, kw = 89, kh = 69, kph = 42;
+      cRoundRect(ctx, 14, ky, kw, kh, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      cPhoto(ctx, loaded.espresso, 14, ky, kw, kph, 0.5, 0.5);
+      cBadge(ctx, 16.5, ky + 2.5, '08');
+      ctx.font = '700 3.9px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('カプセル式エスプレッソマシン', 17.5, ky + kph + 6.5);
+      ctx.font = '400 2.45px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '水タンクを確認し蓋を開けてカプセルをセット。ボタンを1回押して電源ON、15秒後にもう1回押すと抽出されます。スターターパック付き。', 17.5, ky + kph + 11.5, kw - 7, 3.8);
+
+      const k2x = 14 + kw + 4;
+      cRoundRect(ctx, k2x, ky, kw, kh, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      cPhoto(ctx, loaded.kitchen, k2x, ky, kw, kph, 0.5, 0.5);
+      cBadge(ctx, k2x + 2.5, ky + 2.5, '09–10');
+      ctx.font = '700 3.9px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('洗濯乾燥機・食器洗い機', k2x + 3.5, ky + kph + 6.5);
+      ctx.font = '400 2.45px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '洗濯乾燥機および食器洗い機はキッチンの白い扉内にビルトインされています。タッチ式電気コンロ、オーブン、電子レンジ、冷蔵庫も完備。', k2x + 3.5, ky + kph + 11.5, kw - 7, 3.8);
+
+      // Waste Sorting (11)
+      const wy = 249, wh = 31;
+      cRoundRect(ctx, 14, wy, 182, wh, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '700 3.9px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('ゴミ分別のお願い', 18, wy + 7);
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.textAlign = 'right';
+      ctx.fillText('手順 11 · ゴミ分別', 192, wy + 7);
+      ctx.textAlign = 'left';
+
+      const jBins = [
+        { label: '黒いゴミ箱', desc: '一般ゴミ（リサイクル不可）', color: [30, 36, 48] },
+        { label: '青いゴミ箱', desc: '紙・段ボール・缶・プラ類', color: [30, 78, 140] },
+        { label: '緑の容器', desc: '生ゴミ・食品廃棄物', color: [35, 107, 67] },
+      ];
+      jBins.forEach((b, i) => {
+        const bx = 18 + i * 59;
+        cRoundRect(ctx, bx, wy + 11, 56, 16, 1.5);
+        ctx.fillStyle = cRgb(BG_TINT);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(bx + 5.5, wy + 19, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = cRgb(b.color);
+        ctx.fill();
+        ctx.font = '700 2.7px ' + JP_SANS;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(b.label, bx + 10.5, wy + 17.5);
+        ctx.font = '400 2.2px ' + JP_SANS;
+        ctx.fillStyle = cRgb(MUTED);
+        ctx.fillText(b.desc, bx + 10.5, wy + 22.3);
+      });
+
+      cFooter(ctx, 2, TOTAL, lockboxCode);
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
+
+    // --- PAGE 3 ---
+    {
+      doc.addPage();
+      const { canvas, ctx } = createJaCanvas();
+      cRunningHeader(ctx, 'CHAPTER 03 · 交通アクセス・ウェスト・アクトン周辺');
+      cChapter(ctx, 22, 'CHAPTER 03', '交通アクセス・ウェスト・アクトン周辺', '地下鉄・バス・タクシー・近隣スポット');
+
+      const tryY = 33, tryH = 69, lw = 104, rw = 74;
+      cRoundRect(ctx, 14, tryY, lw, tryH, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+      ctx.font = '700 4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('最寄り駅・バス停', 18, tryY + 8);
+
+      const jStations = [
+        { name: 'West Acton 駅（地下鉄）', line: 'セントラル線 — オックスフォード・サーカス＆シティ直通', dist: '0.3 mi', color: TFL_CENTRAL },
+        { name: 'North Ealing 駅（地下鉄）', line: 'ピカデリー線 — ヒースロー空港＆ナイツブリッジ直通', dist: '0.7 mi', color: TFL_PICCADILLY },
+        { name: 'Walton Way バス停', line: 'ロンドンバス 440系統', dist: '0.2 mi', color: TFL_BUS },
+      ];
+      jStations.forEach((st, i) => {
+        const sy = tryY + 13 + i * 15;
+        cRoundRect(ctx, 18, sy, lw - 8, 12.5, 1.4);
+        ctx.fillStyle = cRgb(BG_TINT);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(22.5, sy + 6.2, 2, 0, Math.PI * 2);
+        ctx.fillStyle = cRgb(st.color);
+        ctx.fill();
+        ctx.font = '700 2.7px ' + JP_SANS;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(st.name, 26.8, sy + 5.2);
+        ctx.font = '400 2.1px ' + JP_SANS;
+        ctx.fillStyle = cRgb(MUTED);
+        ctx.fillText(st.line, 26.8, sy + 9.6);
+        cRoundRect(ctx, 14 + lw - 18.5, sy + 3.2, 12.5, 5.8, 1);
+        ctx.fillStyle = cRgb(BRASS_SOFT);
+        ctx.fill();
+        ctx.font = '700 2.3px ' + MONO;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.textAlign = 'center';
+        ctx.fillText(st.dist, 14 + lw - 12.25, sy + 7.1);
+        ctx.textAlign = 'left';
+      });
+      ctx.font = '700 2.6px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fillText('TfL リアルタイム運行状況を確認 (tfl.gov.uk)  →', 18, tryY + 63.5);
+
+      const rx = 14 + lw + 4;
+      cRoundRect(ctx, rx, tryY, rw, tryH, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '700 4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('配車・タクシーアプリ', rx + 4, tryY + 8);
+      ctx.font = '400 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '大ロンドンエリアで以下の配車サービスが玄関前から利用できます：', rx + 4, tryY + 13.2, rw - 8, 3.6);
+
+      const jApps = [
+        ['Uber', '配車'], ['Bolt', '配車'], ['FreeNow!', 'タクシー'],
+        ['Gett', '黒タクシー'], ['Addison Lee', 'ハイヤー'], ['Wheely', '送迎'],
+      ];
+      jApps.forEach((ap, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const ax = rx + 4 + col * 34, ay = tryY + 23 + row * 10.5;
+        cRoundRect(ctx, ax, ay, 31.5, 8.2, 1.2);
+        ctx.fillStyle = cRgb(BG_TINT);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '700 2.5px ' + JP_SANS;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(ap[0], ax + 2.2, ay + 5.2);
+        ctx.font = '400 2px ' + JP_SANS;
+        ctx.fillStyle = cRgb(MUTED);
+        ctx.textAlign = 'right';
+        ctx.fillText(ap[1], ax + 29.4, ay + 5.2);
+        ctx.textAlign = 'left';
+      });
+      cRoundRect(ctx, rx + 4, tryY + 56, rw - 8, 9.5, 1.2);
+      ctx.fillStyle = cRgb(BRASS_SOFT);
+      ctx.fill();
+      ctx.font = '700 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('配車用郵便番号：W3 0NS (72 Saxon Dr)', rx + 6, tryY + 62);
+
+      // Local Highlights
+      ctx.font = '700 4.6px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('徒歩圏内のおすすめスポット', 14, 111.5);
+      const jLocals = [
+        { dist: '0.2 mi', title: 'North Acton Playing Fields', img: loaded.park, desc: '朝の散歩に最適な広々とした緑地公園。遊具やクリケット・テニス施設があります。' },
+        { dist: '0.5 mi', title: "St Gabriel's Church", img: loaded.church, desc: '1930年代の美しい赤レンガ教会。ジョン・ペリングの『受胎告知』などを所蔵。' },
+        { dist: '0.7 mi', title: 'The Greystoke Pub', img: loaded.pub, desc: 'North Ealing駅向かいの1930年代パブ。木曜パブクイズ、生演奏、スポーツ観戦も。' },
+      ];
+      jLocals.forEach((loc, i) => {
+        const lx = 14 + i * 62, ly = 115, lh = 69, lph = 38;
+        cRoundRect(ctx, lx, ly, 58, lh, 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.stroke();
+        cPhoto(ctx, loc.img, lx, ly, 58, lph, 0.5, 0.5);
+        cBadge(ctx, lx + 2.5, ly + 2.5, loc.dist);
+        ctx.font = '700 3.3px ' + JP_SERIF;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(loc.title, lx + 3, ly + lph + 6);
+        ctx.font = '400 2.35px ' + JP_SANS;
+        ctx.fillStyle = cRgb(INK_SOFT);
+        cDrawWrapped(ctx, loc.desc, lx + 3, ly + lph + 10.6, 52, 3.6);
+      });
+
+      // Black Cab Tour Card
+      const cy = 191, ch = 87, ciw = 84, cih = 54;
+      cRoundRect(ctx, 14, cy, 182, ch, 3);
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fill();
+      cRoundRect(ctx, 16, cy + 2, 178, ch - 4, 2.2);
+      ctx.strokeStyle = 'rgba(200,166,117,0.5)';
+      ctx.stroke();
+      cPhoto(ctx, loaded.cab, 19, cy + 16.5, ciw, cih, 0.52, 0.5);
+      cBadge(ctx, 21.5, cy + 19, 'おすすめ体験');
+
+      const ctxX = 19 + ciw + 6.5, ctxW = 192 - ctxX - 3;
+      ctx.font = '700 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(BRASS_LIGHT);
+      ctx.fillText('コンシェルジュおすすめ · 手順 12', ctxX, cy + 11);
+      ctx.font = '700 4.6px ' + JP_SERIF;
+      ctx.fillStyle = '#ffffff';
+      const tLines = cDrawWrapped(ctx, 'ロンドン名物ブラックキャブ市内ハイライトツアー', ctxX, cy + 17.5, ctxW, 5.6);
+      const dY = cy + 17.5 + tLines * 5.6 + 1.5;
+      ctx.font = '400 2.45px ' + JP_SANS;
+      ctx.fillStyle = '#d8dee8';
+      const dLines = cDrawWrapped(
+        ctx,
+        '初めてのロンドン観光に最適な貸切半日ツアー。バッキンガム宮殿、ピカデリー・サーカス、ロンドン橋、ロンドン・アイ、ロンドン塔などの名所を専属ガイドの解説付きで巡ります。',
+        ctxX,
+        dY,
+        ctxW,
+        3.7
+      );
+      const bY = dY + dLines * 3.7 + 3.5;
+      ctx.font = '700 2.4px ' + JP_SANS;
+      ctx.fillStyle = '#f2f5fa';
+      ['• 半日ロンドン主要名所ツアー', '• 貸切ブラックキャブ＆専属ガイド', '• 複数の出発時間から選択可能', '• ホテル・滞在先送迎付き'].forEach((b, bi) => {
+        ctx.fillText(b, ctxX, bY + bi * 4.5);
+      });
+      const vBtnY = cy + ch - 13.5;
+      cRoundRect(ctx, ctxX, vBtnY, 54, 7.8, 1.5);
+      ctx.fillStyle = cRgb(BRASS);
+      ctx.fill();
+      ctx.font = '700 2.6px ' + JP_SANS;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Viatorでツアー詳細を見る  →', ctxX + 4, vBtnY + 5);
+
+      cFooter(ctx, 3, TOTAL, lockboxCode);
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+      doc.link(18, tryY + 59, 68, 7, { url: TFL_URL });
+      doc.link(ctxX, vBtnY, 54, 7.8, { url: VIATOR_URL });
+    }
+
+    // --- PAGE 4 ---
+    {
+      doc.addPage();
+      const { canvas, ctx } = createJaCanvas();
+      cRunningHeader(ctx, 'CHAPTERS 04 & 05 · ルール＆チェックアウト');
+      cChapter(ctx, 22, 'CHAPTER 04', 'ハウスルール・設備のお取り扱い', '滞在ルール・リネン類のご案内');
+
+      const jRules = [
+        ['最大2名様まで', '宿泊定員の上限'],
+        ['静粛時間帯', '毎晩 21:00〜翌9:00'],
+        ['室内完全禁煙', '電子タバコ・VAPE含む'],
+        ['ペット不可', '敷地内への同伴不可'],
+        ['パーティー禁止', '静かな住環境保持のため'],
+        ['商業撮影禁止', '商業目的の撮影・収録不可'],
+      ];
+      jRules.forEach((r, i) => {
+        const col = i % 3, row = Math.floor(i / 3);
+        const rx = 14 + col * 62, ry = 33 + row * 15;
+        cRoundRect(ctx, rx, ry, 58, 12.5, 1.6);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = cRgb(BORDER);
+        ctx.stroke();
+        ctx.fillStyle = cRgb(BRASS);
+        ctx.fillRect(rx, ry, 1.6, 12.5);
+        ctx.font = '700 2.7px ' + JP_SANS;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(r[0], rx + 4.5, ry + 5.3);
+        ctx.font = '400 2.2px ' + JP_SANS;
+        ctx.fillStyle = cRgb(MUTED);
+        ctx.fillText(r[1], rx + 4.5, ry + 9.8);
+      });
+
+      const py = 67, ph = 108, lw = 84, rw = 94;
+      cRoundRect(ctx, 14, py, lw, ph, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      cPhoto(ctx, loaded.linens, 14, py, lw, 56, 0.5, 0.5);
+      cBadge(ctx, 16.5, py + 2.5, 'リネンのお願い');
+      ctx.font = '700 4px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('白いリネン・タオルのお取り扱い', 18, py + 64);
+      cRoundRect(ctx, 18, py + 67.5, 28, 5.4, 1.2);
+      ctx.fillStyle = cRgb(RED_BG);
+      ctx.fill();
+      ctx.font = '700 2.4px ' + JP_SANS;
+      ctx.fillStyle = cRgb(RED_INK);
+      ctx.fillText('汚損費 £30', 21.5, py + 71.1);
+      ctx.font = '400 2.55px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, '清潔な白いシーツ・タオルは丁寧にお取り扱いください。メイク汚れを含む過度なシミ・汚損が確認された場合、£30の追加料金を申し受けます。ご理解とご協力をお願い申し上げます。', 18, py + 79, lw - 8, 4);
+
+      const ledX = 14 + lw + 4;
+      cRoundRect(ctx, ledX, py, rw, ph, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '700 4.2px ' + JP_SERIF;
+      ctx.fillStyle = cRgb(NAVY);
+      ctx.fillText('滞在ポリシー・追加料金規定', ledX + 4.5, py + 8.5);
+
+      const jPols = [
+        { t: '室内禁煙・VAPE厳禁', f: '£100＋最低2泊分', d: '室内での喫煙は一切禁止です（英国の屋内喫煙違反は最大£20,000の罰金対象）。違反時は追加料金および特殊清掃費が発生します。' },
+        { t: 'パーティー・イベント厳禁', f: '£100＋2泊分', d: 'パーティーは固くお断りしております。違反時は即時の2泊分追加料金、特殊清掃費、警察・法的対応およびプラットフォーム停止対象となります。' },
+        { t: 'ペット同伴禁止', f: '£100＋2泊分', d: '滞在中のペット同伴が確認された場合、違反金・2泊分の追加料金および必要な清掃費を申し受けます。' },
+      ];
+      let curY = py + 15;
+      jPols.forEach((p, idx) => {
+        ctx.font = '700 2.65px ' + JP_SANS;
+        ctx.fillStyle = cRgb(NAVY);
+        ctx.fillText(p.t, ledX + 4.5, curY);
+        ctx.font = '700 2.2px ' + JP_SANS;
+        ctx.fillStyle = cRgb(RED_INK);
+        ctx.textAlign = 'right';
+        ctx.fillText(p.f, ledX + rw - 4.5, curY);
+        ctx.textAlign = 'left';
+        ctx.font = '400 2.35px ' + JP_SANS;
+        ctx.fillStyle = cRgb(INK_SOFT);
+        const nl = cDrawWrapped(ctx, p.d, ledX + 4.5, curY + 4.2, rw - 9, 3.6);
+        curY += nl * 3.6 + 8.4;
+        if (idx < jPols.length - 1) {
+          ctx.strokeStyle = cRgb(BORDER);
+          ctx.beginPath();
+          ctx.moveTo(ledX + 4.5, curY - 4);
+          ctx.lineTo(ledX + rw - 4.5, curY - 4);
+          ctx.stroke();
+        }
+      });
+
+      cRoundRect(ctx, ledX + 4.5, py + ph - 20.5, rw - 9, 16, 1.5);
+      ctx.fillStyle = cRgb(BG_TINT);
+      ctx.fill();
+      ctx.stroke();
+      ctx.font = '400 2.3px ' + JP_SANS;
+      ctx.fillStyle = cRgb(INK_SOFT);
+      cDrawWrapped(ctx, 'ホスト（Harry）より：「直接ご挨拶させていただくこともありますが、基本的にはお客様のプライバシーを尊重しております。ご用命はAirbnbメッセージまでお気軽にどうぞ。」', ledX + 7, py + ph - 15.5, rw - 14, 3.6);
+
+      // Chapter 05
+      cChapter(ctx, 184, 'CHAPTER 05', 'チェックアウト確認リスト', 'チェックアウト時刻：10:00');
+      const chy = 195, chh = 82;
+      cRoundRect(ctx, 14, chy, 182, chh, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = cRgb(BORDER);
+      ctx.stroke();
+
+      const jChecks = [
+        '10:00までにチェックアウトし、パスポート・充電器などのお忘れ物をご確認ください。',
+        '残ったゴミは黒（一般ゴミ）・青（リサイクル）・緑（生ゴミ）に分別してください。',
+        'バスルームの電動Velux天窓を閉め（「Down」スイッチ）、照明・家電をお切りください。',
+        '真ん中のロイヤルブルーの玄関ドアを確実に施錠してください。',
+        '左上のグレーのキーボックスへ鍵をご返却ください（暗証番号：' + lockboxCode + '・未返却 £30）。',
+      ];
+      jChecks.forEach((item, i) => {
+        const iy = chy + 6.5 + i * 14.5;
+        cRoundRect(ctx, 18, iy, 174, 11.8, 1.5);
+        ctx.fillStyle = cRgb(BG_TINT);
+        ctx.fill();
+        ctx.strokeStyle = cRgb(BORDER);
+        ctx.stroke();
+        cRoundRect(ctx, 21.5, iy + 3.4, 5, 5, 0.8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = cRgb(NAVY);
+        ctx.lineWidth = 0.35;
+        ctx.stroke();
+        ctx.font = (i === 4 ? '700 ' : '400 ') + '2.65px ' + JP_SANS;
+        ctx.fillStyle = cRgb(i === 4 ? NAVY : INK_SOFT);
+        ctx.fillText(item, 29.5, iy + 7.1);
+      });
+
+      cFooter(ctx, 4, TOTAL, lockboxCode);
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+    }
+  }
+
   async function buildAndDownloadPdf(options) {
     if (!global.jspdf || !global.jspdf.jsPDF) {
       throw new Error('PDF library failed to load');
@@ -152,6 +990,7 @@
     const wifiSsid = String(options.wifiSsid || 'CommunityFibre10Gb_7B56E');
     const wifiPass = String(options.wifiPass || '7KrKbtg@hq');
     const stay = options.stay || null;
+    const lang = options.lang === 'ja' ? 'ja' : 'en';
 
     if (!lockboxCode) {
       throw new Error('Lockbox code must be unlocked before downloading PDF');
@@ -186,10 +1025,22 @@
 
     const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true });
     doc.setProperties({
-      title: 'The Executive — Guest Arrival Dossier (London W3)',
+      title: lang === 'ja' ? 'The Executive — ゲスト到着ガイド (London W3)' : 'The Executive — Guest Arrival Dossier (London W3)',
       subject: 'Self check-in instructions, lockbox code, Wi-Fi & residence guide',
       author: 'The Executive · London W3',
     });
+
+    if (lang === 'ja') {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay);
+      const jaName = stay && stay.checkIn
+        ? 'The-Executive-Arrival-Guide-' + stay.checkIn + '-JA.pdf'
+        : 'The-Executive-Arrival-Guide-JA.pdf';
+      doc.save(jaName);
+      return jaName;
+    }
 
     const TOTAL_PAGES = 4;
 

@@ -7,7 +7,7 @@
   <title>The Executive — Guest Arrival Dossier · London W3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f3ed;
@@ -44,6 +44,11 @@
       --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[lang="ja"] {
+      --font-display: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
     }
 
     *, *::before, *::after {
@@ -198,6 +203,47 @@
     .nav-links a.active {
       color: var(--navy);
       background: rgba(161, 122, 72, 0.12);
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      line-height: 1.1;
+    }
+
+    .lang-btn:hover {
+      color: var(--navy);
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #ffffff;
     }
 
     /* Buttons */
@@ -1763,6 +1809,17 @@
     @media (max-width: 720px) {
       .topbar-inner {
         padding: 10px 16px;
+        gap: 8px;
+      }
+      .brand-loc {
+        display: none;
+      }
+      .topbar-actions {
+        gap: 6px;
+      }
+      #savePdfTopBtn {
+        padding: 8px 10px;
+        font-size: 11.5px;
       }
       .nav-links {
         display: none;
@@ -2237,23 +2294,29 @@
         <span class="monogram" aria-hidden="true">TE</span>
         <span class="brand-text">
           <span class="brand-name">The Executive</span>
-          <span class="brand-loc">West Acton · London W3</span>
+          <span class="brand-loc" data-i18n="brandLoc">West Acton · London W3</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Dossier chapters">
-        <a href="#arrival">Arrival</a>
-        <a href="#residence">Residence</a>
-        <a href="#transit">Transit</a>
-        <a href="#etiquette">Etiquette</a>
-        <a href="#departure">Departure</a>
+        <a href="#arrival" data-i18n="navArrival">Arrival</a>
+        <a href="#residence" data-i18n="navResidence">Residence</a>
+        <a href="#transit" data-i18n="navTransit">Transit</a>
+        <a href="#etiquette" data-i18n="navEtiquette">Etiquette</a>
+        <a href="#departure" data-i18n="navDeparture">Departure</a>
       </nav>
-      <button type="button" class="btn btn-locked" id="savePdfTopBtn" data-pdf-trigger="true">
-        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-        <span>Unlock to Download PDF</span>
-      </button>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="langJaBtn" data-lang="ja">日本語</button>
+        </div>
+        <button type="button" class="btn btn-locked" id="savePdfTopBtn" data-pdf-trigger="true">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span>Unlock to Download PDF</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -2270,17 +2333,17 @@
       <div class="hero-frame" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <div class="hero-eyebrow">Guest Arrival Dossier · London W3</div>
+        <div class="hero-eyebrow" data-i18n="heroEyebrow">Guest Arrival Dossier · London W3</div>
         <h1>The Executive</h1>
         <p class="hero-address">72 Saxon Drive, Greater London, England W3 0NS</p>
         <div class="hero-meta">
           <span>
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /></svg>
-            Private 1-Bedroom Residence · Private Entrance · Garden View
+            <span data-i18n="heroMetaSpace">Private 1-Bedroom Residence · Private Entrance · Garden View</span>
           </span>
           <span>
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 20c1.8-3.6 5-5.5 8-5.5s6.2 1.9 8 5.5" /></svg>
-            Hosted by Harry &amp; Co-host Vasileios
+            <span data-i18n="heroMetaHost">Hosted by Harry &amp; Co-host Vasileios</span>
           </span>
         </div>
 
@@ -2297,14 +2360,14 @@
               <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" />
               <circle cx="12" cy="9.5" r="2.3" />
             </svg>
-            Google Maps
+            <span data-i18n="btnMaps">Google Maps</span>
           </a>
-          <button type="button" class="btn btn-glass" data-copy="72 Saxon Drive, London W3 0NS, United Kingdom" data-copy-label="Address">
+          <button type="button" class="btn btn-glass" data-copy="72 Saxon Drive, London W3 0NS, United Kingdom" data-copy-label-key="copyLabelAddress">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" />
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
-            Copy Address
+            <span data-i18n="btnCopyAddress">Copy Address</span>
           </button>
         </div>
       </div>
@@ -2316,11 +2379,11 @@
         <div class="dossier-k">
           <span class="dossier-k-label">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><polyline points="12 7 12 12 15.5 14" /></svg>
-            Schedule
+            <span data-i18n="kSchedule">Schedule</span>
           </span>
         </div>
         <div class="dossier-val">16:00 – 23:00</div>
-        <div class="dossier-sub">
+        <div class="dossier-sub" data-i18n-html="scheduleSubHtml">
           <strong>Check-in:</strong> 4:00 PM – 11:00 PM<br />
           <strong>Checkout:</strong> by 10:00 AM
         </div>
@@ -2330,13 +2393,13 @@
         <div class="dossier-k">
           <span class="dossier-k-label">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7" /></svg>
-            Lockbox
+            <span data-i18n="kLockbox">Lockbox</span>
           </span>
-          <button type="button" class="btn btn-copy is-hidden" id="copyCodeEssential" data-copy="" data-copy-label="Lockbox code">Copy</button>
-          <a class="btn btn-copy no-print" id="jumpUnlockBtn" href="#unlockBar">Unlock</a>
+          <button type="button" class="btn btn-copy is-hidden" id="copyCodeEssential" data-copy="" data-copy-label-key="copyLabelLockbox" data-i18n="btnCopy">Copy</button>
+          <a class="btn btn-copy no-print" id="jumpUnlockBtn" href="#unlockBar" data-i18n="btnUnlockShort">Unlock</a>
         </div>
         <div class="dossier-val placeholder" id="essentialLockboxValue">Unlocks 48h pre-check-in</div>
-        <div class="dossier-sub">
+        <div class="dossier-sub" data-i18n-html="lockboxSubHtml">
           <strong>Top-left grey lockbox</strong>.<br />
           Enter via the <strong>middle blue door</strong>.
         </div>
@@ -2346,37 +2409,37 @@
         <div class="dossier-k">
           <span class="dossier-k-label">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><circle cx="12" cy="19.5" r="0.8" fill="currentColor" /></svg>
-            10 Gbps Fibre Wi-Fi
+            <span data-i18n="kWifi">10 Gbps Fibre Wi-Fi</span>
           </span>
         </div>
         <div class="cred-stack">
           <div class="cred-line">
             <div class="cred-meta">
-              <span class="cred-label">Network</span>
+              <span class="cred-label" data-i18n="credNetwork">Network</span>
               <span class="cred-value">CommunityFibre10Gb_7B56E</span>
             </div>
-            <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
+            <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label-key="copyLabelWifiSsid" data-i18n="btnCopy">Copy</button>
           </div>
           <div class="cred-line">
             <div class="cred-meta">
-              <span class="cred-label">Password</span>
+              <span class="cred-label" data-i18n="credPassword">Password</span>
               <span class="cred-value" id="essentialWifiPass">7KrKbtg@hq</span>
             </div>
-            <button type="button" class="btn btn-copy" id="copyWifiEssential" data-copy="7KrKbtg@hq" data-copy-label="Wi-Fi password">Copy</button>
+            <button type="button" class="btn btn-copy" id="copyWifiEssential" data-copy="7KrKbtg@hq" data-copy-label-key="copyLabelWifiPass" data-i18n="btnCopy">Copy</button>
           </div>
         </div>
-        <div class="dossier-sub"><strong>Unlimited data</strong> · 10 Gigabit/sec speed</div>
+        <div class="dossier-sub" data-i18n-html="wifiSpeedNoteHtml"><strong>Unlimited data</strong> · 10 Gigabit/sec speed</div>
       </div>
 
       <div class="dossier-cell">
         <div class="dossier-k">
           <span class="dossier-k-label">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M9 17V7h4.2a3.2 3.2 0 0 1 0 6.4H9" /></svg>
-            Parking
+            <span data-i18n="kParking">Parking</span>
           </span>
         </div>
         <div class="dossier-val mono">W3 0NS</div>
-        <div class="dossier-sub">
+        <div class="dossier-sub" data-i18n-html="parkingSubHtml">
           <strong>1 allocated driveway spot.</strong><br />
           Permit-only street Mon–Fri 10–11 &amp; 14–15.
         </div>
@@ -2404,7 +2467,7 @@
           maxlength="20"
           required
         />
-        <button type="submit" class="btn btn-navy" id="unlockSubmitBtn">Unlock Code</button>
+        <button type="submit" class="btn btn-navy" id="unlockSubmitBtn" data-i18n="unlockBtn">Unlock Code</button>
       </form>
       <button type="button" class="btn btn-brass is-hidden" id="savePdfBannerBtn" data-pdf-trigger="true">
         <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
@@ -2412,7 +2475,7 @@
           <polyline points="7 10 12 15 17 10" />
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
-        <span>Download PDF Guide</span>
+        <span data-i18n="btnDownloadPdfGuide">Download PDF Guide</span>
       </button>
       <div class="unlock-status" id="unlockStatus" role="status" aria-live="polite"></div>
     </section>
@@ -2421,8 +2484,8 @@
     <section class="chapter" id="arrival">
       <div class="chapter-head">
         <div>
-          <div class="chapter-eyebrow">Chapter 01</div>
-          <h2>Arrival &amp; Self Check-In</h2>
+          <div class="chapter-eyebrow" data-i18n="ch1Eyebrow">Chapter 01</div>
+          <h2 data-i18n="ch1Title">Arrival &amp; Self Check-In</h2>
         </div>
         <span class="chapter-meta" id="checkinSectionTag">Steps 01–04 · Lockbox Access</span>
       </div>
@@ -2431,7 +2494,7 @@
         <span class="brief-icon" aria-hidden="true">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7" /></svg>
         </span>
-        <div>
+        <div id="ch1BriefBody">
           <strong>Seamless Self Check-In:</strong> Standard check-in begins at <strong>16:00 (4:00 PM)</strong> so our team can prepare the flat after a previous departure. Collect your keys from the <strong>top-left grey lockbox</strong> (<span id="calloutLockboxText">code shared via Airbnb before check-in</span>) and enter via the <strong>middle blue door</strong>.
         </div>
       </div>
@@ -2452,8 +2515,8 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Building Entrance</h3>
-            <p class="card-text">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong> — look for house number <strong>72</strong> beside the white front door.</p>
+            <h3 class="card-title" data-i18n="s1Title">Building Entrance</h3>
+            <p class="card-text" data-i18n-html="s1TextHtml">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong> — look for house number <strong>72</strong> beside the white front door.</p>
           </div>
         </article>
 
@@ -2472,13 +2535,13 @@
           </div>
           <div class="card-body">
             <div class="card-head">
-              <h3 class="card-title">Grey Lockbox</h3>
-              <button type="button" class="btn btn-copy is-hidden" id="copyCodeStep2" data-copy="" data-copy-label="Lockbox code">Copy</button>
+              <h3 class="card-title" data-i18n="s2Title">Grey Lockbox</h3>
+              <button type="button" class="btn btn-copy is-hidden" id="copyCodeStep2" data-copy="" data-copy-label-key="copyLabelLockbox">Copy</button>
             </div>
-            <p class="card-text">Use the <strong>top-left grey lockbox</strong> to retrieve your keys. <span id="step2CodeText">Code: <strong>sent via Airbnb</strong>.</span></p>
+            <p class="card-text" id="step2BodyText">Use the <strong>top-left grey lockbox</strong> to retrieve your keys. Code: <strong>unlocks 48h before check-in</strong>.</p>
             <div class="advisory advisory-amber">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="12" /><circle cx="12" cy="16" r="0.6" fill="currentColor" /></svg>
-              <span><strong>Checkout:</strong> Lock up &amp; return keys here (<strong>£30</strong> fee if unreturned).</span>
+              <span data-i18n-html="s2NoteHtml"><strong>Checkout:</strong> Lock up &amp; return keys here (<strong>£30</strong> fee if unreturned).</span>
             </div>
           </div>
         </article>
@@ -2497,11 +2560,11 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Driveway Parking</h3>
-            <p class="card-text"><strong>One allocated spot</strong> is provided on our front driveway. Avoid parking on the street.</p>
+            <h3 class="card-title" data-i18n="s3Title">Driveway Parking</h3>
+            <p class="card-text" data-i18n-html="s3TextHtml"><strong>One allocated spot</strong> is provided on our front driveway. Avoid parking on the street.</p>
             <div class="advisory advisory-red">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><line x1="12" y1="9" x2="12" y2="13" /><circle cx="12" cy="17" r="0.6" fill="currentColor" /></svg>
-              <span><strong>Permit Hours:</strong> Mon–Fri <strong>10:00–11:00 &amp; 14:00–15:00</strong> is permit holders only (risk of ticket).</span>
+              <span data-i18n-html="s3NoteHtml"><strong>Permit Hours:</strong> Mon–Fri <strong>10:00–11:00 &amp; 14:00–15:00</strong> is permit holders only (risk of ticket).</span>
             </div>
           </div>
         </article>
@@ -2521,10 +2584,10 @@
           </span>
         </div>
         <div class="split-feature-body">
-          <span class="badge-pill">Private Entrance</span>
-          <h3 class="card-title">Middle Blue Door</h3>
-          <p class="card-text">Once inside the main building hallway, unlock the <strong>middle royal-blue door straight ahead</strong> (shown on the left). Note that the blue door with the <strong>“Premium London Stay”</strong> plaque is on the adjacent wall at a <strong>90° angle to the right</strong> — your flat entrance is the middle door facing you.</p>
-          <p class="card-text" style="font-size: 12.8px; color: var(--muted);">When heading out, always double-check that the door locks securely behind you and keep your keys handy.</p>
+          <span class="badge-pill" data-i18n="s4Badge">Private Entrance</span>
+          <h3 class="card-title" data-i18n="s4Title">Middle Blue Door</h3>
+          <p class="card-text" data-i18n-html="s4TextHtml">Once inside the main building hallway, unlock the <strong>middle royal-blue door straight ahead</strong> (shown on the left). Note that the blue door with the <strong>“Premium London Stay”</strong> plaque is on the adjacent wall at a <strong>90° angle to the right</strong> — your flat entrance is the middle door facing you.</p>
+          <p class="card-text" style="font-size: 12.8px; color: var(--muted);" data-i18n="s4Sub">When heading out, always double-check that the door locks securely behind you and keep your keys handy.</p>
         </div>
       </article>
     </section>
@@ -2533,10 +2596,10 @@
     <section class="chapter" id="residence">
       <div class="chapter-head">
         <div>
-          <div class="chapter-eyebrow">Chapter 02</div>
-          <h2>Inside the Residence</h2>
+          <div class="chapter-eyebrow" data-i18n="ch2Eyebrow">Chapter 02</div>
+          <h2 data-i18n="ch2Title">Inside the Residence</h2>
         </div>
-        <span class="chapter-meta">Steps 05–11 · Wi-Fi, Bathroom, Kitchen &amp; Bins</span>
+        <span class="chapter-meta" data-i18n="ch2Meta">Steps 05–11 · Wi-Fi, Bathroom, Kitchen &amp; Bins</span>
       </div>
 
       <!-- Step 05: Lead Wi-Fi Card with Official Living Room Photo (4/26) -->
@@ -2553,31 +2616,30 @@
           </span>
         </div>
         <div class="split-feature-body">
-          <span class="badge-pill">10 Gbps Unlimited Fibre</span>
-          <h3 class="card-title">10-Gigabit Fibre Wi-Fi</h3>
-          <p class="card-text">Unlimited ultrafast <strong>10-Gigabit per second (10 Gbps)</strong> full-fibre broadband covers the entire living room, bedroom, and workspace. <em>(“10Gb” in the network name refers to <strong>10 gigabit/sec speed</strong> — not a 10 GB data cap.)</em></p>
+          <span class="badge-pill" data-i18n="s5Badge">10 Gbps Unlimited Fibre</span>
+          <h3 class="card-title" data-i18n="s5Title">10-Gigabit Fibre Wi-Fi</h3>
+          <p class="card-text" data-i18n-html="s5TextHtml">Unlimited ultrafast <strong>10-Gigabit per second (10 Gbps)</strong> full-fibre broadband covers the entire living room, bedroom, and workspace. <em>(“10Gb” in the network name refers to <strong>10 gigabit/sec speed</strong> — not a 10 GB data cap.)</em></p>
           <div class="wifi-grid">
             <div class="cred-line">
               <div class="cred-meta">
-                <span class="cred-label">Network Name (SSID)</span>
+                <span class="cred-label" data-i18n="credSsidLong">Network Name (SSID)</span>
                 <span class="cred-value">CommunityFibre10Gb_7B56E</span>
               </div>
-              <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label="Wi-Fi network">Copy</button>
+              <button type="button" class="btn btn-copy" data-copy="CommunityFibre10Gb_7B56E" data-copy-label-key="copyLabelWifiSsid" data-i18n="btnCopy">Copy</button>
             </div>
             <div class="cred-line">
               <div class="cred-meta">
-                <span class="cred-label">Password</span>
+                <span class="cred-label" data-i18n="credPassword">Password</span>
                 <span class="cred-value" id="step5WifiPass">7KrKbtg@hq</span>
               </div>
-              <button type="button" class="btn btn-copy" id="copyWifiStep5" data-copy="7KrKbtg@hq" data-copy-label="Wi-Fi password">Copy</button>
+              <button type="button" class="btn btn-copy" id="copyWifiStep5" data-copy="7KrKbtg@hq" data-copy-label-key="copyLabelWifiPass" data-i18n="btnCopy">Copy</button>
             </div>
           </div>
         </div>
       </article>
 
-      <!-- Steps 06 & 07: Bespoke Bathroom Suite (Official 3:4 Bathroom + Real Switch + Real LED Mirror Close-Up) -->
+      <!-- Steps 06 & 07: Bespoke Bathroom Suite -->
       <div class="bathroom-suite">
-        <!-- Official 3:4 Full Bathroom Shot (uncropped!) -->
         <article class="card">
           <div class="photo-frame ratio-portrait" data-lightbox-index="5">
             <img
@@ -2585,18 +2647,17 @@
               alt="Marble-tiled bathroom with wood-slat ceiling, LED smart mirror cabinet, Lusso stone vanity, Velux skylight window, and monsoon shower"
               loading="eager"
             />
-            <span class="step-num-tag">Bathroom Suite</span>
+            <span class="step-num-tag" data-i18n="bathTag">Bathroom Suite</span>
             <span class="zoom-hint no-print" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Marble &amp; Cedar Bathroom</h3>
-            <p class="card-text">Features a Lusso stone vanity, thermostatic monsoon shower, wirelessly controlled solar Velux window, and smart LED mirror cabinet.</p>
+            <h3 class="card-title" data-i18n="bathTitle">Marble &amp; Cedar Bathroom</h3>
+            <p class="card-text" data-i18n="bathText">Features a Lusso stone vanity, thermostatic monsoon shower, wirelessly controlled solar Velux window, and smart LED mirror cabinet.</p>
           </div>
         </article>
 
-        <!-- Stacked Step 06 & Step 07 Controls -->
         <div class="bathroom-stack">
           <article class="control-row-card">
             <div class="photo-frame" data-lightbox-index="6">
@@ -2611,8 +2672,8 @@
               </span>
             </div>
             <div class="control-row-body">
-              <h3 class="card-title">Electric Velux Window</h3>
-              <p class="card-text">Use this wireless wall switch to operate the solar-powered Velux bathroom window. Press <strong>“Up”</strong> once to open, and press <strong>“Down”</strong> once to close.</p>
+              <h3 class="card-title" data-i18n="s6Title">Electric Velux Window</h3>
+              <p class="card-text" data-i18n-html="s6TextHtml">Use this wireless wall switch to operate the solar-powered Velux bathroom window. Press <strong>“Up”</strong> once to open, and press <strong>“Down”</strong> once to close.</p>
             </div>
           </article>
 
@@ -2630,16 +2691,15 @@
               </span>
             </div>
             <div class="control-row-body">
-              <h3 class="card-title">Illuminated Smart Mirror</h3>
-              <p class="card-text">Swipe your hand gently underneath the bathroom mirror cabinet (above the Lusso stone basin) to activate the touchless LED light sensor.</p>
+              <h3 class="card-title" data-i18n="s7Title">Illuminated Smart Mirror</h3>
+              <p class="card-text" data-i18n="s7Text">Swipe your hand gently underneath the bathroom mirror cabinet (above the Lusso stone basin) to activate the touchless LED light sensor.</p>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- Steps 08 & 09–10: Balanced 2-Column Kitchen & Espresso Row (Zero White-BG Cutouts!) -->
+      <!-- Steps 08 & 09–10: Balanced 2-Column Kitchen & Espresso Row -->
       <div class="grid-2" style="margin-top: 20px;">
-        <!-- Step 08: Art-Directed Espresso Station matching real oak/Shaker kitchen -->
         <article class="card">
           <div class="photo-frame" data-lightbox-index="8">
             <img
@@ -2653,12 +2713,11 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Capsule Espresso Machine</h3>
-            <p class="card-text">Make sure there is water in the tank, lift the lid and pop in a capsule. Press any button once to power on the machine, then press it again after <strong>15 seconds</strong> to pour your coffee. We provide one starter pack of capsules!</p>
+            <h3 class="card-title" data-i18n="s8Title">Capsule Espresso Machine</h3>
+            <p class="card-text" data-i18n-html="s8TextHtml">Make sure there is water in the tank, lift the lid and pop in a capsule. Press any button once to power on the machine, then press it again after <strong>15 seconds</strong> to pour your coffee. We provide one starter pack of capsules!</p>
           </div>
         </article>
 
-        <!-- Steps 09–10: Official Full Kitchen Photo showing integrated Washer/Dryer & Dishwasher -->
         <article class="card">
           <div class="photo-frame" data-lightbox-index="9">
             <img
@@ -2672,13 +2731,13 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Washer / Dryer &amp; Dishwasher</h3>
-            <p class="card-text">Both the <strong>washer/dryer</strong> and the <strong>dishwasher</strong> are neatly integrated behind the white Shaker cupboards in the kitchen, alongside the built-in oven, microwave, and touch-control electric hob.</p>
+            <h3 class="card-title" data-i18n="s9Title">Washer / Dryer &amp; Dishwasher</h3>
+            <p class="card-text" data-i18n-html="s9TextHtml">Both the <strong>washer/dryer</strong> and the <strong>dishwasher</strong> are neatly integrated behind the white Shaker cupboards in the kitchen, alongside the built-in oven, microwave, and touch-control electric hob.</p>
             <div class="spec-list">
-              <span class="spec-chip">Washer / Dryer</span>
-              <span class="spec-chip">Dishwasher</span>
-              <span class="spec-chip">Touch Electric Hob</span>
-              <span class="spec-chip">Oven &amp; Microwave</span>
+              <span class="spec-chip" data-i18n="specWasher">Washer / Dryer</span>
+              <span class="spec-chip" data-i18n="specDishwasher">Dishwasher</span>
+              <span class="spec-chip" data-i18n="specHob">Touch Electric Hob</span>
+              <span class="spec-chip" data-i18n="specOven">Oven &amp; Microwave</span>
             </div>
           </div>
         </article>
@@ -2688,10 +2747,10 @@
       <article class="waste-card">
         <div class="waste-top">
           <div>
-            <h3 class="card-title">Waste &amp; Recycling Sorting</h3>
-            <p class="card-text" style="margin-top: 3px;">Please separate all household waste into the three colour-coded bins provided:</p>
+            <h3 class="card-title" data-i18n="s11Title">Waste &amp; Recycling Sorting</h3>
+            <p class="card-text" style="margin-top: 3px;" data-i18n="s11Sub">Please separate all household waste into the three colour-coded bins provided:</p>
           </div>
-          <span class="badge-pill">Step 11 · Sustainability</span>
+          <span class="badge-pill" data-i18n="s11Badge">Step 11 · Sustainability</span>
         </div>
         <div class="waste-grid">
           <div class="bin-card">
@@ -2704,8 +2763,8 @@
               <line x1="25" y1="19" x2="25" y2="35" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
             </svg>
             <div>
-              <div class="bin-title">Black Bin</div>
-              <div class="bin-desc">General non-recyclable rubbish</div>
+              <div class="bin-title" data-i18n="binBlackTitle">Black Bin</div>
+              <div class="bin-desc" data-i18n="binBlackDesc">General non-recyclable rubbish</div>
             </div>
           </div>
 
@@ -2717,8 +2776,8 @@
               <path d="M16 25l4-5 4 5M24 30l-4 4-4-4" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div>
-              <div class="bin-title">Blue Bin</div>
-              <div class="bin-desc">Paper, cardboard, cans &amp; plastics</div>
+              <div class="bin-title" data-i18n="binBlueTitle">Blue Bin</div>
+              <div class="bin-desc" data-i18n="binBlueDesc">Paper, cardboard, cans &amp; plastics</div>
             </div>
           </div>
 
@@ -2730,8 +2789,8 @@
               <path d="M20 33c0-5 4-9 8-9-1 5-4 9-8 9Zm0 0c0-3.5-2.5-6.5-5.5-6.5.5 3.5 2.5 6.5 5.5 6.5Z" stroke="rgba(255,255,255,0.8)" stroke-width="1.6" stroke-linejoin="round" />
             </svg>
             <div>
-              <div class="bin-title">Green Caddy</div>
-              <div class="bin-desc">Organic kitchen &amp; food waste</div>
+              <div class="bin-title" data-i18n="binGreenTitle">Green Caddy</div>
+              <div class="bin-desc" data-i18n="binGreenDesc">Organic kitchen &amp; food waste</div>
             </div>
           </div>
         </div>
@@ -2742,18 +2801,17 @@
     <section class="chapter" id="transit">
       <div class="chapter-head">
         <div>
-          <div class="chapter-eyebrow">Chapter 03</div>
-          <h2>Getting Around &amp; West Acton</h2>
+          <div class="chapter-eyebrow" data-i18n="ch3Eyebrow">Chapter 03</div>
+          <h2 data-i18n="ch3Title">Getting Around &amp; West Acton</h2>
         </div>
-        <span class="chapter-meta">Underground, Bus, Taxis &amp; Neighbourhood</span>
+        <span class="chapter-meta" data-i18n="ch3Meta">Underground, Bus, Taxis &amp; Neighbourhood</span>
       </div>
 
       <div class="transit-layout">
-        <!-- Custom Architectural West Acton Transit Schematic -->
         <div class="panel">
           <h3 class="panel-title">
             <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="2" y1="12" x2="22" y2="12" /></svg>
-            West Acton Connections
+            <span data-i18n="transitTitle">West Acton Connections</span>
           </h3>
 
           <div class="schematic-wrap">
@@ -2787,8 +2845,8 @@
               <div class="station-left">
                 <span class="tfl-dot" style="background: var(--tfl-central);" aria-hidden="true"></span>
                 <div>
-                  <div class="station-name">West Acton Underground</div>
-                  <div class="station-line">Central Line — direct to Oxford Circus &amp; The City</div>
+                  <div class="station-name" data-i18n="stWestActonName">West Acton Underground</div>
+                  <div class="station-line" data-i18n="stWestActonLine">Central Line — direct to Oxford Circus &amp; The City</div>
                 </div>
               </div>
               <span class="dist-tag">0.3 mi</span>
@@ -2797,8 +2855,8 @@
               <div class="station-left">
                 <span class="tfl-dot" style="background: var(--tfl-piccadilly);" aria-hidden="true"></span>
                 <div>
-                  <div class="station-name">North Ealing Underground</div>
-                  <div class="station-line">Piccadilly Line — direct to Heathrow &amp; Knightsbridge</div>
+                  <div class="station-name" data-i18n="stNorthEalingName">North Ealing Underground</div>
+                  <div class="station-line" data-i18n="stNorthEalingLine">Piccadilly Line — direct to Heathrow &amp; Knightsbridge</div>
                 </div>
               </div>
               <span class="dist-tag">0.7 mi</span>
@@ -2807,8 +2865,8 @@
               <div class="station-left">
                 <span class="tfl-dot" style="background: var(--tfl-bus);" aria-hidden="true"></span>
                 <div>
-                  <div class="station-name">Walton Way Bus Stop</div>
-                  <div class="station-line">London Bus Route 440</div>
+                  <div class="station-name" data-i18n="stBusName">Walton Way Bus Stop</div>
+                  <div class="station-line" data-i18n="stBusLine">London Bus Route 440</div>
                 </div>
               </div>
               <span class="dist-tag">0.2 mi</span>
@@ -2817,42 +2875,41 @@
 
           <div>
             <a class="btn btn-outline" href="https://tfl.gov.uk/tube-dlr-overground/status/" target="_blank" rel="noopener noreferrer">
-              Check Live TfL Line Status
+              <span data-i18n="btnTfl">Check Live TfL Line Status</span>
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
             </a>
             <span class="print-url">Live TfL Status: https://tfl.gov.uk/tube-dlr-overground/status/</span>
           </div>
         </div>
 
-        <!-- Private Hire & Taxi Apps -->
         <div class="panel">
           <h3 class="panel-title">
             <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5Z" /><circle cx="7.5" cy="17.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-            Private Hire &amp; Taxi Apps
+            <span data-i18n="appsTitle">Private Hire &amp; Taxi Apps</span>
           </h3>
-          <p class="card-text">All major London private-hire, black-cab, and chauffeur services operate reliably from <strong>72 Saxon Drive (W3 0NS)</strong>:</p>
+          <p class="card-text" data-i18n-html="appsIntroHtml">All major London private-hire, black-cab, and chauffeur services operate reliably from <strong>72 Saxon Drive (W3 0NS)</strong>:</p>
 
           <div class="apps-grid">
-            <div class="app-tile"><span>Uber</span><span>Ride</span></div>
-            <div class="app-tile"><span>Bolt</span><span>Ride</span></div>
-            <div class="app-tile"><span>FreeNow!</span><span>Cab / Ride</span></div>
-            <div class="app-tile"><span>Gett</span><span>Black Cab</span></div>
-            <div class="app-tile"><span>Addison Lee</span><span>Executive</span></div>
-            <div class="app-tile"><span>Wheely</span><span>Chauffeur</span></div>
+            <div class="app-tile"><span>Uber</span><span data-i18n="appRide">Ride</span></div>
+            <div class="app-tile"><span>Bolt</span><span data-i18n="appRide">Ride</span></div>
+            <div class="app-tile"><span>FreeNow!</span><span data-i18n="appCabRide">Cab / Ride</span></div>
+            <div class="app-tile"><span>Gett</span><span data-i18n="appBlackCab">Black Cab</span></div>
+            <div class="app-tile"><span>Addison Lee</span><span data-i18n="appExec">Executive</span></div>
+            <div class="app-tile"><span>Wheely</span><span data-i18n="appChauffeur">Chauffeur</span></div>
           </div>
 
           <div class="brief-banner" style="margin: auto 0 0; padding: 12px 14px; font-size: 12.8px;">
-            <div>
+            <div data-i18n-html="driverTipHtml">
               <strong>Driver Tip:</strong> Enter postcode <strong>W3 0NS</strong> (72 Saxon Drive) for door-to-door pickup right outside our front driveway.
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Official Local Neighbourhood Highlights (from Listing Gallery) -->
+      <!-- Official Local Neighbourhood Highlights -->
       <div class="subhead-row">
-        <h3 class="subhead-title">Steps from Your Door</h3>
-        <span class="subhead-note">Local highlights within walking distance</span>
+        <h3 class="subhead-title" data-i18n="localHeading">Steps from Your Door</h3>
+        <span class="subhead-note" data-i18n="localSub">Local highlights within walking distance</span>
       </div>
 
       <div class="grid-3">
@@ -2869,8 +2926,8 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">North Acton Playing Fields</h3>
-            <p class="card-text">Wide open green space ideal for morning walks, with a playground plus cricket and tennis facilities.</p>
+            <h3 class="card-title" data-i18n="locParkTitle">North Acton Playing Fields</h3>
+            <p class="card-text" data-i18n="locParkDesc">Wide open green space ideal for morning walks, with a playground plus cricket and tennis facilities.</p>
           </div>
         </article>
 
@@ -2887,8 +2944,8 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">St Gabriel's Church</h3>
-            <p class="card-text">Architectural 1930s red-brick church housing John Pelling's <em>The Annunciation</em> and 1870 George Tinworth stone friezes.</p>
+            <h3 class="card-title" data-i18n="locChurchTitle">St Gabriel's Church</h3>
+            <p class="card-text" data-i18n-html="locChurchDescHtml">Architectural 1930s red-brick church housing John Pelling's <em>The Annunciation</em> and 1870 George Tinworth stone friezes.</p>
           </div>
         </article>
 
@@ -2905,8 +2962,8 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">The Greystoke Pub</h3>
-            <p class="card-text">Classic 1930s local opposite North Ealing Tube with Thursday pub quizzes, regular live music, and live international sports.</p>
+            <h3 class="card-title" data-i18n="locPubTitle">The Greystoke Pub</h3>
+            <p class="card-text" data-i18n="locPubDesc">Classic 1930s local opposite North Ealing Tube with Thursday pub quizzes, regular live music, and live international sports.</p>
           </div>
         </article>
       </div>
@@ -2915,26 +2972,26 @@
       <article class="tour-feature">
         <div class="photo-frame" data-lightbox-index="13">
           <img src="assets/london-black-cab.jpg" alt="Side profile of a classic glossy black London cab cruising along Victoria Embankment at golden hour with Westminster and Big Ben behind" loading="eager" />
-          <span class="step-num-tag">Concierge Pick</span>
+          <span class="step-num-tag" data-i18n="tourTag">Concierge Pick</span>
           <span class="zoom-hint no-print" aria-hidden="true">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
           </span>
         </div>
         <div class="tour-body">
-          <div class="tour-eyebrow">Recommended Experience · Step 12</div>
-          <h3>Classic London Black Cab Highlights Tour</h3>
-          <p class="tour-desc">
+          <div class="tour-eyebrow" data-i18n="tourEyebrow">Recommended Experience · Step 12</div>
+          <h3 data-i18n="tourTitle">Classic London Black Cab Highlights Tour</h3>
+          <p class="tour-desc" data-i18n="tourDesc">
             An excellent choice for first-time visitors, this private half-day tour takes you around the city in a classic London black cab. Pass iconic landmarks including Buckingham Palace, Piccadilly Circus, London Bridge, the London Eye, and the Tower of London as your local guide shares stories and history at every stop.
           </p>
           <ul class="tour-points">
-            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Half-day London highlights tour</li>
-            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Private driver/guide in black cab</li>
-            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Multiple departure times available</li>
-            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>Pickup &amp; drop-off included</li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="tourPt1">Half-day London highlights tour</span></li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="tourPt2">Private driver/guide in black cab</span></li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="tourPt3">Multiple departure times available</span></li>
+            <li><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg><span data-i18n="tourPt4">Pickup &amp; drop-off included</span></li>
           </ul>
           <div style="margin-top: 6px;">
             <a class="btn btn-brass no-print" href="https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3?pid=P00174913&mcid=42383&medium=link&campaign=The-Premier-Classic-London-Private-4-Hour-Tour-in-a-Black-Cab" target="_blank" rel="noopener noreferrer">
-              Explore Tour on Viator
+              <span data-i18n="btnViator">Explore Tour on Viator</span>
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="8 7 17 7 17 16" /></svg>
             </a>
             <span class="print-url" style="color: rgba(255,255,255,0.75);">Viator Tour: https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3</span>
@@ -2947,10 +3004,10 @@
     <section class="chapter" id="etiquette">
       <div class="chapter-head">
         <div>
-          <div class="chapter-eyebrow">Chapter 04</div>
-          <h2>Residence Etiquette &amp; Care</h2>
+          <div class="chapter-eyebrow" data-i18n="ch4Eyebrow">Chapter 04</div>
+          <h2 data-i18n="ch4Title">Residence Etiquette &amp; Care</h2>
         </div>
-        <span class="chapter-meta">House Rules &amp; Linens Care</span>
+        <span class="chapter-meta" data-i18n="ch4Meta">House Rules &amp; Linens Care</span>
       </div>
 
       <div class="etiquette-grid">
@@ -2959,8 +3016,8 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">Up to 2 Guests</div>
-            <div class="etiquette-sub">Maximum overnight occupancy</div>
+            <div class="etiquette-title" data-i18n="rule1Title">Up to 2 Guests</div>
+            <div class="etiquette-sub" data-i18n="rule1Sub">Maximum overnight occupancy</div>
           </div>
         </div>
 
@@ -2969,8 +3026,8 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">Quiet Hours</div>
-            <div class="etiquette-sub">9:00 PM – 9:00 AM nightly</div>
+            <div class="etiquette-title" data-i18n="rule2Title">Quiet Hours</div>
+            <div class="etiquette-sub" data-i18n="rule2Sub">9:00 PM – 9:00 AM nightly</div>
           </div>
         </div>
 
@@ -2979,8 +3036,8 @@
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><line x1="5.6" y1="5.6" x2="18.4" y2="18.4" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">Strictly Non-Smoking</div>
-            <div class="etiquette-sub">Includes vaping &amp; e-cigarettes</div>
+            <div class="etiquette-title" data-i18n="rule3Title">Strictly Non-Smoking</div>
+            <div class="etiquette-sub" data-i18n="rule3Sub">Includes vaping &amp; e-cigarettes</div>
           </div>
         </div>
 
@@ -2989,8 +3046,8 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><line x1="9" y1="9" x2="15" y2="15" /><line x1="15" y1="9" x2="9" y2="15" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">No Pets</div>
-            <div class="etiquette-sub">Not permitted on premises</div>
+            <div class="etiquette-title" data-i18n="rule4Title">No Pets</div>
+            <div class="etiquette-sub" data-i18n="rule4Sub">Not permitted on premises</div>
           </div>
         </div>
 
@@ -2999,8 +3056,8 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M8 22h8" /><path d="M12 15v7" /><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z" /><line x1="4" y1="4" x2="20" y2="20" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">No Parties or Events</div>
-            <div class="etiquette-sub">Residential tranquillity preserved</div>
+            <div class="etiquette-title" data-i18n="rule5Title">No Parties or Events</div>
+            <div class="etiquette-sub" data-i18n="rule5Sub">Residential tranquillity preserved</div>
           </div>
         </div>
 
@@ -3009,14 +3066,13 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z" /><line x1="3" y1="3" x2="21" y2="21" /></svg>
           </span>
           <div>
-            <div class="etiquette-title">No Commercial Shoots</div>
-            <div class="etiquette-sub">No commercial filming or photo shoots</div>
+            <div class="etiquette-title" data-i18n="rule6Title">No Commercial Shoots</div>
+            <div class="etiquette-sub" data-i18n="rule6Sub">No commercial filming or photo shoots</div>
           </div>
         </div>
       </div>
 
       <div class="policy-split">
-        <!-- Official Bedroom & White Linens Photo -->
         <article class="card">
           <div class="photo-frame" data-lightbox-index="14">
             <img
@@ -3024,49 +3080,48 @@
               alt="The Executive sunlit bedroom dressed in crisp white linens with two neatly rolled white bath towels on the bed"
               loading="eager"
             />
-            <span class="step-num-tag">Linens Care</span>
+            <span class="step-num-tag" data-i18n="linensTag">Linens Care</span>
             <span class="zoom-hint no-print" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
             </span>
           </div>
           <div class="card-body">
             <div class="card-head">
-              <h3 class="card-title">White Linens &amp; Towels</h3>
-              <span class="ledger-fee">£30 Stain Fee</span>
+              <h3 class="card-title" data-i18n="linensTitle">White Linens &amp; Towels</h3>
+              <span class="ledger-fee" data-i18n="linensFee">£30 Stain Fee</span>
             </div>
-            <p class="card-text">Please take good care of our crisp white linens and towels throughout your stay. Unreasonable staining — including makeup stains — incurs an additional fee of <strong>£30</strong>. We greatly appreciate your care and understanding.</p>
+            <p class="card-text" data-i18n-html="linensTextHtml">Please take good care of our crisp white linens and towels throughout your stay. Unreasonable staining — including makeup stains — incurs an additional fee of <strong>£30</strong>. We greatly appreciate your care and understanding.</p>
           </div>
         </article>
 
-        <!-- House Rules & Surcharges Ledger -->
         <article class="ledger-card">
-          <h3 class="card-title">Stay Policies &amp; Surcharges</h3>
+          <h3 class="card-title" data-i18n="ledgerTitle">Stay Policies &amp; Surcharges</h3>
 
           <div class="ledger-row">
             <div class="ledger-head">
-              <span class="ledger-label">Strictly No Smoking or Vaping</span>
-              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+              <span class="ledger-label" data-i18n="polSmokeTitle">Strictly No Smoking or Vaping</span>
+              <span class="ledger-fee" data-i18n="polFee2Day">£100 + 2-Day Surcharge</span>
             </div>
-            <p class="ledger-desc">Smoking is strictly prohibited anywhere inside the property (UK indoor smoking offences can carry fines up to £20,000). Evidence incurs an additional fee plus at minimum a 2-day surcharge and potential deep cleaning fee.</p>
+            <p class="ledger-desc" data-i18n="polSmokeDesc">Smoking is strictly prohibited anywhere inside the property (UK indoor smoking offences can carry fines up to £20,000). Evidence incurs an additional fee plus at minimum a 2-day surcharge and potential deep cleaning fee.</p>
           </div>
 
           <div class="ledger-row">
             <div class="ledger-head">
-              <span class="ledger-label">Zero Tolerance for Parties</span>
-              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+              <span class="ledger-label" data-i18n="polPartyTitle">Zero Tolerance for Parties</span>
+              <span class="ledger-fee" data-i18n="polFee2Day">£100 + 2-Day Surcharge</span>
             </div>
-            <p class="ledger-desc">Parties are strictly forbidden. Any evidence results in an immediate 2-day surcharge, potential deep cleaning fee, police/court involvement, and platform removal.</p>
+            <p class="ledger-desc" data-i18n="polPartyDesc">Parties are strictly forbidden. Any evidence results in an immediate 2-day surcharge, potential deep cleaning fee, police/court involvement, and platform removal.</p>
           </div>
 
           <div class="ledger-row">
             <div class="ledger-head">
-              <span class="ledger-label">No Pets Permitted</span>
-              <span class="ledger-fee">£100 + 2-Day Surcharge</span>
+              <span class="ledger-label" data-i18n="polPetTitle">No Pets Permitted</span>
+              <span class="ledger-fee" data-i18n="polFee2Day">£100 + 2-Day Surcharge</span>
             </div>
-            <p class="ledger-desc">Evidence of a pet during your stay incurs the rule breach fee, a 2-day surcharge, and any necessary deep cleaning costs.</p>
+            <p class="ledger-desc" data-i18n="polPetDesc">Evidence of a pet during your stay incurs the rule breach fee, a 2-day surcharge, and any necessary deep cleaning costs.</p>
           </div>
 
-          <div class="host-note">
+          <div class="host-note" data-i18n-html="hostNoteHtml">
             <strong>Host Note — Harry:</strong> “I like to say hello in person, and keep to myself otherwise — please message anytime via Airbnb if you need anything.”
           </div>
         </article>
@@ -3077,15 +3132,15 @@
     <section class="chapter" id="departure">
       <div class="chapter-head">
         <div>
-          <div class="chapter-eyebrow">Chapter 05</div>
-          <h2>Departure Checklist</h2>
+          <div class="chapter-eyebrow" data-i18n="ch5Eyebrow">Chapter 05</div>
+          <h2 data-i18n="ch5Title">Departure Checklist</h2>
         </div>
-        <span class="chapter-meta">Checkout by 10:00 AM</span>
+        <span class="chapter-meta" data-i18n="ch5Meta">Checkout by 10:00 AM</span>
       </div>
 
       <div class="departure-card">
         <div class="departure-top">
-          <p class="card-text">Before departing at <strong>10:00 AM</strong>, please run through these quick final steps:</p>
+          <p class="card-text" data-i18n-html="depIntroHtml">Before departing at <strong>10:00 AM</strong>, please run through these quick final steps:</p>
           <div class="progress-wrap no-print">
             <span id="progressLabel">0 / 5 completed</span>
             <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -3098,7 +3153,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-1"><strong>Check out by 10:00 AM</strong> and do a final sweep for passports, chargers, and personal belongings.</label>
+            <label class="check-text" for="chk-1" data-i18n-html="chk1Html"><strong>Check out by 10:00 AM</strong> and do a final sweep for passports, chargers, and personal belongings.</label>
           </li>
 
           <li class="check-item">
@@ -3106,7 +3161,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-2">Sort any remaining waste into the <strong>Black</strong> (rubbish), <strong>Blue</strong> (recycling), and <strong>Green</strong> (food waste) bins.</label>
+            <label class="check-text" for="chk-2" data-i18n-html="chk2Html">Sort any remaining waste into the <strong>Black</strong> (rubbish), <strong>Blue</strong> (recycling), and <strong>Green</strong> (food waste) bins.</label>
           </li>
 
           <li class="check-item">
@@ -3114,7 +3169,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-3">Close the bathroom electric Velux window (<strong>Down</strong> switch) and switch off all lights and appliances.</label>
+            <label class="check-text" for="chk-3" data-i18n-html="chk3Html">Close the bathroom electric Velux window (<strong>Down</strong> switch) and switch off all lights and appliances.</label>
           </li>
 
           <li class="check-item">
@@ -3122,7 +3177,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-4">Lock the <strong>middle blue entrance door</strong> securely behind you.</label>
+            <label class="check-text" for="chk-4" data-i18n-html="chk4Html">Lock the <strong>middle blue entrance door</strong> securely behind you.</label>
           </li>
 
           <li class="check-item">
@@ -3130,7 +3185,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-5"><strong>Return the keys to the top-left grey lockbox</strong><span id="checkoutLockboxCode"></span> — kindly note a <strong>£30</strong> charge applies for unreturned keys.</label>
+            <label class="check-text" for="chk-5" id="chk5Label"><strong>Return the keys to the top-left grey lockbox</strong><span id="checkoutLockboxCode"></span> — kindly note a <strong>£30</strong> charge applies for unreturned keys.</label>
           </li>
         </ul>
       </div>
@@ -3141,7 +3196,7 @@
         <span class="monogram" style="width: 26px; height: 26px; font-size: 11px;" aria-hidden="true">TE</span>
         <span>The Executive · 72 Saxon Drive, London W3 0NS · Listing #52151824</span>
       </div>
-      <span>Wishing you a memorable stay in London.</span>
+      <span data-i18n="footerNote">Wishing you a memorable stay in London.</span>
     </footer>
   </main>
 
@@ -3150,7 +3205,7 @@
     <div class="lightbox-panel">
       <div class="lightbox-head">
         <span class="lightbox-title" id="lightboxTitle">Residence Photo</span>
-        <button type="button" class="lb-btn" id="lightboxClose" aria-label="Close photo viewer">Close</button>
+        <button type="button" class="lb-btn" id="lightboxClose" aria-label="Close photo viewer" data-i18n="lbClose">Close</button>
       </div>
       <div class="lightbox-stage">
         <img id="lightboxImg" src="" alt="" />
@@ -3158,8 +3213,8 @@
       <div class="lightbox-foot">
         <span id="lightboxCaption"></span>
         <div class="lightbox-controls">
-          <button type="button" class="lb-btn" id="lightboxPrev">Previous</button>
-          <button type="button" class="lb-btn" id="lightboxNext">Next</button>
+          <button type="button" class="lb-btn" id="lightboxPrev" data-i18n="lbPrev">Previous</button>
+          <button type="button" class="lb-btn" id="lightboxNext" data-i18n="lbNext">Next</button>
         </div>
       </div>
     </div>
@@ -3168,6 +3223,7 @@
   <!-- Toast -->
   <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/i18n.js"></script>
   <script src="assets/jspdf.umd.min.js"></script>
   <script src="assets/pdf-builder.js"></script>
   <script>
@@ -3175,16 +3231,16 @@
       const UNLOCK_API_URL = 'https://the-executive-unlock.mavrommatis.workers.dev/unlock';
       const SESSION_CODE_KEY = 'the_executive_unlocked_code';
       const SESSION_STAY_KEY = 'the_executive_unlocked_stay';
+      const LANG_STORAGE_KEY = 'the_executive_lang';
 
-      // Optional private guest parameters via URL hash (#code=...&wifi=...) or query (?code=...&wifi=...)
-      // Using the hash fragment keeps sensitive codes out of server logs and public git history.
       function readGuestParams() {
         const hashRaw = window.location.hash ? window.location.hash.slice(1) : '';
         const hashParams = new URLSearchParams(hashRaw.includes('=') ? hashRaw : '');
         const queryParams = new URLSearchParams(window.location.search);
         const code = (hashParams.get('code') || queryParams.get('code') || '').trim();
         const wifi = (hashParams.get('wifi') || queryParams.get('wifi') || '').trim();
-        return { code, wifi };
+        const lang = (hashParams.get('lang') || queryParams.get('lang') || '').trim().toLowerCase();
+        return { code, wifi, lang };
       }
 
       const guest = readGuestParams();
@@ -3192,92 +3248,169 @@
       let activeStayMeta = null;
       const activeWifiPass = guest.wifi || '7KrKbtg@hq';
 
+      let currentLang = 'en';
+      try {
+        const storedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (guest.lang === 'ja' || guest.lang === 'en') {
+          currentLang = guest.lang;
+        } else if (storedLang === 'ja' || storedLang === 'en') {
+          currentLang = storedLang;
+        }
+      } catch {}
+
+      function t() {
+        return (window.ExecutiveI18n && window.ExecutiveI18n[currentLang]) || window.ExecutiveI18n.en;
+      }
+
+      const LOCK_ICON_SVG = '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>';
       const DOWNLOAD_ICON_SVG = '<svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>';
 
-      function enablePdfButtons() {
+      let galleryItems = t().gallery('', activeWifiPass);
+
+      function renderPdfButtons() {
+        const d = t();
         const topBtn = document.getElementById('savePdfTopBtn');
         const heroBtn = document.getElementById('savePdfHeroBtn');
         const bannerBtn = document.getElementById('savePdfBannerBtn');
 
-        if (topBtn) {
-          topBtn.classList.remove('btn-locked');
-          topBtn.classList.add('btn-navy');
-          topBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>Download PDF</span>';
-        }
-        if (heroBtn) {
-          heroBtn.classList.remove('btn-locked-hero');
-          heroBtn.classList.add('btn-brass');
-          heroBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>Download PDF</span>';
-        }
-        if (bannerBtn) {
-          bannerBtn.classList.remove('is-hidden');
+        if (activeLockboxCode) {
+          if (topBtn) {
+            topBtn.classList.remove('btn-locked');
+            topBtn.classList.add('btn-navy');
+            topBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>' + d.btnDownloadPdf + '</span>';
+          }
+          if (heroBtn) {
+            heroBtn.classList.remove('btn-locked-hero');
+            heroBtn.classList.add('btn-brass');
+            heroBtn.innerHTML = DOWNLOAD_ICON_SVG + '<span>' + d.btnDownloadPdf + '</span>';
+          }
+          if (bannerBtn) {
+            bannerBtn.classList.remove('is-hidden');
+            const sp = bannerBtn.querySelector('span');
+            if (sp) sp.textContent = d.btnDownloadPdfGuide;
+          }
+        } else {
+          if (topBtn) {
+            topBtn.classList.add('btn-locked');
+            topBtn.classList.remove('btn-navy');
+            topBtn.innerHTML = LOCK_ICON_SVG + '<span>' + d.btnUnlockPdf + '</span>';
+          }
+          if (heroBtn) {
+            heroBtn.classList.add('btn-locked-hero');
+            heroBtn.classList.remove('btn-brass');
+            heroBtn.innerHTML = LOCK_ICON_SVG + '<span>' + d.btnUnlockPdf + '</span>';
+          }
+          if (bannerBtn) {
+            bannerBtn.classList.add('is-hidden');
+          }
         }
       }
 
-      function applyLockboxCode(code, stayMeta) {
-        activeLockboxCode = code;
-        activeStayMeta = stayMeta || null;
-        enablePdfButtons();
-
+      function renderDynamicLockboxCopy() {
+        const d = t();
         const essentialVal = document.getElementById('essentialLockboxValue');
-        essentialVal.textContent = code;
-        essentialVal.classList.remove('placeholder');
-        essentialVal.classList.add('mono', 'code-lg');
-
         const copyEssential = document.getElementById('copyCodeEssential');
-        copyEssential.setAttribute('data-copy', code);
-        copyEssential.classList.remove('is-hidden');
-
         const jumpUnlockBtn = document.getElementById('jumpUnlockBtn');
-        if (jumpUnlockBtn) jumpUnlockBtn.classList.add('is-hidden');
-
         const copyStep2 = document.getElementById('copyCodeStep2');
-        copyStep2.setAttribute('data-copy', code);
-        copyStep2.textContent = 'Code: ' + code;
-        copyStep2.classList.remove('is-hidden');
-
-        document.getElementById('checkinSectionTag').textContent = 'Steps 01–04 · Lockbox Code ' + code;
-
-        const calloutCode = document.getElementById('calloutLockboxText');
-        calloutCode.textContent = '';
-        calloutCode.append('Code: ');
-        const strongCallout = document.createElement('strong');
-        strongCallout.textContent = code;
-        calloutCode.append(strongCallout);
-
-        const step2Code = document.getElementById('step2CodeText');
-        step2Code.textContent = '';
-        step2Code.append('Code: ');
-        const strongStep2 = document.createElement('strong');
-        strongStep2.textContent = code;
-        step2Code.append(strongStep2, '.');
-
-        const checkoutCode = document.getElementById('checkoutLockboxCode');
-        checkoutCode.textContent = '';
-        checkoutCode.append(' (Code: ');
-        const strongCheckout = document.createElement('strong');
-        strongCheckout.textContent = code;
-        checkoutCode.append(strongCheckout, ')');
-
-        if (galleryItems && galleryItems[1]) {
-          galleryItems[1].title = '02 · Grey Lockbox (Code: ' + code + ')';
-        }
-
+        const ch1Tag = document.getElementById('checkinSectionTag');
+        const ch1Brief = document.getElementById('ch1BriefBody');
+        const step2Body = document.getElementById('step2BodyText');
+        const chk5Label = document.getElementById('chk5Label');
         const unlockBar = document.getElementById('unlockBar');
         const unlockForm = document.getElementById('unlockForm');
         const unlockTitle = document.getElementById('unlockTitle');
         const unlockSub = document.getElementById('unlockSub');
         const unlockStatus = document.getElementById('unlockStatus');
-        if (unlockBar) {
-          unlockBar.classList.add('is-unlocked');
-          if (unlockForm) unlockForm.classList.add('is-hidden');
-          if (unlockStatus) unlockStatus.classList.remove('show');
-          unlockTitle.textContent = 'Guest Access Unlocked';
-          unlockSub.textContent = stayMeta && stayMeta.checkIn && stayMeta.checkOut
-            ? 'Reservation verified (' + stayMeta.checkIn + ' to ' + stayMeta.checkOut + '). Lockbox code is now filled in across the guide and ready for PDF export.'
-            : 'Lockbox code is now filled in across the guide and ready for PDF export.';
+
+        galleryItems = d.gallery(activeLockboxCode, activeWifiPass);
+
+        if (activeLockboxCode) {
+          const safeCode = activeLockboxCode.replace(/[<>&"]/g, '');
+          essentialVal.textContent = safeCode;
+          essentialVal.classList.remove('placeholder');
+          essentialVal.classList.add('mono', 'code-lg');
+
+          copyEssential.setAttribute('data-copy', safeCode);
+          copyEssential.classList.remove('is-hidden');
+          if (jumpUnlockBtn) jumpUnlockBtn.classList.add('is-hidden');
+
+          copyStep2.setAttribute('data-copy', safeCode);
+          copyStep2.textContent = d.s2CodeBtn(safeCode);
+          copyStep2.classList.remove('is-hidden');
+
+          ch1Tag.textContent = d.ch1MetaUnlocked(safeCode);
+          ch1Brief.innerHTML = d.ch1BriefHtml(d.ch1BriefUnlockedCode(safeCode));
+          step2Body.innerHTML = d.s2TextUnlockedHtml(safeCode);
+          chk5Label.innerHTML = d.chk5Html(d.chk5CodePart(safeCode));
+
+          if (unlockBar) {
+            unlockBar.classList.add('is-unlocked');
+            if (unlockForm) unlockForm.classList.add('is-hidden');
+            if (unlockStatus) unlockStatus.classList.remove('show');
+            unlockTitle.textContent = d.unlockTitleUnlocked;
+            unlockSub.textContent = activeStayMeta && activeStayMeta.checkIn && activeStayMeta.checkOut
+              ? d.unlockSubUnlockedStay(activeStayMeta.checkIn, activeStayMeta.checkOut)
+              : d.unlockSubUnlockedDefault;
+          }
+        } else {
+          essentialVal.textContent = d.lockboxPlaceholder;
+          essentialVal.classList.add('placeholder');
+          essentialVal.classList.remove('mono', 'code-lg');
+
+          ch1Tag.textContent = d.ch1MetaLocked;
+          ch1Brief.innerHTML = d.ch1BriefHtml(d.ch1BriefLockedCode);
+          step2Body.innerHTML = d.s2TextLockedHtml;
+          chk5Label.innerHTML = d.chk5Html('');
+
+          if (unlockBar) {
+            unlockBar.classList.remove('is-unlocked');
+            unlockTitle.textContent = d.unlockTitleLocked;
+            unlockSub.innerHTML = d.unlockSubLockedHtml;
+          }
         }
+        renderPdfButtons();
       }
+
+      function applyLockboxCode(code, stayMeta) {
+        activeLockboxCode = code;
+        activeStayMeta = stayMeta || null;
+        renderDynamicLockboxCopy();
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'ja' ? 'ja' : 'en';
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch {}
+
+        document.documentElement.lang = currentLang;
+        const d = t();
+        document.title = d.pageTitle;
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (typeof d[key] === 'string') el.textContent = d[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (typeof d[key] === 'string') el.innerHTML = d[key];
+        });
+
+        const unlockInputEl = document.getElementById('unlockInput');
+        if (unlockInputEl) unlockInputEl.placeholder = d.unlockPlaceholder;
+
+        renderDynamicLockboxCopy();
+        updateChecklistProgress();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+      });
 
       if (guest.wifi) {
         ['essentialWifiPass', 'step5WifiPass'].forEach((id) => {
@@ -3291,25 +3424,6 @@
           btn.classList.remove('is-hidden');
         });
       }
-
-      // Image fallback chain for Airbnb CDN images: 1200 -> 720 -> 480
-      document.querySelectorAll('img[data-base]').forEach((img) => {
-        img.dataset.attempt = '0';
-        img.addEventListener('error', () => {
-          const attempt = Number(img.dataset.attempt || '0');
-          const base = img.dataset.base;
-          if (attempt === 0) {
-            img.dataset.attempt = '1';
-            img.src = base + '?im_w=1200';
-          } else if (attempt === 1) {
-            img.dataset.attempt = '2';
-            img.src = base + '?im_w=720';
-          } else if (attempt === 2) {
-            img.dataset.attempt = '3';
-            img.src = base + '?im_w=480';
-          }
-        });
-      });
 
       // Active navigation scroll-spy
       const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
@@ -3341,7 +3455,7 @@
         toastEl.textContent = msg;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
       }
 
       // Copy-to-clipboard buttons
@@ -3349,7 +3463,9 @@
         btn.addEventListener('click', async () => {
           const text = btn.getAttribute('data-copy');
           if (!text) return;
-          const label = btn.getAttribute('data-copy-label') || 'Text';
+          const d = t();
+          const key = btn.getAttribute('data-copy-label-key');
+          const label = (key && d[key]) || btn.getAttribute('data-copy-label') || 'Text';
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
               await navigator.clipboard.writeText(text);
@@ -3366,15 +3482,17 @@
             if (btn.classList.contains('btn-copy')) {
               const orig = btn.textContent;
               btn.classList.add('copied');
-              btn.textContent = 'Copied';
+              btn.textContent = d.btnCopied;
               setTimeout(() => {
                 btn.classList.remove('copied');
-                btn.textContent = orig;
+                btn.textContent = btn.id === 'copyCodeStep2' && activeLockboxCode
+                  ? t().s2CodeBtn(activeLockboxCode)
+                  : (btn.hasAttribute('data-i18n') ? t()[btn.getAttribute('data-i18n')] : orig);
               }, 1600);
             }
-            showToast(label + ' copied to clipboard');
+            showToast(d.toastCopied(label));
           } catch (err) {
-            showToast('Unable to copy automatically — please select and copy manually.');
+            showToast(d.toastCopyFail);
           }
         });
       });
@@ -3386,7 +3504,7 @@
 
       function updateChecklistProgress() {
         const done = checkItems.filter((item) => item.querySelector('input').checked).length;
-        progressLabel.textContent = done + ' / ' + checkItems.length + ' completed';
+        progressLabel.textContent = t().progressText(done, checkItems.length);
         progressFill.style.width = Math.round((done / checkItems.length) * 100) + '%';
       }
 
@@ -3408,6 +3526,7 @@
       // Direct instant PDF download (gated strictly behind verified guest unlock — never triggers print dialog)
       let isGeneratingPdf = false;
       async function handlePdfDownload(triggerBtn) {
+        const d = t();
         if (!activeLockboxCode) {
           const bar = document.getElementById('unlockBar');
           const input = document.getElementById('unlockInput');
@@ -3417,15 +3536,14 @@
             setTimeout(() => bar.classList.remove('pulse-attention'), 1800);
           }
           if (input) setTimeout(() => input.focus(), 350);
-          showToast('Verify your booking first to download your personalized PDF guide.');
+          showToast(d.toastLockedPdf);
           return;
         }
 
         if (isGeneratingPdf) return;
         isGeneratingPdf = true;
         const labelSpan = triggerBtn ? triggerBtn.querySelector('span') : null;
-        const prevText = labelSpan ? labelSpan.textContent : '';
-        if (labelSpan) labelSpan.textContent = 'Generating PDF...';
+        if (labelSpan) labelSpan.textContent = d.btnGeneratingPdf;
 
         try {
           const filename = await window.ExecutivePdfBuilder.buildAndDownloadPdf({
@@ -3433,13 +3551,14 @@
             wifiSsid: 'CommunityFibre10Gb_7B56E',
             wifiPass: activeWifiPass,
             stay: activeStayMeta,
+            lang: currentLang,
           });
-          showToast('Downloaded ' + filename);
+          showToast(t().toastPdfDownloaded(filename));
         } catch (err) {
-          showToast('Could not generate PDF — please try again.');
+          showToast(t().toastPdfError);
         } finally {
           isGeneratingPdf = false;
-          if (labelSpan) labelSpan.textContent = prevText;
+          renderPdfButtons();
         }
       }
 
@@ -3447,43 +3566,22 @@
         btn.addEventListener('click', () => handlePdfDownload(btn));
       });
 
-      // Editorial Lightbox Gallery (15 curated photos)
-      const galleryItems = [
-        { title: '01 · Building Entrance', caption: '72 Saxon Drive, London W3 0NS — look for house number 72 beside the white front door.' },
-        {
-          title: guest.code ? '02 · Grey Lockbox (Code: ' + guest.code + ')' : '02 · Grey Lockbox (Top Left)',
-          caption: 'Use the top-left grey lockbox to collect keys. Return keys here at checkout (£30 fee for unreturned keys).'
-        },
-        { title: '03 · Private Driveway Parking', caption: '1 allocated spot on driveway. Street parking Mon–Fri 10:00–11:00 & 14:00–15:00 is permit only.' },
-        { title: '04 · Middle Blue Door', caption: 'Your private entrance is the middle royal-blue door straight ahead (the "Premium London Stay" door is at 90° on the right wall).' },
-        {
-          title: '05 · Living Room & 10-Gigabit (10 Gbps) Fibre Wi-Fi',
-          caption: 'Unlimited 10 Gbps speed · Network: CommunityFibre10Gb_7B56E · Password: ' + (guest.wifi || '7KrKbtg@hq')
-        },
-        { title: 'Marble & Cedar Bathroom Suite', caption: 'Lusso stone vanity, LED smart mirror cabinet, solar Velux skylight window, and thermostatic monsoon shower.' },
-        { title: '06 · Electric Velux Window Switch', caption: 'Press "Up" once to open the bathroom skylight window and "Down" once to shut.' },
-        { title: '07 · Illuminated Smart Mirror Cabinet', caption: 'Swipe your hand gently underneath the mirror cabinet to activate the LED sensor.' },
-        { title: '08 · Capsule Espresso Machine', caption: 'Ensure water is in the tank, pop in a capsule, press any button to turn on, press again after 15 seconds to pour.' },
-        { title: '09–10 · Integrated Kitchen Appliances', caption: 'Washer/dryer and dishwasher are integrated behind the white Shaker cabinets alongside the oven, microwave, and electric hob.' },
-        { title: 'North Acton Playing Fields (0.2 mi)', caption: 'Large open green space with playground, cricket, and tennis facilities.' },
-        { title: "St Gabriel's Church (0.5 mi)", caption: "Historic 1930s church housing John Pelling's The Annunciation and 1870 George Tinworth friezes." },
-        { title: 'The Greystoke Pub (0.7 mi)', caption: '1930s local opposite North Ealing Tube featuring Thursday pub quizzes, live music, and televised sports.' },
-        { title: 'Concierge Pick · Classic London Black Cab Tour', caption: 'Private half-day London highlights tour with pickup and drop-off included.' },
-        { title: 'Bedroom & White Linens Care', caption: 'Please take good care of our white linens and towels (£30 fee for unreasonable staining, including makeup).' }
-      ];
-
       // Initialize lockbox code from direct #code= link or prior session unlock
       if (guest.code) {
-        applyLockboxCode(guest.code);
+        activeLockboxCode = guest.code;
       } else {
         try {
           const savedCode = sessionStorage.getItem(SESSION_CODE_KEY);
           const savedStayRaw = sessionStorage.getItem(SESSION_STAY_KEY);
           if (savedCode) {
-            applyLockboxCode(savedCode, savedStayRaw ? JSON.parse(savedStayRaw) : null);
+            activeLockboxCode = savedCode;
+            activeStayMeta = savedStayRaw ? JSON.parse(savedStayRaw) : null;
           }
         } catch {}
       }
+
+      // Apply initial language (populates all static + dynamic lockbox strings!)
+      applyLanguage(currentLang);
 
       // 48-hour live Airbnb iCal verification via Cloudflare Worker
       const unlockForm = document.getElementById('unlockForm');
@@ -3502,9 +3600,9 @@
           const identifier = (unlockInput.value || '').trim();
           if (!identifier) return;
 
+          const d = t();
           unlockSubmitBtn.disabled = true;
-          const prevLabel = unlockSubmitBtn.textContent;
-          unlockSubmitBtn.textContent = 'Verifying...';
+          unlockSubmitBtn.textContent = d.unlockVerifying;
           unlockStatus.className = 'unlock-status';
 
           try {
@@ -3514,6 +3612,7 @@
               body: JSON.stringify({ identifier }),
             });
             const data = await res.json().catch(() => ({}));
+            const cur = t();
 
             if (res.ok && data.unlocked && data.lockboxCode) {
               const stayMeta = { checkIn: data.checkIn, checkOut: data.checkOut };
@@ -3522,32 +3621,25 @@
                 sessionStorage.setItem(SESSION_STAY_KEY, JSON.stringify(stayMeta));
               } catch {}
               applyLockboxCode(data.lockboxCode, stayMeta);
-              showToast('Lockbox code unlocked');
+              showToast(cur.toastUnlocked);
             } else if (data.reason === 'too_early' && data.unlocksAt) {
               const dt = new Date(data.unlocksAt);
-              const londonFmt = new Intl.DateTimeFormat('en-GB', {
+              const londonFmt = new Intl.DateTimeFormat(currentLang === 'ja' ? 'ja-JP' : 'en-GB', {
                 timeZone: 'Europe/London',
                 dateStyle: 'medium',
                 timeStyle: 'short',
               }).format(dt);
-              showUnlockStatus(
-                'info',
-                'Your booking for ' + (data.checkIn || 'your upcoming stay') + ' is confirmed! Access details unlock 48 hours before check-in — on ' + londonFmt + ' (London time).'
-              );
+              showUnlockStatus('info', cur.unlockTooEarly(data.checkIn, londonFmt));
+            } else if (data.reason === 'expired') {
+              showUnlockStatus('error', cur.unlockExpired);
             } else {
-              showUnlockStatus(
-                'error',
-                data.message || 'Could not match that confirmation code or phone number. Please double-check your Airbnb booking or message Harry.'
-              );
+              showUnlockStatus('error', cur.unlockNotFound);
             }
           } catch {
-            showUnlockStatus(
-              'error',
-              'Unable to reach the verification service right now. Please try again shortly or check your Airbnb messages.'
-            );
+            showUnlockStatus('error', t().unlockNetworkErr);
           } finally {
             unlockSubmitBtn.disabled = false;
-            unlockSubmitBtn.textContent = prevLabel;
+            unlockSubmitBtn.textContent = t().unlockBtn;
           }
         });
       }
