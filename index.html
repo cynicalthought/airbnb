@@ -246,16 +246,16 @@
     }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.3);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.48);
       color: #ffffff;
     }
 
@@ -303,12 +303,12 @@
       padding: 26px 24px 80px;
     }
 
-    /* Full-Bleed Editorial Cover Hero */
+    /* Full-Bleed Authentic Interior Cover Hero */
     .hero {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      min-height: 430px;
+      min-height: 440px;
       background: var(--navy);
       box-shadow: var(--shadow-lg);
       display: flex;
@@ -321,21 +321,21 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 68% 42%;
+      object-position: 62% 52%;
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(102deg, rgba(11, 20, 35, 0.94) 0%, rgba(11, 20, 35, 0.80) 44%, rgba(11, 20, 35, 0.28) 76%, rgba(11, 20, 35, 0.14) 100%),
-        linear-gradient(180deg, rgba(11, 20, 35, 0.18) 0%, rgba(11, 20, 35, 0.68) 100%);
+        linear-gradient(100deg, rgba(11, 20, 35, 0.94) 0%, rgba(11, 20, 35, 0.84) 44%, rgba(11, 20, 35, 0.34) 76%, rgba(11, 20, 35, 0.16) 100%),
+        linear-gradient(180deg, rgba(11, 20, 35, 0.16) 0%, rgba(11, 20, 35, 0.68) 100%);
     }
 
     .hero-frame {
       position: absolute;
       inset: 14px;
-      border: 1px solid rgba(200, 166, 117, 0.28);
+      border: 1px solid rgba(200, 166, 117, 0.3);
       border-radius: 12px;
       pointer-events: none;
     }
@@ -344,7 +344,7 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: 46px 44px 66px;
+      padding: 46px 44px 68px;
       color: #ffffff;
       max-width: 660px;
     }
@@ -383,7 +383,7 @@
       margin: 14px 0 0;
       font-size: 15.5px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.94);
       letter-spacing: 0.01em;
     }
 
@@ -393,7 +393,7 @@
       flex-wrap: wrap;
       gap: 6px 18px;
       font-size: 12.5px;
-      color: rgba(255, 255, 255, 0.76);
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .hero-meta span {
@@ -628,7 +628,7 @@
       margin-top: 1px;
     }
 
-    /* Editorial Photo Cards */
+    /* Grids & Aspect-Matched Editorial Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -660,32 +660,36 @@
     .photo-frame {
       position: relative;
       background: #e9e4da;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
       cursor: zoom-in;
     }
 
-    .photo-frame.ratio-4-3 {
-      aspect-ratio: 4 / 3;
+    .photo-frame.ratio-portrait {
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-frame.ratio-wide {
+      aspect-ratio: 16 / 9;
     }
 
     .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.03) saturate(0.96);
+      filter: contrast(1.03) saturate(0.98);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .photo-frame:hover img {
-      transform: scale(1.035);
+      transform: scale(1.03);
     }
 
     .photo-frame::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(16, 29, 49, 0.12) 0%, transparent 35%, rgba(16, 29, 49, 0.24) 100%);
+      background: linear-gradient(180deg, rgba(16, 29, 49, 0.08) 0%, transparent 32%, rgba(16, 29, 49, 0.2) 100%);
       pointer-events: none;
     }
 
@@ -696,7 +700,7 @@
       z-index: 2;
       background: rgba(255, 255, 255, 0.94);
       color: var(--navy);
-      border: 1px solid rgba(212, 202, 184, 0.8);
+      border: 1px solid rgba(212, 202, 184, 0.85);
       border-radius: 6px;
       padding: 3px 9px;
       font-family: var(--font-display);
@@ -769,11 +773,11 @@
       margin-top: auto;
       padding: 10px 12px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12.2px;
       line-height: 1.48;
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 8px;
     }
 
     .advisory-amber {
@@ -788,37 +792,27 @@
       color: var(--red-ink);
     }
 
-    /* Feature Split Card (Wi-Fi Lead Card) */
-    .wifi-feature {
+    /* Wide Horizontal Split Card (Step 04 & Step 05) */
+    .split-feature {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: grid;
-      grid-template-columns: 360px 1fr;
-      margin-bottom: 20px;
+      grid-template-columns: 1.15fr 1fr;
     }
 
-    .wifi-feature .photo-frame {
-      aspect-ratio: auto;
-      min-height: 220px;
+    .split-feature .photo-frame {
       height: 100%;
     }
 
-    .wifi-panel {
+    .split-feature-body {
       padding: 24px 26px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
-    }
-
-    .wifi-panel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 13px;
     }
 
     .badge-pill {
@@ -833,12 +827,71 @@
       border-radius: 999px;
       background: var(--brass-soft);
       color: var(--brass);
+      width: fit-content;
     }
 
     .wifi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    /* Bespoke Bathroom Suite Module (3:4 Real Bathroom + Stacked Controls) */
+    .bathroom-suite {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .bathroom-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .control-row-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      flex: 1;
+    }
+
+    .control-row-card .photo-frame {
+      aspect-ratio: auto;
+      min-height: 165px;
+      height: 100%;
+    }
+
+    .control-row-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Appliance Spec Chips inside Kitchen Card */
+    .spec-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .spec-chip {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
     }
 
     /* Bespoke Waste & Recycling Guide */
@@ -1020,21 +1073,42 @@
       letter-spacing: 0.06em;
     }
 
+    /* Local Neighbourhood Official Highlights Strip */
+    .subhead-row {
+      margin: 26px 0 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .subhead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .subhead-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     /* Concierge Black Cab Tour Editorial Card */
     .tour-feature {
-      margin-top: 20px;
+      margin-top: 22px;
       background: var(--navy);
       color: #ffffff;
       border-radius: 16px;
       overflow: hidden;
       box-shadow: var(--shadow-md);
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 420px 1fr;
     }
 
     .tour-feature .photo-frame {
-      aspect-ratio: auto;
-      min-height: 270px;
+      aspect-ratio: 16 / 10;
       height: 100%;
     }
 
@@ -1043,7 +1117,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 13px;
+      gap: 12px;
     }
 
     .tour-eyebrow {
@@ -1406,12 +1480,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      max-height: 70vh;
+      max-height: 72vh;
     }
 
     .lightbox-stage img {
       max-width: 100%;
-      max-height: 70vh;
+      max-height: 72vh;
       object-fit: contain;
     }
 
@@ -1487,19 +1561,12 @@
       .dossier-cell:nth-last-child(-n+2) {
         border-bottom: none;
       }
-      .grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .wifi-feature,
+      .split-feature,
+      .bathroom-suite,
       .tour-feature,
       .transit-layout,
       .policy-split {
         grid-template-columns: 1fr;
-      }
-      .wifi-feature .photo-frame,
-      .tour-feature .photo-frame {
-        aspect-ratio: 16 / 10;
-        min-height: 0;
       }
       .etiquette-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1539,11 +1606,15 @@
       }
       .grid-2,
       .grid-3,
+      .control-row-card,
       .wifi-grid,
       .waste-grid,
       .etiquette-grid,
       .tour-points {
         grid-template-columns: 1fr;
+      }
+      .control-row-card .photo-frame {
+        aspect-ratio: 3 / 2;
       }
       .chapter {
         margin-top: 40px;
@@ -1569,8 +1640,8 @@
 
       body {
         background: #ffffff !important;
-        font-size: 10.5px;
-        line-height: 1.44;
+        font-size: 10.4px;
+        line-height: 1.42;
       }
 
       .no-print,
@@ -1590,7 +1661,7 @@
       }
 
       .hero {
-        min-height: 185px;
+        min-height: 180px;
         border-radius: 12px;
         box-shadow: none;
         break-inside: avoid;
@@ -1601,7 +1672,7 @@
       }
 
       .hero-content {
-        padding: 20px 24px 28px;
+        padding: 18px 24px 26px;
       }
 
       .hero-eyebrow {
@@ -1658,7 +1729,7 @@
       }
 
       .dossier-val.placeholder {
-        font-size: 10.5px;
+        font-size: 10px;
       }
 
       .dossier-sub {
@@ -1678,12 +1749,12 @@
       }
 
       .chapter {
-        margin-top: 18px;
+        margin-top: 16px;
       }
 
       .chapter-head {
-        margin-bottom: 11px;
-        padding-bottom: 6px;
+        margin-bottom: 10px;
+        padding-bottom: 5px;
         break-after: avoid;
         page-break-after: avoid;
       }
@@ -1698,7 +1769,7 @@
 
       .brief-banner {
         padding: 9px 12px;
-        margin-bottom: 11px;
+        margin-bottom: 10px;
         font-size: 10px;
         box-shadow: none;
         break-inside: avoid;
@@ -1720,7 +1791,9 @@
       }
 
       .card,
-      .wifi-feature,
+      .split-feature,
+      .bathroom-suite,
+      .control-row-card,
       .waste-card,
       .panel,
       .tour-feature,
@@ -1732,53 +1805,62 @@
       }
 
       .photo-frame {
-        aspect-ratio: 16 / 9.5;
         cursor: default;
       }
 
       .step-num-tag {
         top: 7px;
         left: 7px;
-        font-size: 11px;
+        font-size: 10.5px;
         padding: 2px 7px;
       }
 
-      .card-body {
-        padding: 10px 12px 11px;
+      .card-body,
+      .split-feature-body,
+      .control-row-body {
+        padding: 9px 11px 10px;
         gap: 5px;
       }
 
       .card-title {
-        font-size: 14px;
+        font-size: 13.5px;
       }
 
       .card-text {
-        font-size: 10px;
-        line-height: 1.44;
+        font-size: 9.8px;
+        line-height: 1.42;
       }
 
       .advisory {
         padding: 6px 8px;
-        font-size: 9.5px;
+        font-size: 9.2px;
       }
 
-      .wifi-feature {
-        grid-template-columns: 220px 1fr !important;
-        margin-bottom: 10px;
+      .split-feature {
+        grid-template-columns: 240px 1fr !important;
       }
 
-      .wifi-feature .photo-frame {
-        min-height: 120px;
+      .bathroom-suite {
+        grid-template-columns: 205px 1fr !important;
+        gap: 10px;
+        margin-top: 10px;
       }
 
-      .wifi-panel {
-        padding: 12px 14px;
-        gap: 8px;
+      .bathroom-stack {
+        gap: 10px;
+      }
+
+      .control-row-card {
+        grid-template-columns: 145px 1fr !important;
+      }
+
+      .control-row-card .photo-frame {
+        min-height: 105px;
       }
 
       .waste-card {
         margin-top: 10px;
-        padding: 12px 14px;
+        padding: 11px 13px;
       }
 
       .waste-grid {
@@ -1787,21 +1869,21 @@
       }
 
       .bin-card {
-        padding: 8px 10px;
-        gap: 9px;
+        padding: 7px 9px;
+        gap: 8px;
       }
 
       .bin-svg {
-        width: 26px;
-        height: 30px;
+        width: 24px;
+        height: 28px;
       }
 
       .bin-title {
-        font-size: 11px;
+        font-size: 10.5px;
       }
 
       .bin-desc {
-        font-size: 9.5px;
+        font-size: 9.2px;
       }
 
       .transit-layout {
@@ -1810,59 +1892,63 @@
       }
 
       .panel {
-        padding: 12px 14px;
-        gap: 9px;
+        padding: 11px 13px;
+        gap: 8px;
       }
 
       .panel-title {
-        font-size: 15px;
+        font-size: 14.5px;
       }
 
       .station-row {
-        padding: 6px 8px;
+        padding: 5px 8px;
       }
 
       .station-name {
-        font-size: 10.5px;
+        font-size: 10.2px;
       }
 
       .station-line {
-        font-size: 9.5px;
+        font-size: 9.2px;
       }
 
       .dist-tag {
-        font-size: 9.5px;
+        font-size: 9.2px;
       }
 
       .app-tile {
         padding: 6px 8px;
-        font-size: 10px;
+        font-size: 9.8px;
+      }
+
+      .subhead-row {
+        margin: 12px 0 7px;
+      }
+
+      .subhead-title {
+        font-size: 14.5px;
       }
 
       .tour-feature {
-        grid-template-columns: 220px 1fr !important;
+        grid-template-columns: 235px 1fr !important;
         margin-top: 10px;
       }
 
-      .tour-feature .photo-frame {
-        min-height: 150px;
-      }
-
       .tour-body {
-        padding: 13px 16px;
-        gap: 7px;
+        padding: 12px 15px;
+        gap: 6px;
       }
 
       .tour-body h3 {
-        font-size: 17px;
+        font-size: 16.5px;
       }
 
       .tour-desc {
-        font-size: 10px;
+        font-size: 9.8px;
       }
 
       .tour-points {
-        font-size: 9.8px;
+        font-size: 9.5px;
         grid-template-columns: 1fr 1fr !important;
       }
 
@@ -1872,28 +1958,28 @@
 
       .etiquette-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px;
+        gap: 7px;
         margin-bottom: 10px;
         break-inside: avoid;
       }
 
       .etiquette-tile {
-        padding: 8px 10px;
-        gap: 9px;
+        padding: 7px 9px;
+        gap: 8px;
         box-shadow: none;
       }
 
       .etiquette-icon {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
       }
 
       .etiquette-title {
-        font-size: 10.5px;
+        font-size: 10px;
       }
 
       .etiquette-sub {
-        font-size: 9px;
+        font-size: 8.8px;
       }
 
       .policy-split {
@@ -1902,30 +1988,30 @@
       }
 
       .ledger-card {
-        padding: 12px 14px;
-        gap: 8px;
+        padding: 11px 13px;
+        gap: 7px;
       }
 
       .ledger-label {
-        font-size: 10.5px;
+        font-size: 10.2px;
       }
 
       .ledger-desc {
-        font-size: 9.8px;
+        font-size: 9.5px;
       }
 
       .host-note {
-        padding: 8px 10px;
-        font-size: 9.8px;
+        padding: 7px 9px;
+        font-size: 9.5px;
       }
 
       .departure-card {
-        padding: 12px 14px;
+        padding: 11px 13px;
       }
 
       .check-item {
-        padding: 7px 10px;
-        gap: 9px;
+        padding: 6px 9px;
+        gap: 8px;
       }
 
       .check-box {
@@ -1934,12 +2020,12 @@
       }
 
       .check-text {
-        font-size: 10.2px;
+        font-size: 10px;
       }
 
       .footer {
-        margin-top: 18px;
-        padding-top: 10px;
+        margin-top: 16px;
+        padding-top: 8px;
         font-size: 9px;
       }
     }
@@ -1975,9 +2061,15 @@
   </header>
 
   <main class="shell" id="top">
-    <!-- Editorial Framed Cover Hero -->
+    <!-- Editorial Cover Hero — Official Living Room Photography -->
     <section class="hero" aria-label="Residence overview">
-      <img class="hero-bg" src="assets/hero-residence.jpg" alt="West London white stucco residence at dusk with warm interior glow" loading="eager" />
+      <img
+        class="hero-bg"
+        src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/87ca6b72-c509-4cd4-9c3b-b64d8557e9f8.jpg?im_w=1680"
+        data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/87ca6b72-c509-4cd4-9c3b-b64d8557e9f8.jpg"
+        alt="Sunlit living room of The Executive featuring light-grey tufted sofa, breakfast bar, and warm oak flooring"
+        loading="eager"
+      />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-frame" aria-hidden="true"></div>
 
@@ -2109,18 +2201,19 @@
           <svg class="icon" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" /><path d="m11 12 8.5-8.5M16 7l2.5 2.5M18.5 4.5 21 7" /></svg>
         </span>
         <div>
-          <strong>Seamless Self Check-In:</strong> Standard check-in begins at <strong>16:00 (4:00 PM)</strong> so our team can prepare the residence following the previous departure. Collect your keys from the <strong>top-left grey lockbox</strong> (<span id="calloutLockboxText">code shared via Airbnb before check-in</span>) and proceed through the <strong>middle blue door</strong>.
+          <strong>Seamless Self Check-In:</strong> Standard check-in begins at <strong>16:00 (4:00 PM)</strong> so our team can prepare the flat after a previous departure. Collect your keys from the <strong>top-left grey lockbox</strong> (<span id="calloutLockboxText">code shared via Airbnb before check-in</span>) and enter via the <strong>middle blue door</strong>.
         </div>
       </div>
 
-      <div class="grid-2">
+      <!-- Portrait-Matched 3-Column Arrival Row (Steps 01–03 uncropped in 3:4!) -->
+      <div class="grid-3">
         <!-- Step 01 -->
         <article class="card">
-          <div class="photo-frame" data-lightbox-index="0">
+          <div class="photo-frame ratio-portrait" data-lightbox-index="0">
             <img
               src="https://a0.muscache.com/im/pictures/c40880f2-2254-462e-bfeb-9c405bc3c21d.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/c40880f2-2254-462e-bfeb-9c405bc3c21d.jpg"
-              alt="Exterior white-painted building facade at 72 Saxon Drive"
+              alt="Exterior white-rendered facade of 72 Saxon Drive showing the front door and house number 72"
               loading="eager"
             />
             <span class="step-num-tag">01</span>
@@ -2129,20 +2222,18 @@
             </span>
           </div>
           <div class="card-body">
-            <div class="card-head">
-              <h3 class="card-title">Building Entrance</h3>
-            </div>
-            <p class="card-text">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong>. Look for the white-painted residential facade and main front entrance shown above.</p>
+            <h3 class="card-title">Building Entrance</h3>
+            <p class="card-text">Arrive at <strong>72 Saxon Drive, London W3 0NS</strong> — look for house number <strong>72</strong> beside the white front door.</p>
           </div>
         </article>
 
         <!-- Step 02 -->
         <article class="card">
-          <div class="photo-frame" data-lightbox-index="1">
+          <div class="photo-frame ratio-portrait" data-lightbox-index="1">
             <img
               src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/d6add3d2-4e50-4eaf-8604-ea2e5f132576.jpeg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ%3D/original/d6add3d2-4e50-4eaf-8604-ea2e5f132576.jpeg"
-              alt="Three wall-mounted key lockboxes; use the top-left grey lockbox"
+              alt="Three wall-mounted key lockboxes; use the top-left grey Master Lock lockbox"
               loading="eager"
             />
             <span class="step-num-tag">02</span>
@@ -2152,20 +2243,20 @@
           </div>
           <div class="card-body">
             <div class="card-head">
-              <h3 class="card-title">Grey Lockbox (Top Left)</h3>
-              <button type="button" class="btn btn-copy is-hidden" id="copyCodeStep2" data-copy="" data-copy-label="Lockbox code">Copy Code</button>
+              <h3 class="card-title">Grey Lockbox</h3>
+              <button type="button" class="btn btn-copy is-hidden" id="copyCodeStep2" data-copy="" data-copy-label="Lockbox code">Copy</button>
             </div>
-            <p class="card-text">Use the <strong>grey lockbox (top left)</strong> to retrieve your keys. <span id="step2CodeText">Code: <strong>sent via Airbnb before check-in</strong>.</span> Use the middle blue door to enter your flat.</p>
+            <p class="card-text">Use the <strong>top-left grey lockbox</strong> to retrieve your keys. <span id="step2CodeText">Code: <strong>sent via Airbnb</strong>.</span></p>
             <div class="advisory advisory-amber">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="12" y1="8" x2="12" y2="12" /><circle cx="12" cy="16" r="0.6" fill="currentColor" /></svg>
-              <span><strong>Upon Departure:</strong> Kindly lock up and return the keys to this lockbox. An additional <strong>£30</strong> charge applies for unreturned keys.</span>
+              <span><strong>Checkout:</strong> Lock up &amp; return keys here (<strong>£30</strong> fee if unreturned).</span>
             </div>
           </div>
         </article>
 
         <!-- Step 03 -->
         <article class="card">
-          <div class="photo-frame" data-lightbox-index="2">
+          <div class="photo-frame ratio-portrait" data-lightbox-index="2">
             <img
               src="https://a0.muscache.com/im/pictures/751fd617-5833-49de-b373-db50aa1d393e.jpg?im_w=1200"
               data-base="https://a0.muscache.com/im/pictures/751fd617-5833-49de-b373-db50aa1d393e.jpg"
@@ -2178,39 +2269,37 @@
             </span>
           </div>
           <div class="card-body">
-            <div class="card-head">
-              <h3 class="card-title">Private Driveway Parking</h3>
-            </div>
-            <p class="card-text"><strong>One allocated parking spot</strong> is reserved for you on our front driveway. We strongly advise against street parking.</p>
+            <h3 class="card-title">Driveway Parking</h3>
+            <p class="card-text"><strong>One allocated spot</strong> is provided on our front driveway. Avoid parking on the street.</p>
             <div class="advisory advisory-red">
               <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" /><line x1="12" y1="9" x2="12" y2="13" /><circle cx="12" cy="17" r="0.6" fill="currentColor" /></svg>
-              <span><strong>Controlled Parking Zone:</strong> Street parking <strong>Mon–Fri (10:00–11:00 &amp; 14:00–15:00)</strong> is permit holders only — parking on the street during these hours will result in a penalty ticket.</span>
+              <span><strong>Permit Hours:</strong> Mon–Fri <strong>10:00–11:00 &amp; 14:00–15:00</strong> is permit holders only (risk of ticket).</span>
             </div>
-          </div>
-        </article>
-
-        <!-- Step 04 -->
-        <article class="card">
-          <div class="photo-frame" data-lightbox-index="3">
-            <img
-              src="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg"
-              alt="Interior hallway leading to the middle dark blue apartment entrance door"
-              loading="eager"
-            />
-            <span class="step-num-tag">04</span>
-            <span class="zoom-hint no-print" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
-            </span>
-          </div>
-          <div class="card-body">
-            <div class="card-head">
-              <h3 class="card-title">Private Flat Entrance</h3>
-            </div>
-            <p class="card-text">Step inside the main building hallway — the <strong>middle blue door</strong> is your private entrance to The Executive.</p>
           </div>
         </article>
       </div>
+
+      <!-- Wide Landscape Split Card for Step 04 (matches natural 1.92 ratio!) -->
+      <article class="split-feature" style="margin-top: 20px;">
+        <div class="photo-frame ratio-wide" data-lightbox-index="3">
+          <img
+            src="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg?im_w=1200"
+            data-base="https://a0.muscache.com/im/pictures/89d74657-74f6-42c7-bfe8-13e4842048ad.jpg"
+            alt="Interior entrance hallway showing the blue apartment doors"
+            loading="eager"
+          />
+          <span class="step-num-tag">04</span>
+          <span class="zoom-hint no-print" aria-hidden="true">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+          </span>
+        </div>
+        <div class="split-feature-body">
+          <span class="badge-pill">Private Entrance</span>
+          <h3 class="card-title">Middle Blue Door</h3>
+          <p class="card-text">Once inside the main building hallway, unlock the <strong>middle blue door</strong> — this leads directly up the bright private staircase into your residence.</p>
+          <p class="card-text" style="font-size: 12.8px; color: var(--muted);">When heading out, always double-check that the door locks securely behind you and keep your keys handy.</p>
+        </div>
+      </article>
     </section>
 
     <!-- Chapter 02: Inside the Residence -->
@@ -2220,16 +2309,16 @@
           <div class="chapter-eyebrow">Chapter 02</div>
           <h2>Inside the Residence</h2>
         </div>
-        <span class="chapter-meta">Steps 05–11 · Wi-Fi, Controls &amp; Amenities</span>
+        <span class="chapter-meta">Steps 05–11 · Wi-Fi, Bathroom, Kitchen &amp; Bins</span>
       </div>
 
-      <!-- Step 05: Lead Wi-Fi Card -->
-      <article class="wifi-feature">
+      <!-- Step 05: Lead Wi-Fi Card with Official Living Room Photo -->
+      <article class="split-feature">
         <div class="photo-frame" data-lightbox-index="4">
           <img
-            src="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg?im_w=1200"
-            data-base="https://a0.muscache.com/im/pictures/check-in-guide/CheckInGuideStep-U3RheVN1cHBseUxpc3Rpbmc6NTIxNTE4MjQ=/original/df3b9346-3717-443f-85db-d8e02863a065.jpeg"
-            alt="White cylindrical CommunityFibre Wi-Fi router on a wooden side table"
+            src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/e87c2826-732e-4072-b3fb-3543c97539e2.jpg?im_w=1200"
+            data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/e87c2826-732e-4072-b3fb-3543c97539e2.jpg"
+            alt="The Executive living room featuring wall-mounted TV, media console, bookshelf, and bright seating"
             loading="eager"
           />
           <span class="step-num-tag">05</span>
@@ -2237,12 +2326,10 @@
             <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
           </span>
         </div>
-        <div class="wifi-panel">
-          <div class="wifi-panel-top">
-            <h3 class="card-title">High-Speed Fibre Wi-Fi</h3>
-            <span class="badge-pill">CommunityFibre</span>
-          </div>
-          <p class="card-text">The cylindrical white router sits on the wooden side table in the living area. Connect using the credentials below:</p>
+        <div class="split-feature-body">
+          <span class="badge-pill">10Gb CommunityFibre</span>
+          <h3 class="card-title">High-Speed Fibre Wi-Fi</h3>
+          <p class="card-text">Ultrafast full-fibre Wi-Fi covers the entire living room, bedroom, and workspace. Connect using the credentials below:</p>
           <div class="wifi-grid">
             <div class="cred-line">
               <div class="cred-meta">
@@ -2262,55 +2349,79 @@
         </div>
       </article>
 
-      <!-- Steps 06–08: 3-Column Feature Showcase -->
-      <div class="grid-3">
-        <!-- Step 06 -->
+      <!-- Steps 06 & 07: Bespoke Bathroom Suite (Official 3:4 Bathroom + Real Switch + Real LED Mirror Close-Up) -->
+      <div class="bathroom-suite">
+        <!-- Official 3:4 Full Bathroom Shot (uncropped!) -->
         <article class="card">
-          <div class="photo-frame ratio-4-3" data-lightbox-index="5">
+          <div class="photo-frame ratio-portrait" data-lightbox-index="5">
             <img
-              src="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg"
-              alt="Wall-mounted white electric switch controlling the bathroom window"
+              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/6b4830f6-b292-4a27-a34a-1f759fec5653.jpg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/6b4830f6-b292-4a27-a34a-1f759fec5653.jpg"
+              alt="Marble-tiled bathroom with wood-slat ceiling, LED smart mirror cabinet, Lusso stone vanity, Velux skylight window, and monsoon shower"
               loading="eager"
             />
-            <span class="step-num-tag">06</span>
+            <span class="step-num-tag">Bathroom Suite</span>
             <span class="zoom-hint no-print" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Bathroom Window</h3>
-            <p class="card-text">Use the wall switch to operate the electric bathroom window. Press <strong>“Up”</strong> once to open, and press <strong>“Down”</strong> once to close.</p>
+            <h3 class="card-title">Marble &amp; Cedar Bathroom</h3>
+            <p class="card-text">Features a Lusso stone vanity, thermostatic monsoon shower, wirelessly controlled solar Velux window, and smart LED mirror cabinet.</p>
           </div>
         </article>
 
-        <!-- Step 07 -->
-        <article class="card">
-          <div class="photo-frame ratio-4-3" data-lightbox-index="6">
-            <img
-              src="https://a0.muscache.com/im/pictures/204cc0c2-5429-46d2-a8db-42d8ee38a767.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/204cc0c2-5429-46d2-a8db-42d8ee38a767.jpg"
-              alt="LED-backlit bathroom mirror above vanity"
-              loading="eager"
-            />
-            <span class="step-num-tag">07</span>
-            <span class="zoom-hint no-print" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
-            </span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Illuminated Mirror</h3>
-            <p class="card-text">Simply swipe your hand underneath the bathroom mirror to activate the touchless LED light sensor.</p>
-          </div>
-        </article>
+        <!-- Stacked Step 06 & Step 07 Controls -->
+        <div class="bathroom-stack">
+          <article class="control-row-card">
+            <div class="photo-frame" data-lightbox-index="6">
+              <img
+                src="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg?im_w=1200"
+                data-base="https://a0.muscache.com/im/pictures/53a4b07e-0735-406c-a3ee-678f6a14bef4.jpg"
+                alt="Velux wireless wall switch with Up, Stop, and Down buttons for the electric bathroom window"
+                loading="eager"
+              />
+              <span class="step-num-tag">06</span>
+              <span class="zoom-hint no-print" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+              </span>
+            </div>
+            <div class="control-row-body">
+              <h3 class="card-title">Electric Velux Window</h3>
+              <p class="card-text">Use this wireless wall switch to operate the solar-powered Velux bathroom window. Press <strong>“Up”</strong> once to open, and press <strong>“Down”</strong> once to close.</p>
+            </div>
+          </article>
 
-        <!-- Step 08 -->
+          <article class="control-row-card">
+            <div class="photo-frame" data-lightbox-index="7">
+              <img
+                src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/ab379657-fe9e-42d4-a61d-94c3ed1ebbc1.jpg?im_w=1200"
+                data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/ab379657-fe9e-42d4-a61d-94c3ed1ebbc1.jpg"
+                style="object-position: center 22%;"
+                alt="Close-up of the Lusso stone vanity, matte-black wall tap, and underside of the LED smart mirror cabinet"
+                loading="eager"
+              />
+              <span class="step-num-tag">07</span>
+              <span class="zoom-hint no-print" aria-hidden="true">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+              </span>
+            </div>
+            <div class="control-row-body">
+              <h3 class="card-title">Illuminated Smart Mirror</h3>
+              <p class="card-text">Swipe your hand gently underneath the bathroom mirror cabinet (above the Lusso stone basin) to activate the touchless LED light sensor.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Steps 08 & 09–10: Balanced 2-Column Kitchen & Espresso Row (Zero White-BG Cutouts!) -->
+      <div class="grid-2" style="margin-top: 20px;">
+        <!-- Step 08: Art-Directed Espresso Station matching real oak/Shaker kitchen -->
         <article class="card">
-          <div class="photo-frame ratio-4-3" data-lightbox-index="7">
+          <div class="photo-frame" data-lightbox-index="8">
             <img
-              src="https://a0.muscache.com/im/pictures/4678ea4b-7434-4c4b-8518-f1aa81432b4c.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/4678ea4b-7434-4c4b-8518-f1aa81432b4c.jpg"
-              alt="Capsule espresso machine pouring coffee into a clear glass cup"
+              src="assets/espresso-station.jpg"
+              alt="Compact black-and-chrome capsule espresso machine brewing golden crema espresso on a butcher-block oak countertop"
               loading="eager"
             />
             <span class="step-num-tag">08</span>
@@ -2319,51 +2430,34 @@
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Espresso Machine</h3>
-            <p class="card-text">Ensure water is in the tank, lift the lid and insert a capsule. Press any button once to power on, then press again after <strong>15 seconds</strong> to pour. A starter pack of capsules is provided.</p>
-          </div>
-        </article>
-      </div>
-
-      <!-- Steps 09–10: Kitchen Appliances -->
-      <div class="grid-2" style="margin-top: 20px;">
-        <!-- Step 09 -->
-        <article class="card">
-          <div class="photo-frame" data-lightbox-index="8">
-            <img
-              src="https://a0.muscache.com/im/pictures/64be9075-d8ee-49e2-a6e4-e095f0fb50e4.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/64be9075-d8ee-49e2-a6e4-e095f0fb50e4.jpg"
-              alt="Front-loading washer/dryer located in the kitchen"
-              loading="eager"
-            />
-            <span class="step-num-tag">09</span>
-            <span class="zoom-hint no-print" aria-hidden="true">
-              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
-            </span>
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">Washer / Dryer</h3>
-            <p class="card-text">A combined washer/dryer is neatly integrated inside the kitchen for your convenience during longer stays.</p>
+            <h3 class="card-title">Capsule Espresso Machine</h3>
+            <p class="card-text">Make sure there is water in the tank, lift the lid and pop in a capsule. Press any button once to power on the machine, then press it again after <strong>15 seconds</strong> to pour your coffee. We provide one starter pack of capsules!</p>
           </div>
         </article>
 
-        <!-- Step 10 -->
+        <!-- Steps 09–10: Official Full Kitchen Photo showing integrated Washer/Dryer & Dishwasher -->
         <article class="card">
           <div class="photo-frame" data-lightbox-index="9">
             <img
-              src="https://a0.muscache.com/im/pictures/32de6f91-c39b-40ae-b4ef-a0c81c4faba3.jpg?im_w=1200"
-              data-base="https://a0.muscache.com/im/pictures/32de6f91-c39b-40ae-b4ef-a0c81c4faba3.jpg"
-              alt="Stainless-steel dishwasher located in the kitchen"
+              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/3b758a9e-8b33-47d8-8489-a73f6e2d11ef.jpg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/3b758a9e-8b33-47d8-8489-a73f6e2d11ef.jpg"
+              alt="Contemporary white Shaker kitchen with solid oak worktops, built-in oven and microwave, and integrated washer/dryer and dishwasher"
               loading="eager"
             />
-            <span class="step-num-tag">10</span>
+            <span class="step-num-tag">09 – 10</span>
             <span class="zoom-hint no-print" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
             </span>
           </div>
           <div class="card-body">
-            <h3 class="card-title">Dishwasher</h3>
-            <p class="card-text">A full stainless-steel dishwasher is also situated in the kitchen.</p>
+            <h3 class="card-title">Washer / Dryer &amp; Dishwasher</h3>
+            <p class="card-text">Both the <strong>washer/dryer</strong> and the <strong>dishwasher</strong> are neatly integrated behind the white Shaker cupboards in the kitchen, alongside the built-in oven, microwave, and touch-control electric hob.</p>
+            <div class="spec-list">
+              <span class="spec-chip">Washer / Dryer</span>
+              <span class="spec-chip">Dishwasher</span>
+              <span class="spec-chip">Touch Electric Hob</span>
+              <span class="spec-chip">Oven &amp; Microwave</span>
+            </div>
           </div>
         </article>
       </div>
@@ -2422,14 +2516,14 @@
       </article>
     </section>
 
-    <!-- Chapter 03: Neighbourhood & Transit -->
+    <!-- Chapter 03: Neighbourhood & Getting Around London -->
     <section class="chapter" id="transit">
       <div class="chapter-head">
         <div>
           <div class="chapter-eyebrow">Chapter 03</div>
-          <h2>Getting Around London</h2>
+          <h2>Getting Around &amp; West Acton</h2>
         </div>
-        <span class="chapter-meta">Underground, Bus &amp; Private Hire</span>
+        <span class="chapter-meta">Underground, Bus, Taxis &amp; Neighbourhood</span>
       </div>
 
       <div class="transit-layout">
@@ -2442,32 +2536,25 @@
 
           <div class="schematic-wrap">
             <svg class="schematic-svg" viewBox="0 0 520 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic of transit connections from 72 Saxon Drive to West Acton Central Line, North Ealing Piccadilly Line, and Walton Way Bus 440">
-              <!-- Subtle grid hairlines -->
               <line x1="20" y1="88" x2="500" y2="88" stroke="#e5dfd3" stroke-width="1" stroke-dasharray="3 4" />
               <line x1="260" y1="16" x2="260" y2="160" stroke="#e5dfd3" stroke-width="1" stroke-dasharray="3 4" />
-
-              <!-- Connecting paths from Residence -->
               <path d="M260 88 C210 88, 175 46, 118 46" fill="none" stroke="#dc241f" stroke-width="2.5" stroke-linecap="round" />
               <path d="M260 88 C312 88, 344 46, 404 46" fill="none" stroke="#003688" stroke-width="2.5" stroke-linecap="round" />
               <path d="M260 88 L260 138" fill="none" stroke="#a17a48" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" />
 
-              <!-- West Acton Node -->
               <circle cx="118" cy="46" r="10" fill="#ffffff" stroke="#dc241f" stroke-width="3.2" />
               <line x1="104" y1="46" x2="132" y2="46" stroke="#101d31" stroke-width="2.2" stroke-linecap="round" />
               <text x="118" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#101d31">West Acton</text>
               <text x="118" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#dc241f">Central Line · 0.3 mi</text>
 
-              <!-- North Ealing Node -->
               <circle cx="404" cy="46" r="10" fill="#ffffff" stroke="#003688" stroke-width="3.2" />
               <line x1="390" y1="46" x2="418" y2="46" stroke="#101d31" stroke-width="2.2" stroke-linecap="round" />
               <text x="404" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#101d31">North Ealing</text>
               <text x="404" y="73" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#003688">Piccadilly Line · 0.7 mi</text>
 
-              <!-- Residence Center Marker -->
               <rect x="208" y="72" width="104" height="32" rx="16" fill="#101d31" />
               <text x="260" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="700" fill="#ffffff">72 Saxon Dr</text>
 
-              <!-- Walton Way Bus Node -->
               <rect x="206" y="138" width="108" height="26" rx="13" fill="#ffffff" stroke="#cc3333" stroke-width="1.8" />
               <text x="260" y="155" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#101d31">Bus 440 · 0.2 mi</text>
             </svg>
@@ -2540,10 +2627,75 @@
         </div>
       </div>
 
+      <!-- Official Local Neighbourhood Highlights (from Listing Gallery) -->
+      <div class="subhead-row">
+        <h3 class="subhead-title">Steps from Your Door</h3>
+        <span class="subhead-note">Local highlights within walking distance</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="10">
+            <img
+              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/7bd69586-8d2a-4b7d-be4f-72312891fc83.jpeg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/7bd69586-8d2a-4b7d-be4f-72312891fc83.jpeg"
+              alt="Sunny green expanse and leafy trees at North Acton Playing Fields"
+              loading="eager"
+            />
+            <span class="step-num-tag">0.2 mi</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">North Acton Playing Fields</h3>
+            <p class="card-text">Wide open green space ideal for morning walks, with a playground plus cricket and tennis facilities.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="11">
+            <img
+              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/02c7d8fc-e57d-4b81-9ce8-05a3e062827e.jpeg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/02c7d8fc-e57d-4b81-9ce8-05a3e062827e.jpeg"
+              alt="Historic 1930s red-brick exterior of St Gabriel's Church with rose window"
+              loading="eager"
+            />
+            <span class="step-num-tag">0.5 mi</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">St Gabriel's Church</h3>
+            <p class="card-text">Architectural 1930s red-brick church housing John Pelling's <em>The Annunciation</em> and 1870 George Tinworth stone friezes.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo-frame" data-lightbox-index="12">
+            <img
+              src="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/fa820d16-f63b-432e-9ad2-28302f691ced.jpeg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/miso/Hosting-52151824/original/fa820d16-f63b-432e-9ad2-28302f691ced.jpeg"
+              alt="The Greystoke traditional 1930s London pub opposite North Ealing Tube station"
+              loading="eager"
+            />
+            <span class="step-num-tag">0.7 mi</span>
+            <span class="zoom-hint no-print" aria-hidden="true">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
+            </span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">The Greystoke Pub</h3>
+            <p class="card-text">Classic 1930s local opposite North Ealing Tube with Thursday pub quizzes, regular live music, and live international sports.</p>
+          </div>
+        </article>
+      </div>
+
       <!-- Concierge Recommendation: Classic London Black Cab Tour -->
       <article class="tour-feature">
-        <div class="photo-frame" data-lightbox-index="10">
-          <img src="assets/london-black-cab.jpg" alt="Classic glossy London black cab cruising past Westminster and Big Ben at golden hour" loading="eager" />
+        <div class="photo-frame" data-lightbox-index="13">
+          <img src="assets/london-black-cab.jpg" alt="Side profile of a classic glossy black London cab cruising along Victoria Embankment at golden hour with Westminster and Big Ben behind" loading="eager" />
           <span class="step-num-tag">Concierge Pick</span>
           <span class="zoom-hint no-print" aria-hidden="true">
             <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
@@ -2645,10 +2797,15 @@
       </div>
 
       <div class="policy-split">
-        <!-- Linens & Towels Care with Editorial Photography -->
+        <!-- Official Bedroom & White Linens Photo -->
         <article class="card">
-          <div class="photo-frame ratio-4-3" data-lightbox-index="11">
-            <img src="assets/linens-care.jpg" alt="Crisp white Egyptian cotton towels and pressed linens beside a sunlit London window" loading="eager" />
+          <div class="photo-frame" data-lightbox-index="14">
+            <img
+              src="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/dd00027d-3aba-424c-aadb-f4e96d44e7f2.jpg?im_w=1200"
+              data-base="https://a0.muscache.com/im/pictures/airflow/Hosting-52151824/original/dd00027d-3aba-424c-aadb-f4e96d44e7f2.jpg"
+              alt="The Executive sunlit bedroom dressed in crisp white linens with two neatly rolled white bath towels on the bed"
+              loading="eager"
+            />
             <span class="step-num-tag">Linens Care</span>
             <span class="zoom-hint no-print" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg>
@@ -2739,7 +2896,7 @@
             <span class="check-box" aria-hidden="true">
               <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <label class="check-text" for="chk-3">Close the bathroom electric window (<strong>Down</strong> switch) and switch off all lights and appliances.</label>
+            <label class="check-text" for="chk-3">Close the bathroom electric Velux window (<strong>Down</strong> switch) and switch off all lights and appliances.</label>
           </li>
 
           <li class="check-item">
@@ -2860,7 +3017,7 @@
         });
       }
 
-      // Image fallback chain for Airbnb CDN images: 1200 -> 720 -> 120
+      // Image fallback chain for Airbnb CDN images: 1200 -> 720 -> 480
       document.querySelectorAll('img[data-base]').forEach((img) => {
         img.dataset.attempt = '0';
         img.addEventListener('error', () => {
@@ -2868,10 +3025,13 @@
           const base = img.dataset.base;
           if (attempt === 0) {
             img.dataset.attempt = '1';
-            img.src = base + '?im_w=720';
+            img.src = base + '?im_w=1200';
           } else if (attempt === 1) {
             img.dataset.attempt = '2';
-            img.src = base + '?im_w=120';
+            img.src = base + '?im_w=720';
+          } else if (attempt === 2) {
+            img.dataset.attempt = '3';
+            img.src = base + '?im_w=480';
           }
         });
       });
@@ -2989,28 +3149,31 @@
       document.getElementById('savePdfTopBtn').addEventListener('click', saveAsPdf);
       document.getElementById('savePdfHeroBtn').addEventListener('click', saveAsPdf);
 
-      // Editorial Lightbox Gallery
+      // Editorial Lightbox Gallery (15 curated photos)
       const galleryItems = [
-        { title: '01 · Building Entrance', caption: '72 Saxon Drive, London W3 0NS — white-painted building facade.' },
+        { title: '01 · Building Entrance', caption: '72 Saxon Drive, London W3 0NS — look for house number 72 beside the white front door.' },
         {
           title: guest.code ? '02 · Grey Lockbox (Code: ' + guest.code + ')' : '02 · Grey Lockbox (Top Left)',
-          caption: 'Top-left grey lockbox. Return keys here at checkout (£30 fee for unreturned keys).'
+          caption: 'Use the top-left grey lockbox to collect keys. Return keys here at checkout (£30 fee for unreturned keys).'
         },
         { title: '03 · Private Driveway Parking', caption: '1 allocated spot on driveway. Street parking Mon–Fri 10:00–11:00 & 14:00–15:00 is permit only.' },
-        { title: '04 · Private Flat Entrance', caption: 'The middle blue door inside the hallway is your residence entrance.' },
+        { title: '04 · Middle Blue Door', caption: 'Your private entrance inside the main building hallway.' },
         {
-          title: '05 · High-Speed Fibre Wi-Fi',
+          title: '05 · Living Room & 10Gb Fibre Wi-Fi',
           caption: guest.wifi
             ? 'Network: CommunityFibre10Gb_7B56E · Password: ' + guest.wifi
             : 'Network: CommunityFibre10Gb_7B56E · Password sent via Airbnb message.'
         },
-        { title: '06 · Bathroom Electric Window', caption: 'Press "Up" once to open and "Down" once to shut.' },
-        { title: '07 · Illuminated Bathroom Mirror', caption: 'Swipe your hand underneath the mirror to activate the LED sensor.' },
-        { title: '08 · Capsule Espresso Machine', caption: 'Ensure water is in the tank, insert capsule, press button to turn on, press again after 15 seconds.' },
-        { title: '09 · Washer / Dryer', caption: 'Integrated in the kitchen.' },
-        { title: '10 · Dishwasher', caption: 'Located in the kitchen.' },
-        { title: 'Concierge Pick · Classic London Black Cab Tour', caption: 'Private half-day London highlights tour with pickup and drop-off.' },
-        { title: 'Linens & Towels Care', caption: 'Please care for our crisp white linens and towels (£30 fee for unreasonable staining, including makeup).' }
+        { title: 'Marble & Cedar Bathroom Suite', caption: 'Lusso stone vanity, LED smart mirror cabinet, solar Velux skylight window, and thermostatic monsoon shower.' },
+        { title: '06 · Electric Velux Window Switch', caption: 'Press "Up" once to open the bathroom skylight window and "Down" once to shut.' },
+        { title: '07 · Illuminated Smart Mirror Cabinet', caption: 'Swipe your hand gently underneath the mirror cabinet to activate the LED sensor.' },
+        { title: '08 · Capsule Espresso Machine', caption: 'Ensure water is in the tank, pop in a capsule, press any button to turn on, press again after 15 seconds to pour.' },
+        { title: '09–10 · Integrated Kitchen Appliances', caption: 'Washer/dryer and dishwasher are integrated behind the white Shaker cabinets alongside the oven, microwave, and electric hob.' },
+        { title: 'North Acton Playing Fields (0.2 mi)', caption: 'Large open green space with playground, cricket, and tennis facilities.' },
+        { title: "St Gabriel's Church (0.5 mi)", caption: "Historic 1930s church housing John Pelling's The Annunciation and 1870 George Tinworth friezes." },
+        { title: 'The Greystoke Pub (0.7 mi)', caption: '1930s local opposite North Ealing Tube featuring Thursday pub quizzes, live music, and televised sports.' },
+        { title: 'Concierge Pick · Classic London Black Cab Tour', caption: 'Private half-day London highlights tour with pickup and drop-off included.' },
+        { title: 'Bedroom & White Linens Care', caption: 'Please take good care of our white linens and towels (£30 fee for unreasonable staining, including makeup).' }
       ];
 
       const mediaNodes = Array.from(document.querySelectorAll('[data-lightbox-index]'));
