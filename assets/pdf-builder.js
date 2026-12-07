@@ -20,7 +20,6 @@
   const TFL_PICCADILLY = [0, 54, 136];
   const TFL_BUS = [204, 51, 51];
 
-  const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=72+Saxon+Drive,+London+W3+0NS,+United+Kingdom';
   const TFL_URL = 'https://tfl.gov.uk/tube-dlr-overground/status/';
   const VIATOR_URL = 'https://www.viator.com/tours/London/London-City-Highlights-Tour/d737-106826P3?pid=P00174913&mcid=42383&medium=link&campaign=The-Premier-Classic-London-Private-4-Hour-Tour-in-a-Black-Cab';
 
@@ -103,7 +102,7 @@
     doc.line(14, 15, 36, 15);
   }
 
-  function drawFooter(doc, pageNum, totalPages, lockboxCode) {
+  function drawFooter(doc, pageNum, totalPages, lockboxCode, details) {
     doc.setDrawColor(...BORDER);
     doc.setLineWidth(0.25);
     doc.line(14, 285.5, 196, 285.5);
@@ -111,7 +110,7 @@
     doc.setFontSize(7.5);
     doc.setTextColor(...MUTED);
     doc.text(
-      'The Executive · 72 Saxon Drive, London W3 0NS · Lockbox: ' + lockboxCode + ' · Wi-Fi: CommunityFibre10Gb_7B56E',
+      'The Executive · ' + details.addressShort + ' · Lockbox: ' + lockboxCode + ' · Wi-Fi: ' + details.wifiSsid,
       14,
       290
     );
@@ -258,7 +257,7 @@
     ctx.stroke();
   }
 
-  function cFooter(ctx, pageNum, totalPages, lockboxCode) {
+  function cFooter(ctx, pageNum, totalPages, lockboxCode, details) {
     ctx.strokeStyle = cRgb(BORDER);
     ctx.lineWidth = 0.25;
     ctx.beginPath();
@@ -268,7 +267,7 @@
     ctx.font = '400 2.5px "Noto Sans JP", "Hiragino Sans", sans-serif';
     ctx.fillStyle = cRgb(MUTED);
     ctx.fillText(
-      'The Executive · 72 Saxon Drive, London W3 0NS · キーボックス暗証番号：' + lockboxCode + ' · Wi-Fi：CommunityFibre10Gb_7B56E',
+      'The Executive · ' + details.addressShort + ' · キーボックス暗証番号：' + lockboxCode + ' · Wi-Fi：' + details.wifiSsid,
       14,
       290
     );
@@ -307,7 +306,7 @@
     ctx.stroke();
   }
 
-  function buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay) {
+  function buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay, details) {
     const JP_SANS = '"Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif';
     const JP_SERIF = '"Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif';
     const MONO = '"JetBrains Mono", Menlo, monospace';
@@ -334,7 +333,7 @@
       ctx.fillText('The Executive', 20, 31.5);
       ctx.font = '400 3.1px ' + JP_SANS;
       ctx.fillStyle = '#eceff4';
-      ctx.fillText('72 Saxon Drive, Greater London, England W3 0NS', 20, 37.8);
+      ctx.fillText(details.address, 20, 37.8);
       ctx.font = '400 2.6px ' + JP_SANS;
       ctx.fillStyle = '#c6ceda';
       ctx.fillText('プライベート1ベッドルーム・ホスト：Harry ／ 補助ホスト：Vasileios', 20, 43.2);
@@ -429,7 +428,7 @@
       ctx.fillText('駐車場・郵便番号', cx, sy + 6.5);
       ctx.font = '700 4.8px ' + MONO;
       ctx.fillStyle = cRgb(NAVY);
-      ctx.fillText('W3 0NS', cx, sy + 13.8);
+      ctx.fillText(details.postcode, cx, sy + 13.8);
       ctx.font = '400 2.3px ' + JP_SANS;
       ctx.fillStyle = cRgb(INK_SOFT);
       ctx.fillText('敷地内ドライブウェイ1台分', cx, sy + 19.5);
@@ -443,7 +442,7 @@
       cChapter(ctx, 106, 'CHAPTER 01', '到着・セルフチェックイン', '手順 01–04 · 暗証番号 ' + lockboxCode);
 
       const pCards = [
-        { num: '01', title: '建物の入口', img: loaded.step1, body: '72 Saxon Drive, London W3 0NSにお越しください。白い玄関ドア横の青い番地「72」が目印です。', note: null },
+        { num: '01', title: '建物の入口', img: loaded.step1, body: details.addressShort + 'にお越しください。白い玄関ドア横の青い番地「' + details.houseNumber + '」が目印です。', note: null },
         { num: '02', title: 'グレーのキーボックス（左上）', img: loaded.step2, body: '左上のグレーのMaster Lockから鍵をお取りください。暗証番号：' + lockboxCode + '。', note: { bg: AMBER_BG, fg: AMBER_INK, text: 'チェックアウト時は施錠のうえ必ず返却ください（未返却 £30）。' } },
         { num: '03', title: '敷地内専用駐車場', img: loaded.step3, body: '建物前のドライブウェイに1台分専用スペースがあります。路上駐車はお控えください。', note: { bg: RED_BG, fg: RED_INK, text: '月〜金 10:00–11:00・14:00–15:00は居住者専用（違反切符）。' } },
       ];
@@ -504,9 +503,9 @@
         4.1
       );
 
-      cFooter(ctx, 1, TOTAL, lockboxCode);
+      cFooter(ctx, 1, TOTAL, lockboxCode, details);
       doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
-      doc.link(20, 51.4, 46, 5.8, { url: MAPS_URL });
+      doc.link(20, 51.4, 46, 5.8, { url: details.mapsUrl });
     }
 
     // --- PAGE 2 ---
@@ -676,7 +675,7 @@
         ctx.fillText(b.desc, bx + 10.5, wy + 22.3);
       });
 
-      cFooter(ctx, 2, TOTAL, lockboxCode);
+      cFooter(ctx, 2, TOTAL, lockboxCode, details);
       doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
 
@@ -768,7 +767,7 @@
       ctx.fill();
       ctx.font = '700 2.4px ' + JP_SANS;
       ctx.fillStyle = cRgb(NAVY);
-      ctx.fillText('配車用郵便番号：W3 0NS (72 Saxon Dr)', rx + 6, tryY + 62);
+      ctx.fillText('配車用郵便番号：' + details.postcode + ' (' + details.streetShort + ')', rx + 6, tryY + 62);
 
       // Local Highlights
       ctx.font = '700 4.6px ' + JP_SERIF;
@@ -838,7 +837,7 @@
       ctx.fillStyle = '#ffffff';
       ctx.fillText('Viatorでツアー詳細を見る  →', ctxX + 4, vBtnY + 5);
 
-      cFooter(ctx, 3, TOTAL, lockboxCode);
+      cFooter(ctx, 3, TOTAL, lockboxCode, details);
       doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
       doc.link(18, tryY + 59, 68, 7, { url: TFL_URL });
       doc.link(ctxX, vBtnY, 54, 7.8, { url: VIATOR_URL });
@@ -976,7 +975,7 @@
         ctx.fillText(item, 29.5, iy + 7.1);
       });
 
-      cFooter(ctx, 4, TOTAL, lockboxCode);
+      cFooter(ctx, 4, TOTAL, lockboxCode, details);
       doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
     }
   }
@@ -987,13 +986,14 @@
     }
     const { jsPDF } = global.jspdf;
     const lockboxCode = String(options.lockboxCode || '').trim();
-    const wifiSsid = String(options.wifiSsid || 'CommunityFibre10Gb_7B56E');
-    const wifiPass = String(options.wifiPass || '7KrKbtg@hq');
+    const details = options.details || null;
+    const wifiSsid = String((details && details.wifiSsid) || options.wifiSsid || '').trim();
+    const wifiPass = String((details && details.wifiPass) || options.wifiPass || '').trim();
     const stay = options.stay || null;
     const lang = options.lang === 'ja' ? 'ja' : 'en';
 
-    if (!lockboxCode) {
-      throw new Error('Lockbox code must be unlocked before downloading PDF');
+    if (!lockboxCode || !details || !details.address || !wifiSsid || !wifiPass) {
+      throw new Error('Reservation must be verified before downloading PDF');
     }
 
     // Load all 16 local same-origin images in parallel
@@ -1034,7 +1034,7 @@
       if (document.fonts && document.fonts.ready) {
         await document.fonts.ready;
       }
-      buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay);
+      buildJapanesePdf(doc, loaded, lockboxCode, wifiSsid, wifiPass, stay, details);
       const jaName = stay && stay.checkIn
         ? 'The-Executive-Arrival-Guide-' + stay.checkIn + '-JA.pdf'
         : 'The-Executive-Arrival-Guide-JA.pdf';
@@ -1070,7 +1070,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.2);
     doc.setTextColor(236, 239, 244);
-    doc.text('72 Saxon Drive, Greater London, England W3 0NS', 20, 38);
+    doc.text(details.address, 20, 38);
 
     doc.setFontSize(7.8);
     doc.setTextColor(198, 206, 218);
@@ -1089,7 +1089,7 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(...WHITE);
-    doc.textWithLink('Open in Google Maps  ->', 22.8, 55.2, { url: MAPS_URL });
+    doc.textWithLink('Open in Google Maps  ->', 22.8, 55.2, { url: details.mapsUrl });
 
     // 4-Column Essentials Strip (y = 65..98)
     const stripY = 65;
@@ -1181,7 +1181,7 @@
     doc.setFont('courier', 'bold');
     doc.setFontSize(13.5);
     doc.setTextColor(...NAVY);
-    doc.text('W3 0NS', cx, stripY + 13.8);
+    doc.text(details.postcode, cx, stripY + 13.8);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.4);
     doc.setTextColor(...INK_SOFT);
@@ -1207,7 +1207,7 @@
         num: '01',
         title: 'Building Entrance',
         img: loaded.step1,
-        body: 'Arrive at 72 Saxon Drive, London W3 0NS. Look for house number 72 beside the white front entrance door.',
+        body: 'Arrive at ' + details.addressShort + '. Look for house number ' + details.houseNumber + ' beside the white front entrance door.',
         note: null,
       },
       {
@@ -1286,7 +1286,7 @@
     );
     doc.text(s4Text, 103, s4Y + 21);
 
-    drawFooter(doc, 1, TOTAL_PAGES, lockboxCode);
+    drawFooter(doc, 1, TOTAL_PAGES, lockboxCode, details);
 
     // =========================================================================
     // PAGE 2: CHAPTER 02 — INSIDE THE RESIDENCE (STEPS 05–11)
@@ -1506,7 +1506,7 @@
       doc.text(b.desc, bx + 10.5, wY + 22.3);
     });
 
-    drawFooter(doc, 2, TOTAL_PAGES, lockboxCode);
+    drawFooter(doc, 2, TOTAL_PAGES, lockboxCode, details);
 
     // =========================================================================
     // PAGE 3: CHAPTER 03 — TRANSIT, WEST ACTON & LONDON BLACK CAB TOUR
@@ -1575,7 +1575,7 @@
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.4);
     doc.setTextColor(...INK_SOFT);
-    doc.text(doc.splitTextToSize('All major Greater London services pick up right outside 72 Saxon Drive:', rightTrW - 8), rX + 4, trY + 13.2);
+    doc.text(doc.splitTextToSize('All major Greater London services pick up right outside ' + details.streetShort + ':', rightTrW - 8), rX + 4, trY + 13.2);
 
     const apps = [
       ['Uber', 'Ride'],
@@ -1608,7 +1608,7 @@
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.1);
     doc.setTextColor(...NAVY);
-    doc.text('Driver Postcode: W3 0NS (72 Saxon Drive)', rX + 6.5, trY + 62);
+    doc.text('Driver Postcode: ' + details.postcode + ' (' + details.streetShort + ')', rX + 6.5, trY + 62);
 
     // Local Neighbourhood Highlights (y = 108..190)
     doc.setFont('times', 'bold');
@@ -1720,7 +1720,7 @@
     doc.setTextColor(...WHITE);
     doc.textWithLink('Explore Tour on Viator  ->', cabTextX + 4.5, btnY + 5.1, { url: VIATOR_URL });
 
-    drawFooter(doc, 3, TOTAL_PAGES, lockboxCode);
+    drawFooter(doc, 3, TOTAL_PAGES, lockboxCode, details);
 
     // =========================================================================
     // PAGE 4: CHAPTERS 04 & 05 — ETIQUETTE, POLICIES & DEPARTURE CHECKLIST
@@ -1895,7 +1895,7 @@
       doc.text(item, 29.5, iy + 7.2);
     });
 
-    drawFooter(doc, 4, TOTAL_PAGES, lockboxCode);
+    drawFooter(doc, 4, TOTAL_PAGES, lockboxCode, details);
 
     const filename = stay && stay.checkIn
       ? 'The-Executive-Arrival-Guide-' + stay.checkIn + '.pdf'

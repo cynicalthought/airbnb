@@ -198,6 +198,17 @@ async function fetchIcsText(env) {
   return readBoundedText(res, MAX_ICS_BYTES);
 }
 
+function parseGuestDetails(env) {
+  if (!env.GUEST_DETAILS_JSON) return null;
+  try {
+    const obj = JSON.parse(env.GUEST_DETAILS_JSON);
+    if (!obj || typeof obj !== "object") return null;
+    return obj;
+  } catch {
+    return null;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -214,7 +225,8 @@ export default {
       return jsonResponse(request, 404, { error: "Not found" });
     }
 
-    if (!env.AIRBNB_ICAL_URL || !env.LOCKBOX_CODE) {
+    const guestDetails = parseGuestDetails(env);
+    if (!env.AIRBNB_ICAL_URL || !env.LOCKBOX_CODE || !guestDetails) {
       console.error(JSON.stringify({ event: "config_error" }));
       return jsonResponse(request, 500, {
         unlocked: false,
@@ -242,6 +254,28 @@ export default {
         unlocked: false,
         reason: "invalid_input",
         message: "Please enter your Airbnb confirmation code or the last 4 digits of your phone number.",
+      });
+    }
+
+    // Optional private host preview token (never committed to source)
+    const rawPreview = typeof parsed.previewToken === "string" ? parsed.previewToken.trim() : "";
+    if (rawPreview) {
+      if (env.HOST_PREVIEW_TOKEN && timingSafeEqualStr(env.HOST_PREVIEW_TOKEN, rawPreview)) {
+        console.log(JSON.stringify({ event: "unlock_attempt", outcome: "host_preview" }));
+        return jsonResponse(request, 200, {
+          unlocked: true,
+          preview: true,
+          lockboxCode: env.LOCKBOX_CODE,
+          checkIn: null,
+          checkOut: null,
+          details: guestDetails,
+        });
+      }
+      console.log(JSON.stringify({ event: "unlock_attempt", outcome: "invalid_preview" }));
+      return jsonResponse(request, 403, {
+        unlocked: false,
+        reason: "not_found",
+        message: "Invalid preview link.",
       });
     }
 
@@ -308,6 +342,7 @@ export default {
         lockboxCode: env.LOCKBOX_CODE,
         checkIn: active.checkIn,
         checkOut: active.checkOut,
+        details: guestDetails,
       });
     }
 
